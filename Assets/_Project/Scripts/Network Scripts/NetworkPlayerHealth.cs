@@ -14,6 +14,12 @@ public class NetworkPlayerHealth : NetworkBehaviour
             NetworkVariableReadPermission.Everyone,
             NetworkVariableWritePermission.Owner);
 
+    [Header("Shooter Hit Confirmation")]
+    [SerializeField] private AudioSource hitAudioSource;
+    [SerializeField] private AudioClip hitConfirmedClip;
+    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.5f;
+
+
     private NetworkVariable<int> deaths = new(
         0,
         NetworkVariableReadPermission.Everyone,
@@ -150,6 +156,14 @@ public class NetworkPlayerHealth : NetworkBehaviour
             return;
 
         shooterHealth.damageDealt.Value += actualDamage;
+
+        if (shooterHealth.hitAudioSource != null &&
+    shooterHealth.hitConfirmedClip != null)
+        {
+            shooterHealth.hitAudioSource.PlayOneShot(
+                shooterHealth.hitConfirmedClip,
+                shooterHealth.hitVolume);
+        }
 
         if (killed)
         {
