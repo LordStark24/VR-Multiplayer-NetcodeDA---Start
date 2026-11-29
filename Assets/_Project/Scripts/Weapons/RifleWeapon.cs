@@ -10,6 +10,15 @@ public class RifleWeapon : NetworkBehaviour
     [Header("Shot Effects")]
     [SerializeField] private GameObject muzzleFlashRoot;
 
+
+    [Header("Shot Audio")]
+    [SerializeField] private AudioSource shotAudioSource;
+    [SerializeField] private AudioClip shotClip;
+    [SerializeField, Range(0f, 1f)] private float shotVolume = 0.5f;
+    [SerializeField] private AudioClip emptyClip;
+
+
+
     [SerializeField] private WeaponDefinition definition;
     [SerializeField] private Transform firePoint;
     [SerializeField] private TMP_Text ammoDisplay;
@@ -109,12 +118,16 @@ public class RifleWeapon : NetworkBehaviour
 
     public void BeginFiring()
     {
-        if (!IsSpawned || !IsOwner ||
-            !initialized.Value ||
-            definition == null ||
-            !grab.isSelected ||
-            triggerHeld)
+        if (!weaponActivated.Value ||
+    !LocalPlayerIsAlive() ||
+    !MatchIsPlaying())
         {
+            return;
+        }
+
+        if (CurrentAmmo <= 0)
+        {
+            PlayEmptySoundRpc();
             return;
         }
 
@@ -142,6 +155,15 @@ public class RifleWeapon : NetworkBehaviour
             burstShotsRemaining = Mathf.Min(
                 definition.shotsPerTriggerPull,
                 CurrentAmmo);
+        }
+    }
+
+    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    private void PlayEmptySoundRpc()
+    {
+        if (shotAudioSource != null && emptyClip != null)
+        {
+            shotAudioSource.PlayOneShot(emptyClip, shotVolume);
         }
     }
 
@@ -286,6 +308,11 @@ public class RifleWeapon : NetworkBehaviour
     [Rpc(SendTo.Everyone, RequireOwnership = true)]
     private void PlayMuzzleFlashRpc()
     {
+        if (shotAudioSource != null && shotClip != null)
+        {
+            shotAudioSource.PlayOneShot(shotClip, shotVolume);
+        }
+
         if (muzzleFlashRoot == null)
             return;
 
