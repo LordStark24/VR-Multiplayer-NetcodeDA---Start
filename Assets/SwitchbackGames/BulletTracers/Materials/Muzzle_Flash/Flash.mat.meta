@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d76bcd34ba0a9fc4fa5a9a66fe69e046
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421028
+  packageName: Bullet Tracers & Smoke Trails VFX
+  packageVersion: 1.0.1
+  assetPath: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/Flash.mat
+  uploadId: 1062010

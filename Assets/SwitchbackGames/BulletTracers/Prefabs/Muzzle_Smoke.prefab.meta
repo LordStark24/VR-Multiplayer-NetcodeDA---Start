@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e1be15720fa5c4c4a86fcd033021284a
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421028
+  packageName: Bullet Tracers & Smoke Trails VFX
+  packageVersion: 1.0.1
+  assetPath: Assets/SwitchbackGames/BulletTracers/Prefabs/Muzzle_Smoke.prefab
+  uploadId: 1062010

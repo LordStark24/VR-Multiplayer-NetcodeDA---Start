@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bc54d1e1126ca824398491d67e8cbe22
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 112000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 421028
+  packageName: Bullet Tracers & Smoke Trails VFX
+  packageVersion: 1.0.1
+  assetPath: Assets/SwitchbackGames/BulletTracers/Scenes/Demo_Scene/LightingData.asset
+  uploadId: 1062010

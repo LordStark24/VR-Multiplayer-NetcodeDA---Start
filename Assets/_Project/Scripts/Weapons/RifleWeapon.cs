@@ -2,6 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using TMPro;
+using SwitchbackGames.BulletTracers;
 
 [RequireComponent(typeof(NetworkObject))]
 [RequireComponent(typeof(XRGrabInteractable))]
@@ -10,6 +11,8 @@ public class RifleWeapon : NetworkBehaviour
     [Header("Shot Effects")]
     [SerializeField] private GameObject muzzleFlashRoot;
 
+    [Header("Bullet Tracer")]
+    [SerializeField] private VisualTracer tracerPrefab;
 
     [Header("Shot Audio")]
     [SerializeField] private AudioSource shotAudioSource;
@@ -240,6 +243,10 @@ public class RifleWeapon : NetworkBehaviour
             hitLayers,
             QueryTriggerInteraction.Ignore);
 
+        Vector3 shotEndPoint = hitSomething ? hit.point : origin + direction * definition.range;
+
+        PlayTracerRpc(shotEndPoint);
+
         if (hitSomething)
         {
             PlayImpactRpc(hit.point, hit.normal);
@@ -380,5 +387,22 @@ public class RifleWeapon : NetworkBehaviour
             rotation);
 
         Destroy(effect, impactLifetime);
+    }
+
+    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    private void PlayTracerRpc(Vector3 endPoint)
+    {
+        if (tracerPrefab == null || firePoint == null)
+            return;
+
+        VisualTracer tracer = Instantiate(
+            tracerPrefab,
+            firePoint.position,
+            Quaternion.identity);
+
+        tracer.Initialize(firePoint, endPoint, Camera.main);
+
+        // Backup cleanup if the rifle despawns during the effect.
+        Destroy(tracer.gameObject, 5f);
     }
 }
