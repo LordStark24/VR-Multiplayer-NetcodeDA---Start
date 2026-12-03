@@ -10,14 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75a41330e7f434fa9898e2add1e586ee, type: 3}
-  m_Name: Level04Rifle
+  m_Name: Level04SemiAuto
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
-  weaponId: Rifle_Level04
-  displayName: Better  Rifle
-  weaponPrefab: {fileID: 8473569956689620845, guid: 285d4604006bd41689b09cd5a32cd6f7, type: 3}
-  requiredPlayerLevel: 4
-  damage: 10
-  fireRate: 13
-  shotsPerTriggerPull: 6
-  range: 65
-  magazineCapacity: 50
+  weaponId: SemiAuto04
+  displayName: Level 4 SemiAuto
+  weaponPrefab: {fileID: 8473569956689620845, guid: c9d0d44b8ea26419b8e3d2559fa04351, type: 3}
+  requiredPlayerLevel: 3
+  damage: 8
+  fireRate: 10
+  shotsPerTriggerPull: 5
+  range: 60
+  magazineCapacity: 45
+  startingAmmo: 45
+  canRefill: 0
+  despawnWhenEmpty: 1

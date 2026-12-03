@@ -765,6 +765,7 @@ MonoBehaviour:
   impactLifetime: 3
   impactRotationOffset: {x: 0, y: 0, z: 0}
   startReadyForTesting: 0
+  emptyDespawnDelay: 0.35
 --- !u!114 &2323898567098437850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -990,6 +991,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4717816261462387947}
     m_Modifications:
+    - target: {fileID: 1083158002820022138, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1424298438129278067, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1033,6 +1038,18 @@ PrefabInstance:
     - target: {fileID: 1769861114648495817, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
       propertyPath: m_Name
       value: Level04_Rifle
+      objectReference: {fileID: 0}
+    - target: {fileID: 4345069562435269486, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6894105215890555995, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911144929659716150, guid: 7afb58f9df3800741a1621f3f5f7e8bb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

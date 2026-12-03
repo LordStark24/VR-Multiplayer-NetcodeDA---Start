@@ -80,52 +80,77 @@ public class NetworkPlayerHealth : NetworkBehaviour
     [Rpc(SendTo.Owner, RequireOwnership = false)]
     public void RequestWeaponDamageRpc(
     NetworkObjectReference weaponReference,
+    bool confirmProcessing = false,
     RpcParams rpcParams = default)
     {
-        if (!IsSpawned || !IsOwner || !IsAlive)
-            return;
-
-        var match =
-            UnityEngine.Object.FindFirstObjectByType<MansionMatchController>();
-
-        // Only allow combat damage during active gameplay.
-        if (match == null ||
-            match.CurrentPhase != MansionMatchController.MatchPhase.Playing)
+        if (!IsSpawned || !IsOwner)
             return;
 
         if (!weaponReference.TryGet(out NetworkObject weaponObject))
             return;
 
-        ulong shooterId = rpcParams.Receive.SenderClientId;
-
-        // The request must come from the rifle's owner.
-        if (weaponObject.OwnerClientId != shooterId)
-            return;
-
-        // No self-damage for this prototype.
-        if (shooterId == OwnerClientId)
-            return;
-
         var weapon = weaponObject.GetComponent<RifleWeapon>();
 
-        if (weapon == null || weapon.Damage <= 0)
+        if (weapon == null)
             return;
 
-        int actualDamage = Mathf.Min(CurrentHealth, weapon.Damage);
+        try
+        {
+            if (!IsAlive)
+                return;
 
-        health.Value -= actualDamage;
+            var match =
+                UnityEngine.Object.FindFirstObjectByType<
+                    MansionMatchController>();
 
-        AwardCombatCreditRpc(
-            shooterId,
-            actualDamage,
-            health.Value == 0);
+            if (match == null ||
+                !match.IsSpawned ||
+                match.CurrentPhase !=
+                    MansionMatchController.MatchPhase.Playing)
+            {
+                return;
+            }
 
-        Debug.Log(
-            $"[Health] Player {OwnerClientId} hit by {shooterId} | " +
-            $"Damage: {weapon.Damage} | Health: {CurrentHealth}");
+            ulong shooterId = rpcParams.Receive.SenderClientId;
+
+            // The request must come from the weapon's owner.
+            if (weaponObject.OwnerClientId != shooterId)
+                return;
+
+            if (shooterId == OwnerClientId || weapon.Damage <= 0)
+                return;
+
+            int actualDamage =
+                Mathf.Min(CurrentHealth, weapon.Damage);
+
+            health.Value -= actualDamage;
+
+
+            AwardCombatCreditRpc(
+                shooterId,
+                actualDamage,
+                health.Value == 0);
+
+            Debug.Log(
+                $"[Health] Player {OwnerClientId} hit by {shooterId} | " +
+                $"Damage: {actualDamage} | Health: {CurrentHealth}");
+        }
+        finally
+        {
+            // Confirm rejected requests too: for example, the target
+            // had already died or the match had just finished.
+            if (confirmProcessing &&
+                IsSpawned &&
+                weapon.IsSpawned)
+            {
+                weapon.ConfirmDamageProcessedRpc(
+                    new NetworkObjectReference(NetworkObject));
+            }
+        }
     }
 
     [Rpc(SendTo.Everyone, RequireOwnership = true)]
+
     private void AwardCombatCreditRpc(
     ulong shooterId,
     int actualDamage,

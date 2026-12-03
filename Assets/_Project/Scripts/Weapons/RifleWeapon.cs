@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using TMPro;
 using SwitchbackGames.BulletTracers;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(NetworkObject))]
 [RequireComponent(typeof(XRGrabInteractable))]
@@ -67,6 +68,8 @@ public class RifleWeapon : NetworkBehaviour
     IsSpawned &&
     IsOwner &&
     initialized.Value &&
+    definition != null &&
+    definition.canRefill &&
     grab != null &&
     grab.isSelected &&
     CurrentAmmo < MagazineCapacity;
@@ -77,6 +80,11 @@ public class RifleWeapon : NetworkBehaviour
     private void Awake()
     {
         grab = GetComponent<XRGrabInteractable>();
+
+        pendingDamageTargets = new NetworkList<ulong>(
+            null,
+            NetworkVariableReadPermission.Everyone,
+            NetworkVariableWritePermission.Owner);
     }
 
     public override void OnNetworkSpawn()
@@ -95,8 +103,8 @@ public class RifleWeapon : NetworkBehaviour
         {
             weaponActivated.Value = true;
             currentAmmo.Value = startReadyForTesting
-                ? MagazineCapacity
-                : 0;
+    ? MagazineCapacity
+    : Mathf.Clamp(definition.startingAmmo, 0, MagazineCapacity);
 
             initialized.Value = true;
         }
@@ -111,7 +119,9 @@ public class RifleWeapon : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         currentAmmo.OnValueChanged -= OnAmmoChanged;
+
         StopFiring();
+        ReleaseLocalGrab();
     }
 
     public override void OnLostOwnership()
@@ -121,9 +131,21 @@ public class RifleWeapon : NetworkBehaviour
 
     public void BeginFiring()
     {
+        if (!IsSpawned || !IsOwner || !initialized.Value ||
+            definition == null || grab == null ||
+            !grab.isSelected || triggerHeld)
+        {
+            return;
+        }
+
+        triggerHeld = true;
+
+        if (burstShotsRemaining > 0)
+            return;
+
         if (!weaponActivated.Value ||
-    !LocalPlayerIsAlive() ||
-    !MatchIsPlaying())
+            !LocalPlayerIsAlive() ||
+            !MatchIsPlaying())
         {
             return;
         }
@@ -131,25 +153,6 @@ public class RifleWeapon : NetworkBehaviour
         if (CurrentAmmo <= 0)
         {
             PlayEmptySoundRpc();
-            return;
-        }
-
-        triggerHeld = true;
-        Debug.Log(
-    $"[Weapon Input] Rifle: {name} | " +
-    $"Definition: {definition.name} | " +
-    $"Shots per pull: {definition.shotsPerTriggerPull} | " +
-    $"Ammo: {CurrentAmmo}", this);
-
-        // Another press cannot add shots to an unfinished burst.
-        if (burstShotsRemaining > 0)
-            return;
-
-        if (!weaponActivated.Value ||
-            CurrentAmmo <= 0 ||
-            !LocalPlayerIsAlive() ||
-            !MatchIsPlaying())
-        {
             return;
         }
 
@@ -212,8 +215,8 @@ public class RifleWeapon : NetworkBehaviour
         }
 
         bool shotRequested = definition.shotsPerTriggerPull == 0
-    ? triggerHeld
-    : burstShotsRemaining > 0;
+            ? triggerHeld
+            : burstShotsRemaining > 0;
 
         if (!shotRequested || !weaponActivated.Value ||
             CurrentAmmo <= 0 || Time.time < nextShotTime)
@@ -226,6 +229,7 @@ public class RifleWeapon : NetworkBehaviour
 
         currentAmmo.Value--;
         PlayMuzzleFlashRpc();
+
         if (burstShotsRemaining > 0)
             burstShotsRemaining--;
 
@@ -243,7 +247,9 @@ public class RifleWeapon : NetworkBehaviour
             hitLayers,
             QueryTriggerInteraction.Ignore);
 
-        Vector3 shotEndPoint = hitSomething ? hit.point : origin + direction * definition.range;
+        Vector3 shotEndPoint = hitSomething
+            ? hit.point
+            : origin + direction * definition.range;
 
         PlayTracerRpc(shotEndPoint);
 
@@ -258,8 +264,17 @@ public class RifleWeapon : NetworkBehaviour
                 targetHealth.IsSpawned &&
                 targetHealth.OwnerClientId != OwnerClientId)
             {
+                bool confirmProcessing = definition.despawnWhenEmpty;
+
+                if (confirmProcessing)
+                {
+                    pendingDamageTargets.Add(
+                        targetHealth.NetworkObjectId);
+                }
+
                 targetHealth.RequestWeaponDamageRpc(
-                    new NetworkObjectReference(NetworkObject));
+                    new NetworkObjectReference(NetworkObject),
+                    confirmProcessing);
             }
         }
 
@@ -274,13 +289,111 @@ public class RifleWeapon : NetworkBehaviour
             $"[Weapon] Shot | Hit: " +
             $"{(hitSomething ? hit.collider.name : "nothing")} | " +
             $"Ammo: {CurrentAmmo}", this);
+
+        // Schedule removal whether the last shot hit or missed.
+        if (CurrentAmmo <= 0 && definition.despawnWhenEmpty)
+        {
+            StopFiring();
+
+            float delay = emptyDespawnDelay;
+
+            if (shotAudioSource != null && shotClip != null)
+            {
+                float pitch = Mathf.Max(
+                    0.01f, Mathf.Abs(shotAudioSource.pitch));
+
+                delay = Mathf.Max(delay, shotClip.length / pitch);
+            }
+
+            emptyDespawnAt.Value =
+                NetworkManager.ServerTime.Time + delay;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (!IsSpawned || !IsOwner ||
+            !initialized.Value ||
+            definition == null ||
+            !definition.despawnWhenEmpty ||
+            CurrentAmmo > 0 ||
+            emptyDespawnAt.Value < 0d)
+        {
+            return;
+        }
+
+        for (int i = pendingDamageTargets.Count - 1; i >= 0; i--)
+        {
+            ulong targetId = pendingDamageTargets[i];
+
+            if (!NetworkManager.SpawnManager.SpawnedObjects
+                .ContainsKey(targetId))
+            {
+                pendingDamageTargets.RemoveAt(i);
+            }
+        }
+
+        if (pendingDamageTargets.Count > 0 ||
+            NetworkManager.ServerTime.Time < emptyDespawnAt.Value)
+        {
+            return;
+        }
+
+        Debug.Log("[Weapon] Empty specialty weapon removed.", this);
+
+        NetworkObject.Despawn();
+    }
+
+    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    public void ConfirmDamageProcessedRpc(
+        NetworkObjectReference targetReference,
+        RpcParams rpcParams = default)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        if (!targetReference.TryGet(out NetworkObject target))
+            return;
+
+        if (target.OwnerClientId != rpcParams.Receive.SenderClientId ||
+            target.GetComponent<NetworkPlayerHealth>() == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < pendingDamageTargets.Count; i++)
+        {
+            if (pendingDamageTargets[i] == target.NetworkObjectId)
+            {
+                pendingDamageTargets.RemoveAt(i);
+                return;
+            }
+        }
+    }
+
+    private void ReleaseLocalGrab()
+    {
+        if (grab == null || grab.interactionManager == null)
+            return;
+
+        var selectingInteractors =
+            new List<UnityEngine.XR.Interaction.Toolkit.Interactors.IXRSelectInteractor>(
+                grab.interactorsSelecting);
+
+        foreach (var interactor in selectingInteractors)
+        {
+            grab.interactionManager.SelectExit(interactor, grab);
+        }
     }
 
     public bool RefillMagazine()
     {
         if (!IsSpawned || !IsOwner || !initialized.Value ||
-            definition == null || CurrentAmmo >= MagazineCapacity)
+            definition == null || !definition.canRefill ||
+            CurrentAmmo >= MagazineCapacity)
+        {
             return false;
+        }
 
         currentAmmo.Value = MagazineCapacity;
         return true;
@@ -405,4 +518,16 @@ public class RifleWeapon : NetworkBehaviour
         // Backup cleanup if the rifle despawns during the effect.
         Destroy(tracer.gameObject, 5f);
     }
+
+    [Header("Empty Weapon Removal")]
+    [SerializeField, Min(0.1f)]
+    private float emptyDespawnDelay = 0.35f;
+
+    // Networked so pending damage survives weapon ownership changes.
+    private NetworkList<ulong> pendingDamageTargets;
+
+    private NetworkVariable<double> emptyDespawnAt = new(
+        -1d,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Owner);
 }

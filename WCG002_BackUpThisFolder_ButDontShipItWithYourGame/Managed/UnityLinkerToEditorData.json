@@ -321,7 +321,8 @@
           {
             "name": "LineRenderer",
             "scenes": [
-              "Assets/_Project/Scenes/Start Scene.unity"
+              "Assets/_Project/Scenes/Start Scene.unity",
+              "Assets/_Project/Scenes/ZombieMansionLevel01.unity"
             ],
             "dependencyType": 0,
             "icon": null

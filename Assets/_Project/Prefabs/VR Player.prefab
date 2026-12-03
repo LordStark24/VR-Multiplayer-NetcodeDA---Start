@@ -934,7 +934,7 @@ MonoBehaviour:
   m_PhysicsLayerMask:
     serializedVersion: 2
     m_Bits: 1
-  m_PhysicsTriggerInteraction: 1
+  m_PhysicsTriggerInteraction: 2
 --- !u!135 &4752604097899431100
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1807,7 +1807,7 @@ MonoBehaviour:
   m_PhysicsLayerMask:
     serializedVersion: 2
     m_Bits: 1
-  m_PhysicsTriggerInteraction: 1
+  m_PhysicsTriggerInteraction: 2
 --- !u!135 &789549837088057241
 SphereCollider:
   m_ObjectHideFlags: 0

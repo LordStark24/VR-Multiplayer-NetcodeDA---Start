@@ -26,4 +26,13 @@ public class WeaponDefinition : ScriptableObject
     [Min(1f)] public float range = 50f;
 
     [Min(1)] public int magazineCapacity = 30;
+
+    [Header("Ammo Rules")]
+    [Tooltip("Ammo loaded when this weapon first spawns.")]
+    [Min(0)] public int startingAmmo = 0;
+
+    public bool canRefill = true;
+
+    [Tooltip("Remove this weapon after its ammo is exhausted.")]
+    public bool despawnWhenEmpty = false;
 }
