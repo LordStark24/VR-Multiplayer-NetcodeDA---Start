@@ -417,12 +417,12 @@ MonoBehaviour:
   pickupVisual: {fileID: 8478358572472067499}
   pickupTierVisual: {fileID: 328174607371130919}
   levelDefinitions:
-  - {fileID: 11400000, guid: 28d9c35336ab240e59ae6dde6346a7fe, type: 2}
-  - {fileID: 11400000, guid: 25ae6553c3ae44ea08bd5a198746e391, type: 2}
-  - {fileID: 11400000, guid: 9c9f2124050a749da9d8c6a10f337ec7, type: 2}
-  - {fileID: 11400000, guid: 06266bc42ee424fe4a4c1a98fe5cca64, type: 2}
-  - {fileID: 11400000, guid: fb8c4604cd6144e0a9f213364513a50f, type: 2}
-  - {fileID: 11400000, guid: 6f5b5c93e22f5493c82ffc3147bf4d1e, type: 2}
+  - {fileID: 11400000, guid: 5fd6feefb469c4f37b1bad3a0335a793, type: 2}
+  - {fileID: 11400000, guid: c9017fa55dee447eeaaec889ed69edf8, type: 2}
+  - {fileID: 11400000, guid: b99dd085e98d6409193f32b6b81e5ca8, type: 2}
+  - {fileID: 11400000, guid: ddded8642540a4ff692954c2858e639d, type: 2}
+  - {fileID: 11400000, guid: 2ddd2516b5dd64d4dbfb5832b0ab0ca3, type: 2}
+  - {fileID: 11400000, guid: 7709a6e009ee74686bb3ad336bd5639c, type: 2}
   weaponSpawnPoint: {fileID: 2091866614316782383}
   respawnSeconds: 60
 --- !u!114 &446390322695232458
