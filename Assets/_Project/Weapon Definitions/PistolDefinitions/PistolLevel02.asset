@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75a41330e7f434fa9898e2add1e586ee, type: 3}
+  m_Name: PistolLevel02
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponId: Pistol02
+  displayName: Special Pistol L2
+  weaponPrefab: {fileID: 8473569956689620845, guid: fa11f2e8765804132b6ecac53b8fbed0, type: 3}
+  requiredPlayerLevel: 2
+  damage: 35
+  fireRate: 1
+  shotsPerTriggerPull: 1
+  range: 100
+  magazineCapacity: 50
+  startingAmmo: 50
+  canRefill: 0
+  despawnWhenEmpty: 1

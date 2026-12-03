@@ -2657,7 +2657,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -6.53, y: -3.13}
+  m_AnchoredPosition: {x: -6.49, y: -3.13}
   m_SizeDelta: {x: 1.5, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &214228566
@@ -2928,7 +2928,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6271982884314774614, guid: d8c8bb60fa1b74622ab6829743f97dde, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.770998
+      value: -13.747
       objectReference: {fileID: 0}
     - target: {fileID: 6271982884314774614, guid: d8c8bb60fa1b74622ab6829743f97dde, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10246,7 +10246,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1910754584742635153, guid: a105db6f15c764944b691fcaf71be247, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -19.909
+      value: -19.88
       objectReference: {fileID: 0}
     - target: {fileID: 1910754584742635153, guid: a105db6f15c764944b691fcaf71be247, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11152,7 +11152,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1.211, y: -0.188}
+  m_AnchoredPosition: {x: 1.369, y: -0.188}
   m_SizeDelta: {x: 1, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &948688832
@@ -16901,7 +16901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6271982884314774614, guid: d8c8bb60fa1b74622ab6829743f97dde, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.770999
+      value: -13.745
       objectReference: {fileID: 0}
     - target: {fileID: 6271982884314774614, guid: d8c8bb60fa1b74622ab6829743f97dde, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17971,7 +17971,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8534532501520962635, guid: 4c0ae2dbd82da47c3af26b2c06eff9af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.401
+      value: -12.492
       objectReference: {fileID: 0}
     - target: {fileID: 8534532501520962635, guid: 4c0ae2dbd82da47c3af26b2c06eff9af, type: 3}
       propertyPath: m_LocalPosition.y
