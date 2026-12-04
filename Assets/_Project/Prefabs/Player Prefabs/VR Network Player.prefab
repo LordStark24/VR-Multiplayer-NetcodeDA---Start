@@ -987,6 +987,7 @@ GameObject:
   - component: {fileID: 6106251718090628733}
   - component: {fileID: 6035753581264693366}
   - component: {fileID: 7138489588833864258}
+  - component: {fileID: 3305807048907007850}
   m_Layer: 0
   m_Name: VR Network Player
   m_TagString: Untagged
@@ -1132,6 +1133,35 @@ MonoBehaviour:
   - {fileID: 8473569956689620845, guid: d0126cc64d87a4283b7384510cf183b4, type: 3}
   - {fileID: 8473569956689620845, guid: f072e380789b7403f94b5ca6728cd25a, type: 3}
   - {fileID: 8473569956689620845, guid: 54be79dd7e51d4a76814645fbf142789, type: 3}
+--- !u!114 &3305807048907007850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807190496195787638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe4b94555e1aa45a3bc6dc070f7a9ef0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkPlayerColour
+  ShowTopMostFoldoutHeaderGroup: 1
+  avatarRenderers:
+  - {fileID: 861953313828323766}
+  - {fileID: 2289686455513049685}
+  - {fileID: 3017703828223824187}
+  - {fileID: 3262953783022701685}
+  colours:
+  - {r: 0.95, g: 0.25, b: 0.2, a: 1}
+  - {r: 0.2, g: 0.55, b: 0.95, a: 1}
+  - {r: 0.25, g: 0.8, b: 0.35, a: 1}
+  - {r: 1, g: 0.75, b: 0.15, a: 1}
+  - {r: 0.7, g: 0.35, b: 0.95, a: 1}
+  - {r: 1, g: 0.45, b: 0.15, a: 1}
+  - {r: 0.95, g: 0.35, b: 0.65, a: 1}
+  - {r: 0.15, g: 0.85, b: 0.8, a: 1}
+  - {r: 0.85, g: 0.85, b: 0.9, a: 1}
+  - {r: 0.6, g: 0.8, b: 0.15, a: 1}
 --- !u!1 &5284281712856542630
 GameObject:
   m_ObjectHideFlags: 0
@@ -1758,6 +1788,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d9d21b6f942224e47b55e7b277b9db5d, type: 3}
+--- !u!23 &3262953783022701685 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4126784150487415482, guid: d9d21b6f942224e47b55e7b277b9db5d, type: 3}
+  m_PrefabInstance: {fileID: 1444845674923718351}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4396493937058658074 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2958412563435241941, guid: d9d21b6f942224e47b55e7b277b9db5d, type: 3}

@@ -1097,6 +1097,7 @@ GameObject:
   - component: {fileID: 7399663395774580692}
   - component: {fileID: 8020880615103255551}
   - component: {fileID: 2940751204365329161}
+  - component: {fileID: 7250058857950405712}
   m_Layer: 2
   m_Name: VR Player
   m_TagString: Untagged
@@ -1178,6 +1179,21 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &7250058857950405712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183707270881355538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f3f47d2b85d42d9902e25929f097b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalPlayerColour
+  localAvatarRenderers:
+  - {fileID: 4351404195772637195}
+  - {fileID: 7478611775703623811}
 --- !u!1 &3207579427735090746
 GameObject:
   m_ObjectHideFlags: 0
@@ -2367,6 +2383,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5686134208192617028, guid: 1fd3a7c43c8190f4d8c167ebde694364, type: 3}
   m_PrefabInstance: {fileID: 2963484170079915015}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &7478611775703623811 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5686134208196863108, guid: 1fd3a7c43c8190f4d8c167ebde694364, type: 3}
+  m_PrefabInstance: {fileID: 2963484170079915015}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3585001748804560211
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2547,6 +2568,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3614318589661086239}
   m_SourcePrefab: {fileID: 100100000, guid: 65847589f926b734d9eaed6e25f0046b, type: 3}
+--- !u!137 &4351404195772637195 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 109434732392105323, guid: 65847589f926b734d9eaed6e25f0046b, type: 3}
+  m_PrefabInstance: {fileID: 4460676070453962080}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &4351404195776945867 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 109434732388006827, guid: 65847589f926b734d9eaed6e25f0046b, type: 3}
