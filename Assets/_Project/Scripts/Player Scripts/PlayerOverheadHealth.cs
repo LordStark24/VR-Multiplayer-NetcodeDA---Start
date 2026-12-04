@@ -1,0 +1,104 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+[DefaultExecutionOrder(200)]
+[RequireComponent(typeof(Canvas))]
+public class PlayerOverheadHealth : MonoBehaviour
+{
+    [Header("Player References")]
+    [SerializeField] private NetworkPlayerHealth playerHealth;
+    [SerializeField] private Transform head;
+
+    [Header("Display")]
+    [SerializeField] private Image healthFill;
+    [SerializeField] private TMP_Text healthText;
+
+    [Header("Position")]
+    [SerializeField]
+    private Vector3 worldOffset =
+        new Vector3(0f, 0.35f, 0f);
+
+    [Header("Colours")]
+    [SerializeField] private Color healthyColour = Color.green;
+    [SerializeField] private Color mediumColour = Color.yellow;
+    [SerializeField] private Color lowColour = Color.red;
+
+    private Canvas healthCanvas;
+    private Camera viewingCamera;
+
+    private int displayedHealth = -1;
+    private int displayedMaximum = -1;
+
+    private void Awake()
+    {
+        healthCanvas = GetComponent<Canvas>();
+
+        if (playerHealth == null)
+        {
+            playerHealth =
+                GetComponentInParent<NetworkPlayerHealth>();
+        }
+
+        // Wait until the network player is ready.
+        healthCanvas.enabled = false;
+    }
+
+    private void LateUpdate()
+    {
+        bool visible =
+            playerHealth != null &&
+            playerHealth.IsSpawned &&
+            !playerHealth.IsOwner &&
+            head != null;
+
+        if (healthCanvas.enabled != visible)
+            healthCanvas.enabled = visible;
+
+        if (!visible)
+            return;
+
+        // Use world up so looking down doesn't tilt the bar.
+        transform.position = head.position + worldOffset;
+
+        if (viewingCamera == null ||
+            !viewingCamera.isActiveAndEnabled)
+        {
+            viewingCamera = Camera.main;
+        }
+
+        if (viewingCamera != null)
+        {
+            // Each client turns the bar towards its own view.
+            transform.rotation = viewingCamera.transform.rotation;
+        }
+
+        int current = playerHealth.CurrentHealth;
+        int maximum = Mathf.Max(1, playerHealth.MaximumHealth);
+
+        if (current == displayedHealth &&
+            maximum == displayedMaximum)
+        {
+            return;
+        }
+
+        displayedHealth = current;
+        displayedMaximum = maximum;
+
+        float fraction = Mathf.Clamp01((float)current / maximum);
+
+        if (healthFill != null)
+        {
+            healthFill.fillAmount = fraction;
+
+            healthFill.color = fraction > 0.5f
+                ? healthyColour
+                : fraction > 0.25f
+                    ? mediumColour
+                    : lowColour;
+        }
+
+        if (healthText != null)
+            healthText.text = $"{current} / {maximum}";
+    }
+}

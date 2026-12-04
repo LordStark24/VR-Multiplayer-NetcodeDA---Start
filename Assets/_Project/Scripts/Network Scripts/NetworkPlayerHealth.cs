@@ -393,5 +393,42 @@ public class NetworkPlayerHealth : NetworkBehaviour
                Mathf.Abs(local.z) <= half.z;
     }
 
+    public int MaximumHealth => StartingHealth;
+
+    public bool CanReceiveHealth =>
+        IsSpawned &&
+        IsOwner &&
+        IsAlive &&
+        CurrentHealth < MaximumHealth;
+
+    public bool RestoreHealth(int amount)
+    {
+        if (!CanReceiveHealth || amount <= 0)
+            return false;
+
+        var match =
+            UnityEngine.Object.FindFirstObjectByType<
+                MansionMatchController>();
+
+        if (match == null ||
+            !match.IsSpawned ||
+            match.CurrentPhase !=
+                MansionMatchController.MatchPhase.Playing)
+        {
+            return false;
+        }
+
+        int previous = CurrentHealth;
+
+        health.Value = previous +
+            Mathf.Min(amount, MaximumHealth - previous);
+
+        Debug.Log(
+            $"[Health] Restored {CurrentHealth - previous} HP | " +
+            $"Health: {CurrentHealth}/{MaximumHealth}", this);
+
+        return CurrentHealth > previous;
+    }
+
 
 }

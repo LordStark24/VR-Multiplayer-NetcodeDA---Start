@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75a41330e7f434fa9898e2add1e586ee, type: 3}
+  m_Name: SMG_Level04
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponId: SMG04
+  displayName: SMG L4
+  weaponPrefab: {fileID: 8473569956689620845, guid: a4cebd5ea61b147f7b79789d8ef73996, type: 3}
+  requiredPlayerLevel: 4
+  damage: 10
+  fireRate: 100
+  shotsPerTriggerPull: 0
+  range: 150
+  magazineCapacity: 100
+  startingAmmo: 70
+  canRefill: 0
+  despawnWhenEmpty: 1
