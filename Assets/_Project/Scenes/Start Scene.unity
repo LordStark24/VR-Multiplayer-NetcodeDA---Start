@@ -3519,9 +3519,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 132260093028102809, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 132260093028102809, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 168952463603991780, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 168952463603991780, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 168952463603991780, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 864841044358680905, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_MoveSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2145054279541197931, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2145054279541197931, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2507179063248706274, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_Enabled
@@ -3570,6 +3598,26 @@ PrefabInstance:
     - target: {fileID: 3183707270881355538, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_Name
       value: VR Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3261228445614840515, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3261228445614840515, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3261228445614840515, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952510934718658782, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952510934718658782, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4281019606195220979, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_IsActive
@@ -3638,6 +3686,18 @@ PrefabInstance:
     - target: {fileID: 8910618162354688695, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_PhysicsLayerMask.m_Bits
       value: 129
+      objectReference: {fileID: 0}
+    - target: {fileID: 9090549858525315723, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9090549858525315723, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9090549858525315723, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11562,10 +11622,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 976124868}
-  - component: {fileID: 976124867}
-  - component: {fileID: 976124869}
   - component: {fileID: 976124870}
   - component: {fileID: 976124871}
+  - component: {fileID: 976124872}
+  - component: {fileID: 976124873}
   m_Layer: 0
   m_Name: Connections Manager
   m_TagString: Untagged
@@ -11573,22 +11633,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &976124867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 976124866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ddcfbb85bd47446591dfdaf0d66b290, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  maxPlayer: 10
-  OnConnectionEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!4 &976124868
 Transform:
   m_ObjectHideFlags: 0
@@ -11604,19 +11648,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &976124869
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 976124866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b24c418804a84cacbc2aa873e53e8cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KeepAccrossScenes
-  persistenceKey: 
 --- !u!114 &976124870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11629,9 +11660,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75abc5e4b4c0140a8983164375fc0a9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MansionTravelManager
-  connectionManager: {fileID: 976124867}
-  minimumPlayers: 2
-  maximumPlayers: 10
+  connectionManager: {fileID: 976124872}
+  minimumPlayers: 1
+  maximumPlayers: 1
 --- !u!114 &976124871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11645,6 +11676,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   persistenceKey: ConnectionManager
+--- !u!114 &976124872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976124866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ddcfbb85bd47446591dfdaf0d66b290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConnectionManager
+  maxPlayer: 10
+  OnConnectionEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &976124873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976124866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90232e57b1e5d42fe910f6b7a2fc2976, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameVoiceChat
 --- !u!1001 &977461312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27938,7 +27997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   quickJoinButton: {fileID: 4436940632900234458}
   disconnectButton: {fileID: 65186366}
-  connectionManager: {fileID: 976124867}
+  connectionManager: {fileID: 0}
   offlinePanel: {fileID: 781350133}
   connectingPanel: {fileID: 1709872064}
   connectedPanel: {fileID: 2007746791}

@@ -222,7 +222,7 @@ AudioSource:
   m_GameObject: {fileID: 4662656529520089738}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2811214809664127098, guid: 0e69df456ae12446ca5b6ed903a1d4da, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -765,6 +765,7 @@ MonoBehaviour:
   impactLifetime: 3
   impactRotationOffset: {x: 0, y: 0, z: 0}
   startReadyForTesting: 0
+  emptyDespawnDelay: 0.35
 --- !u!114 &2323898567098437850
 MonoBehaviour:
   m_ObjectHideFlags: 0

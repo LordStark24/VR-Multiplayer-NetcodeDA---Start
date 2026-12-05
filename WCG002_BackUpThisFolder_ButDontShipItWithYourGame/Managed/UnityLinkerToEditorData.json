@@ -113,6 +113,33 @@
             "icon": null
           },
           {
+            "name": "AudioMixer",
+            "scenes": [
+              "Assets/_Project/Scenes/Start Scene.unity",
+              "Assets/_Project/Scenes/ZombieMansionLevel01.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "AudioMixerGroup",
+            "scenes": [
+              "Assets/_Project/Scenes/Start Scene.unity",
+              "Assets/_Project/Scenes/ZombieMansionLevel01.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
+            "name": "AudioMixerSnapshot",
+            "scenes": [
+              "Assets/_Project/Scenes/Start Scene.unity",
+              "Assets/_Project/Scenes/ZombieMansionLevel01.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
+          {
             "name": "AudioResource",
             "scenes": [
               "Assets/_Project/Scenes/Start Scene.unity",

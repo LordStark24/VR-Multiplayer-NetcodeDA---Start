@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(GameVoiceChat))]
 public class ConnectionManager : MonoBehaviour
 {
     private const string SocialHubSessionId = "80af543c-3012-4b16-a403-a30571739581";
@@ -83,6 +84,9 @@ public class ConnectionManager : MonoBehaviour
 
             OnConnectionEvent?.Invoke(ConnectionState.Success);
 
+            await GetComponent<GameVoiceChat>().JoinSessionAsync(
+                currentSession.Id, LocalDisplayName);
+
             await Task.Delay(2000);
 
             var network = Unity.Netcode.NetworkManager.Singleton;
@@ -138,6 +142,8 @@ public class ConnectionManager : MonoBehaviour
             Debug.Log("[Mansion] Leaving SocialHub.");
 
             OnConnectionEvent?.Invoke(ConnectionState.Disconnecting);
+
+            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
             await currentSession.LeaveAsync();
             currentSession = null;
@@ -240,6 +246,9 @@ public class ConnectionManager : MonoBehaviour
                 $"Session: {currentSession.Id}");
 
             OnConnectionEvent?.Invoke(ConnectionState.Success);
+
+            await GetComponent<GameVoiceChat>().JoinSessionAsync(
+                currentSession.Id, LocalDisplayName);
         }
         catch
         {
@@ -295,6 +304,8 @@ public class ConnectionManager : MonoBehaviour
             OnConnectionEvent?.Invoke(ConnectionState.Disconnecting);
 
             Debug.Log("[Hub] Leaving mansion.");
+
+            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
             await currentSession.LeaveAsync();
             currentSession = null;
@@ -415,6 +426,9 @@ public class ConnectionManager : MonoBehaviour
             Debug.Log($"[Hub] Returned | Session: {currentSession.Id}");
 
             OnConnectionEvent?.Invoke(ConnectionState.Success);
+
+            await GetComponent<GameVoiceChat>().JoinSessionAsync(
+                currentSession.Id, LocalDisplayName);
         }
         catch
         {
@@ -488,6 +502,8 @@ public class ConnectionManager : MonoBehaviour
         if (currentSession != null)
         {
             OnConnectionEvent.Invoke(ConnectionState.Disconnecting);
+
+            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
             await currentSession.LeaveAsync();
             currentSession = null;
