@@ -1,0 +1,277 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 11 - Textures Mipmaps
+  m_EditorClassIdentifier: 
+  data:
+    name: Enable Textures Mipmaps
+    description: "<b>\u2022 What It Does:</b> Generates lower-resolution versions of large textures for distant rendering, reducing aliasing and memory usage. \n\n<b>\u2022 Our Modification: </b>Enabling mip mapping for textures 1024 or larger ensures efficient texture display at various distances while saving memory.\n\nBe careful that some textures should avoid having mipmaps to stay precise. For this reason, we ignore Lightmaps, Sprites (2D and UI) and GUI from the search."
+    state: 0
+    level: 0
+    tags: 16672
+    functionName: TexturesMipmaps
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/BrickBulletDecal3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/BrokenGlassDecal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/DirtBulletDecal2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/DirtBulletDecal3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Dust1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/GlassDiffuse.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/GlassNormal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Lazer.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Leaf.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/MetalBulletDecal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Particle.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Rocks.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Splash01Mid_6x5_lum.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Splashes_normal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterDropMobile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterSplash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterSplashMobile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WoodDecal2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Shaders_Reforged/Gradient.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeImpacts_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeSlash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/ArcaneRunes_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Bolt_KeyNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/BubblesWater.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/circle_04.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/CrystalNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Electricity.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FireQuad_Stylized.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Cross.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_FatDot.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Glint.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Glowdot.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_SoftCross.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Ultrawide.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FlarePacked.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flecks_Fluid.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Fleks_AlphaClipped.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Fleks_Shiny.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FlowyTwotone_Trail.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/IceNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/LightFlash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MaskPacked.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MusicalNotes.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MusicalNotes_Glow.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Noise_SuperContrasted.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/PackedNoises_Generic.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/PackedNoises_Organic.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowMirrorNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowRound.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowSided.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RibbonTwirly.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_MiddleNegativeSpace.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_ShockwaveLiquidy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Shields_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Spark_5.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Sparks_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Speckle_Cluster.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SwordSlash_Anime_Square.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tapered_HorizontalGrad.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/UniverseTile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WackyGrads.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/White.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WindStreak_Clamped.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothControllers_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothControllers_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothHands_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothHands_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HandCursor_mac_32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HandCursor_win_64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HeadsetCursor_mac_32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HeadsetCursor_win_64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftController_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftController_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftHand_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftHand_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightController_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightController_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightHand_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightHand_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleLight_Cookie.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/TracerRound_Alternate2.png
+      toggle: 0
+      value: -1
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - False
+    - False
+    lastObjects:
+    - Assets/ValemStudio/Textures/Icone (1).png
+    - Assets/ValemStudio/Textures/T_ExempleTexture.jpg
+  IsBigTicket: 0

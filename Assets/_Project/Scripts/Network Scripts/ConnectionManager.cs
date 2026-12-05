@@ -36,6 +36,13 @@ public class ConnectionManager : MonoBehaviour
         {
             OnConnectionEvent?.Invoke(ConnectionState.Connecting);
 
+            // Resolve the platform name before NGO spawns the name tag.
+            // On other platforms this returns null and preserves the default.
+            string metaUsername = await MetaPlayerIdentity.GetUsernameAsync();
+
+            if (this == null || !Application.isPlaying)
+                return;
+
             bool authenticated = await Authenticate();
 
             if (!authenticated)
@@ -45,7 +52,9 @@ public class ConnectionManager : MonoBehaviour
             }
 
             LocalPlayerId = AuthenticationService.Instance.PlayerId;
-            LocalDisplayName = PlayerDisplayName.Resolve(LocalPlayerId, null);
+            LocalDisplayName = string.IsNullOrWhiteSpace(metaUsername)
+                ? PlayerDisplayName.Resolve(LocalPlayerId, null)
+                : metaUsername;
 
             Debug.Log($"[Profile] Display name: {LocalDisplayName}");
 

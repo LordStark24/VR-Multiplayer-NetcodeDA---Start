@@ -1,0 +1,426 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 08 - Materials Render Face
+  m_EditorClassIdentifier: 
+  data:
+    name: Set Materials Render Face to Front and not Both
+    description: "<b>\u2022 What It Does:</b> Controls whether the material renders front, back, or both sides of a mesh.\n\n<b>\u2022 Our Modification: </b>Setting this to Front reduces unnecessary rendering of hidden faces, improving performance especially on complex models."
+    state: 0
+    level: 0
+    tags: 16928
+    functionName: MaterialsRenderFace
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD0/FacingLeaves_4.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD0/Fronds_2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD0/Leaves_3.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD1/FacingLeaves_4.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD1/Fronds_2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD1/Leaves_3.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD2/FacingLeaves_4.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD2/Fronds_2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/LOD2/Leaves_3.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Materials/M_Trial_Fir_Leaves.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Materials/M_Trial_grass_beech_forest_02.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Materials/M_Trial_grass_beech_forest_03.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Materials/M_Trial_Herbs_atlas v2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Materials/Fire.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Materials/Leaves 1.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Materials/Leaves2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Materials/M_Church_rosette_glass.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Materials/sandstone_church_kolor_glass.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Materials/M_beech_leaves.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Materials/M_blackberry.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Materials/M_deadtree_branch.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Materials/M_Wild_rose.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Arcane/ArcaneRunes_Atlas.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Arcane/VikingRunes.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Blood/BloodLiquid_Slow_thick.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Blood/BloodRibbon.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/DeathIce/DeathIce_Casting_swirl_add_soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Fire/Fire_AlphaDistort_Ramped.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Holy/HolySmoke.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Holy/HolyStar_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Holy/Pentagram_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_BloodLiquid_Slow_thick.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_mat_Portal_Rift_Rift.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_MusicalNotes_Alpha_DS.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_MusicalNotes_Glow_DS.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_SnowFlake_Static_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_SpeedTrail_Raibon 1.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_SpeedTrail_Raibon 2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Loot/Loot_SpeedTrail_Raibon.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Nature & Fairy/LeafAtlas_Greyscale.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Nature & Fairy/VinesTrail_Panning.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Others/Grad_Fresnel_Coin_Gold.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Others/Grad_Fresnel_Green.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Others/Grad_Fresnel_Purple_Tech.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Others/Grad_Fresnel_Red.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/OverlyToony/AnimeSmoke_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/OverlyToony/SlashFlipbook_Windy.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/FullRainbowFlare.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/ImpactLightrays_Blurry 1.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/RainbowBeam_lootbeam_NoGaps.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/RainbowNoise_Scaled2_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/RainbowNoise_Slow_Scaled.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Rainbow/RainbowSided_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/AnimeSlash.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Circle_Add_Flowy_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Circle_Generic_Hollow.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Circle_NegativeSpaceMiddleDot.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_AnamorphicWide.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_Cross.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_FatDot_Add_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_FatDot_Additive.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_FatDot_Alpha_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_Glint.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_Glowdot.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_GlowdotPickbook_Add.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_GlowdotPickbook_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_SoftCross_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_SoftStarburstImpact.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Flare_Spiky_DirectionalSoft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/FuzzAdd.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/FuzzAdd_Default.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/FuzzAdd_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/FuzzAlpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/FuzzAlpha_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Gradient_BottomTop.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/ImpactFlare_2_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/ImpactFlare_2_Distorted.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/ImpactLightrays.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/ImpactLightrays_Add.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/ImpactLightrays_Blurry.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/LightFlash.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/LightFlash_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Nokdef_AlphaFuzzball_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Polarized_AOEIndicatorTech.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/SilkyPanningNoise.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/SilkyPanningNoise_Inverted_Distorted.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Generic_Add_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Generic_AlphaSoft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Harsh_Add_Softer.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Harsh_Add_SphericalErosion.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Harsh_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Harsh_Alpha_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_HarshBlack_Add_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_HarshBlack_Soft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Twirly_AddSoft.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Smoke_Twirly_Dissolve.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/Star_FourSides_Fat.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/White_AlphaDouble.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/White_AlphaDouble_10xBright.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shared/White_AlphaDouble_HyperBright.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/Electric_Thin.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/ElectricityFlipbook.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/ElectricNoise_Quick_DoubleFade.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/EletroBall_MainSphere.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/ShockTrail.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Shock/ShockTrail_NoFade_Quick.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Tech/Tech_Hex4_add.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/AlphaTrail_Smoky.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/ShockTrail_NoTapering.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Spark2_Additive.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/SpeedTrail.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/SpeedTrail_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail1.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail1_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_Lootbeam_Runic.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_SmokyAlpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_SmokyAlpha_ColorRampedRed.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_UniverseNoTapering.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_WavySwirlBlue.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_WavySwirlPurple.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_WavySwirlYellow.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_WispyGeneric_Add.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Trail_WispyGeneric_Alpha.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Trails/Tral3.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Wind/Wind_Blade_Blast_AdditiveOverlay_VerticalPanning.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Wind/Wind_Blade_Blast_AdditiveOverlay_VerticalPanning_QuadFade.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Wind/Wind_Blade_Blast_AdditiveOverlay_VerticalPanning_QuadFade_Slower.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Materials/Wind/Wind_Blade_Blast_AdditiveOverlay_VerticalPanning_Slower.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Shaders_Reforged/UberFXSG.shadergraph
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Spark.mat
+      toggle: 0
+      value: -1
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - 0
+    - 0
+    - 
+    lastObjects:
+    - Assets/ValemStudio/Materials/New Material 1.mat
+    - Assets/ValemStudio/Materials/New Material.mat
+    - 
+  IsBigTicket: 0

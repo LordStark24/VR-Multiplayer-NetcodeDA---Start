@@ -1,0 +1,300 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Scene 02 - Multiple Materials Per Object
+  m_EditorClassIdentifier: 
+  data:
+    name: Avoid Having Multiple Materials on the Same Object.
+    description: "<b>\u2022 What It Does:</b> Having more than one material per mesh increases draw calls.\n\n<b>\u2022 Our Modification: </b>Limiting objects to one material keeps rendering fast and avoids batching issues."
+    state: 0
+    level: 1
+    tags: 16960
+    functionName: MultipleMaterials
+    noFix: 1
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-2125740345
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-126177719
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561891468363-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1206161062
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562037680209-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-2037369330
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-642842044
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1518446931
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1040183984
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561195177205-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-6072175432403910187-189163831
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561670809598-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-123356058
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1350996932
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561679551046-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101560898038797-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1688309142
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562312970119-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562185171950-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-352600231
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-2125291898
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1236919516
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1222712742
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1682644595
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561896163608-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1053567115
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1998687591
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8128836856172522543-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1252443451
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-810210723
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-4278315095257794535-1320217115
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1000143361
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1564347444
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-62214922
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-929937921
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1090103332
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101560908545353-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561950136315-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562694828968-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1440449854
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1209814277
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-6756871387758010172-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-3155248291930754943-189163831
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1816343815
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562295374788-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561104341237-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561071054267-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101560861563780-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-1609461127323182234-1315117354
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562301178720-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-862191293
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1295992578
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-700708306
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-353925093
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-1609461127323182234-1564117820
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562374553069-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1223638616
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-61505009
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-541728108
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-689724467
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-1609461127323182234-739609482
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-3665412438768002800-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562564508763-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-788906507
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1306496029
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-5719515032287254613-138634810
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1885315939
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-1609461127323182234-1928357332
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1683730079
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1782124459
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562061132751-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1225313205
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-541771758
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561757212131-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562920111512-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-4278315095257794535-189163831
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8128836856390212436-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562097983944-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-5571845308908410788-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-3155248291930754943-1320217115
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101561868019749-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1809840731
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1233412188
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-792927862
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1935966583
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101560900533821-1441609297
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-1010704942
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-2091636147603191694-699506222
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-6072175432403910187-1320217115
+      toggle: 0
+      value: 2
+    - guid: GlobalObjectId_V1-2-fe0ec442d08e9b84aa4a4b7f8a71f4cf-8907101562010527788-1441609297
+      toggle: 0
+      value: 2
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues: []
+    lastObjects: []
+  IsBigTicket: 0

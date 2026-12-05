@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 07 - Materials Simple Lit
+  m_EditorClassIdentifier: 
+  data:
+    name: Some Lit Materials may be Converted to Simple Lit
+    description: "<b>\u2022 What It Does:</b> Simplifies material shaders, reducing GPU workload and calculation complexity.\n\n<b>\u2022 Our Modification: </b>Using simpler materials reduces shader complexity, improving performance, especially for mobile VR applications."
+    state: 0
+    level: 1
+    tags: 544
+    functionName: MaterialsSimpleLit
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Materials/LowPolyInterior_BG.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Materials/LowPolyInterior_MAIN.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_BG.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_GLASS.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Grass.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Light.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Light2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Light3.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Light4.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_MAIN.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Materials/LowPolyOffice_Painting.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Ads.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_BgBuilding_01.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_BgBuilding_02.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_BgBuilding_03.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_01_Blue.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_02_Pink.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_03_Green.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_04_Pink2.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_05_White.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_06_Red.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_07_Purple.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_08_Blue.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Emissive_09_Orange.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Floor.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Food.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Glass.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Main.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFi_Warning.mat
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Materials/M_LP_SciFiCity_BG.mat
+      toggle: 0
+      value: -1
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - Universal Render Pipeline/Lit
+    - 
+    lastObjects:
+    - Assets/ValemStudio/Materials/M_MaterialExemple_Standard.mat
+    - 
+  IsBigTicket: 0

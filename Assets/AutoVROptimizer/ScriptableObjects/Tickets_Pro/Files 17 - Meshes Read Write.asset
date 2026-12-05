@@ -1,0 +1,799 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 17 - Meshes Read Write
+  m_EditorClassIdentifier: 
+  data:
+    name: Disable Meshes Read Write
+    description: "<b>\u2022 What It Does:</b> Allows meshes to be read and written at runtime, which can increase memory usage.\n\n<b>\u2022 Our Modification: </b>Disabling \"Read/Write Enabled\" prevents unnecessary memory duplication, saving resources and improving performance."
+    state: 0
+    level: 1
+    tags: 18464
+    functionName: MeshesReadWrite
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/Animated Hands/Animations/l_hand_default_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Animations/l_hand_fist_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Animations/l_hand_pinch_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Animations/r_hand_default_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Animations/r_hand_fist_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Animations/r_hand_pinch_anim.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Models/l_hand_skeletal_lowres.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Animated Hands/Models/r_hand_skeletal_lowres.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/M4A1 Sopmod.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/SceneRoom.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/SM_Base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/SM_Base2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/SM_Base_Collider.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Glass3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/MuzzleFlashCone.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Plaster.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Rocks.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/SphereHalfLowPoly2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/SphereQuad.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/StarPrimitives.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Stone1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/WoodChips.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/AK74.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/ANPEQ15.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/Bennelli_M4.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/ELCAN.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/Flash.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/M2_50cal.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/M4_8.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/M107.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/M249.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/M1911.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/RGD-5.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/RPG7.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/Smoke.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/SR_Scope_00.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/TAN_LR_Scope_01.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Models/Uzi.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_01.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_02.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_03.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_04.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_05.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_06.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Models/Flowers/Flower_07.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/herb_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_Fir_01_Plant.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_Fir_03_Medium.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_Fir_05_Standalone_cheap.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_forest_heather.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_grass_beech_forest_02_1.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_grass_beech_forest_03_3.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Models/Trial_herb_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/altar_candle.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/angel_figurine.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Big_gate_portal.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Big_rock_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Big_rock_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Big_rock_3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Candle_big.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/candle_small.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/cart_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/cart_wheel.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/cart_wheel_broken.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/catafalque.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_bell.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_big_wooden_casing.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_door_chain.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_rafter_big_ends.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_rafter_big_middle.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_rafter_small_ends.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_rafter_small_middle.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Church_roof_woods_big.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Church_roof_woods_big_T.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Church_roof_woods_small.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_small_wooden_casing.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Church_stone_corner.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_tower.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_window.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/church_window_X2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Church_wood_bell.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/coffin_broken_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/coffin_broken_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/coffin_cap.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/coffin_down.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/cofin_cross.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/column_square_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/column_square_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/dead_fern.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/death_statue.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/door_big_left_wing.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/door_big_right_wing.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/door_handle.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/door_small.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/dyke_roof_bend90_big.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/dyke_roof_big.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_big_gate_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_big_gate_rossete_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_big_rossete_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_half.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small_door_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small_door_portal.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small_gate_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small_triangle_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_small_triangle_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_triangle_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/firewall_triangle_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Floor.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/gargoyle_model.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/gargoyle_wings.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/gargoyle_without_wings.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/goblet_embers.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/goblet_fire_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_4.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_5.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_6.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Grave_7.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/grave_pickaxe.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/grave_shovel.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/iron_candlestick.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/iron_torch_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/iron_torch_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/iron_torch_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_01_A.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_05_A.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_05_B.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_05_C.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_06_A.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_06_B.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_06_C.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_06_D.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_Wall_rock_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_wall_rock_portal_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/ivy_wall_rock_portal_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/rock_skull_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/rock_skull_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/rock_skull_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/rock_skull_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Rock_stairs_set_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Rock_stairs_set_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_big_stones_half.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Roof_big_x2_T.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Roof_big_x2_tiled.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Roof_big_x2_to_tile_half.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_cap.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Roof_small_x2_tiled.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stone_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stone_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stone_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stone_center.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stones_big.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stones_big_tower.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stones_small.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/roof_stones_small_tower.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/rossete_window.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_arches_01_A.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_arches_01_B.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_arches_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_arches_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_column_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_column_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_column_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_element_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_element_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_element_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_element_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_element_05.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_grave_body_cloth.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_plate_sculpt.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sarcophagus_stone_knight.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_rock_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_rock_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_rock_3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_rock_4.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_rock_5.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_window.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/small_window_noglass.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/socle.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stair_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stair_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stair_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stair_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stair_05.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/stone_cross.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Stone_step.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/sword_Stone.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_05.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/tile_06.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_02_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_03_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_05.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_06_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_07.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x1_08.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_big_x05_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_rock_1.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_rock_2.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_rock_3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wall_rock_portal_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wall_small_door_portal.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_small_x1_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_small_x1_02_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_small_x1_03_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_small_x1_04_base.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Wall_small_x04_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_04.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_05.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_06.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_07.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_08.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wax_09.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_candlestick.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_middle_purlin__01.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_middle_purlin__02.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_middle_purlin__03.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_middle_purlins_x3.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_roof_big_purlin.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_roof_normalize_purlin.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/wood_roof_small_low.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/ConeWide.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/Cylinder_TaperedBottomsUpFlipped.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/DiscRadialUV_Twisted.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/DiscRadialUV_Twisted_Flipped.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_cylinder_001_vertical.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_cylinder_002.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_sphere_004.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_tornade_001_1.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_tornade_002_2.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_tornade_002_3.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/fbx_tornade_003_2.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/HalfCircle_Soulercoaster.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/InfiniteBackground_Better.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/LiquidLoop.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/PlanarCone.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/RadialUV_Disc_Dense.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/SimplePlane_Decal.FBX
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/Soulercoaster_Circular.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/UVSphere_FlatPoles.fbx
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Models/WindCone_Big.fbx
+      toggle: 0
+      value: -1
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - True
+    - True
+    lastObjects:
+    - Assets/ValemStudio/Meshes/cat 1.fbx
+    - Assets/ValemStudio/Meshes/cat.fbx
+  IsBigTicket: 0

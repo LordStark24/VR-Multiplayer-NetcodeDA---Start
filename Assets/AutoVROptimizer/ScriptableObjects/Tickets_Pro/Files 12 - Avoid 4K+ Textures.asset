@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 12 - Avoid 4K+ Textures
+  m_EditorClassIdentifier: 
+  data:
+    name: Avoid Using 4k+ Textures
+    description: "<b>\u2022 What It Does:</b> Allows for the import of high-resolution textures, which may increase memory and processing demand.\n\n<b>\u2022 Our Modification: </b>Reducing texture resolution below 4K ensures lower memory usage with little to no visual loss in quality, optimizing performance for VR."
+    state: 0
+    level: 1
+    tags: 16672
+    functionName: Avoid4kTextures
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_01_BC.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_01_N.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_02_BC.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_02_N.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_03_BC.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_03_N.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_01_BC.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_01_N.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_02_BC.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_02_N.png
+      toggle: 0
+      value: 8192
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_bark_01_BC.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_bark_01_MT_AO_G.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_fir_bark_01_N.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_leaves_BC_T.TGA
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_leaves_MT_AO_G.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_leaves_N.TGA
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_BC_H.TGA
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_H.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_MT_AO_SM.tga
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_stone_wall_01_N.TGA
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_02_BC_H.TGA
+      toggle: 0
+      value: 4096
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_stone_wall_02_MT_AO_SM.tga
+      toggle: 0
+      value: 4096
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - 8192
+    lastObjects:
+    - Assets/ValemStudio/Textures/T_ExempleTexture.jpg
+  IsBigTicket: 0

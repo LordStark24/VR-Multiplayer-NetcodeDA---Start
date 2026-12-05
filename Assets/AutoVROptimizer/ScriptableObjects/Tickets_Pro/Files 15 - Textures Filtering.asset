@@ -1,0 +1,271 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 15 - Textures Filtering
+  m_EditorClassIdentifier: 
+  data:
+    name: Avoid Using Trilinear Textures Filtering
+    description: "<b>\u2022 What It Does:</b> Determines how texture pixels are interpolated. Bilinear filtering is faster, while trilinear filtering offers smoother transitions between mipmaps levels. \n\n<b>\u2022 Our Modification: </b>Testing between Bilinear and Trilinear helps find the right balance between performance and visual quality for your textures."
+    state: 0
+    level: 1
+    tags: 16672
+    functionName: TexturesFiltering
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/ReflectionProbe-1.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Scenes/LowPolyInterior_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Scenes/LowPolyInterior_Overview/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_herbs_atlas_BC.tga
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Altar_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_angel_figurine_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Cart_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_light_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Church_floor_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Coffin_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Column_square_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Death_statue_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Door_church_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Fern_dead_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Gargoyle_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_03_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_04_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_07_N.tga
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_body_cloth_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_01_S.tga
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_stone_wall_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Moss_detail_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Moss_detail_02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_03_detail_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_detail_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail__02_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail__03_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Roof_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_planks_01_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Sandstone_02_church_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Sandstone_church_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_1_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_2_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_3_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stairs_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stone_corss_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_detail_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_detail_N_1.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_step_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Tiles_N.TGA
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-1.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-2.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-3.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-4.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-5.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-6.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/ReflectionProbe-1.exr
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Beech_bark_medium_01_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_beech_leaves_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_blackberry_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_dead_leaves_BC.tga
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_dead_leaves_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_bark_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Wild_rose_N.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/AnimeImpacts_Packed.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/AnimeSmoke_Flip.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/Bolt_KeyNoise.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/FireQuad_Stylized.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/MaskPacked.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/PackedNoises_Organic.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/Shields_Packed.png
+      toggle: 0
+      value: 2
+    - guid: Assets/Piloto Studio/Textures/WackyGrads.tga
+      toggle: 0
+      value: 2
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Headset/HeadsetOutline.png
+      toggle: 0
+      value: 2
+    - guid: Assets/SwitchbackGames/BulletTracers/Scenes/Demo_Scene/ReflectionProbe-0.exr
+      toggle: 0
+      value: 2
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - Trilinear
+    - Trilinear
+    lastObjects:
+    - Assets/ValemStudio/Textures/T_ExempleTexture 1.jpg
+    - Assets/ValemStudio/Textures/T_ExempleTexture.jpg
+  IsBigTicket: 0

@@ -1,0 +1,1414 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f851f310b170d46a2387d5cc9d7008, type: 3}
+  m_Name: Files 01 - Textures Crunch Compression
+  m_EditorClassIdentifier: 
+  data:
+    name: Use Texture Crunch Compression
+    description: "<b>\u2022 What It Does:</b> Uses advanced compression to reduce texture file size and memory usage with minimal quality loss. \n\n<b>\u2022 Our Modification: </b>Enabling Crunch Compression reduces load times and overall memory footprint, which is crucial for mobile VR.\n\nNote that crunch compression can produce some slight artefacts, while some textures, such as UI or fonts, need to remain precise. For this reason, we ignore Sprites (2D and UI) and Normal maps in the search."
+    state: 0
+    level: 1
+    tags: 16672
+    functionName: TextureCrunchCompression
+    noFix: 0
+    noRestore: 0
+    hide: 0
+    concernedObjects:
+    - guid: Assets/_Project/Images/Campfire Under Emerald Northern Lights.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Default_Icon.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Foreground-Only-512x512.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Frosted glass quarantine zone overlay.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Interwoven neon tower maze.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Moonlit Mansion with a Crimson Door.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Rooftop VR portrait with DND wordmark.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/Spatial-Tile-Background-512.png
+      toggle: 0
+      value: -1
+    - guid: Assets/_Project/Images/White Car Games Arcade Emblem.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Ata Khani/Modular Sewer Props/Textures/Cloth_Lights MaskMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Ata Khani/Modular Sewer Props/Textures/Cloth_Lights_basecolor.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Ata Khani/Modular Sewer Props/Textures/Cloth_Lights_Cloth_Lights_Emissive.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Ata Khani/Modular Sewer Props/Textures/Trim_Wood MaskMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Ata Khani/Modular Sewer Props/Textures/Trim_Wood_basecolor.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/Broadleaf_Desktop_Atlas 1.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/Broadleaf_Desktop_Atlas_Billboards 1.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Broadleaf_Desktop 1 Materials/BroadleafBark 1.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/Materials/M4A1 Sopmod Body Diffuse.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/Materials/M4A1 Sopmod Iron Sight Diffuse.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Models/Demo/Materials/M4A1 Sopmod Magazine Diffuse.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-0_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-0_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-0_comp_shadowmask.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-1_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-1_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/Lightmap-1_comp_shadowmask.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/PC_Demo/ReflectionProbe-1.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/BrickBulletDecal3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/BrokenGlassDecal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Concrete.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/DirtBulletDecal2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/DirtBulletDecal3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Dust1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Dust2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Falloff2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/GlassDiffuse.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/GlassNormal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Lazer.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Leaf.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/MetalBulletDecal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Particle.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Plaster.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Rock2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Rocks.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Smoke.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/SmokeTrails.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Splash01Mid_6x5_lum.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/Stone.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterDropMobile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterSplash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WaterSplashMobile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WoodChipTexture.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Impact/WoodDecal2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/Flame1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/Flame2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/Flame3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/Flame4.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash4.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash5.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash6.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash7.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash8.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Effects/Muzzle/MuzzleFlash9.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Bark.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Brick.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/BrickDisplacement.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/CalibrationFloorDiffuse 1.tif
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Concrete.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Dirt.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/DirtNormal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Foliage.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/glass.tif
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Glass2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Metal.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Plaster.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/Rock.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/KriptoFX/MuzzleFlashes/Textures/Scene/WaterBottom.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/Low Poly Weapons VOL.1/Textures_Guns.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyFantasyVillage/Textures/Texture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Scenes/LowPolyInterior_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Scenes/LowPolyInterior_Overview/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyInterior/Textures/Texture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyAssetBundle/LowPolyMegapolis/Textures/LowPolyMegapolis_Texture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyInterior2/Textures/InteriorTexture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyInterior2/Textures/InteriorTexture_02.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Textures/OfficeTexture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyOfficeInterior/Textures/OfficeTexture_02.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Textures/BgBuilding/T_BgBuilding_Base.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Textures/BgBuilding/T_BgBuilding_Emissive.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Textures/Floor/T_Floor_Base.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Textures/T_Texture_Sci-Fi_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolySciFiCity/Textures/T_Texture_Sci-Fi_02.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/LowPolyWeapons2/Textures/Weapons2_Texture_01.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_01_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_03_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_05_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_bark_01_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_bark_01_MT_AO_G.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_leaves_BC_T.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_Fir_leaves_MT_AO_G.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_forest_heather_01_A_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_forest_heather_01_AO_Sm.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_forest_heather_01_TM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_02_BC_M.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_02_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_02_T.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_03_BC_M.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_03_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_grass_beech_forest_03_T.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_herbs_atlas_AO.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/Foliage Trial/Textures/T_herbs_atlas_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/NatureManufacture Wind/3DNoise.psd
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/NatureManufacture Wind/GustNoise.psd
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Particle_Textures/candlefire.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Particle_Textures/Fire.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Particle_Textures/Fog.psd
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/FX/Particle_Textures/Fog.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Altar_BC_T.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Altar_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_angel_figurine_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_angel_figurine_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Big_rock_1.v.2_DetailMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Big_rock_1.v.3_DetailMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Big_rock_1.v.4_DetailMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Big_rock_1.v.5_DetailMap.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Cart_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_cart_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_light_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_light_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ceramic_floor__castle_6x6_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Church_floor_01_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Church_floor_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_church_mask.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Coffin_01_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Coffin_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Coffin_01_MT.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Coffin_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Column_square_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Column_square_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Death_statue_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Death_statue_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Door_church_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Door_church_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Fern_dead_01_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Fern_dead_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Gargoyle_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Gargoyle_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_02_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_03_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_03_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_04_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Grave_04_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_07_BC_H.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_07_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_body_cloth_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_grave_body_cloth_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_01_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_01_S.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_01_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_02_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Ivy_leaf_partickle_02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_H.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_mixed_stone_wall_02_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_stone_wall_02_MT.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_stone_wall_02_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Mixed_wall_rock_02_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Moss_detail_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Moss_detail_02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_02_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_03_detail_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Rock_detail_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail__02_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail__03_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_rock_detail_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Roof_01_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Roof_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_planks_01_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_roof_wood_planks_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Sandstone_02_church_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sandstone_02_church_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Sandstone_church_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Sandstone_church_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_1_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_1_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_2_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_2_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_3_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_sarcophagus_3_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stairs_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stairs_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stone_corss_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Stone_corss_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_detail_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_step_BC_H.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_stone_step_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Tiles_AO.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Tiles_BC.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Tiles_MT.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Models/Textures/T_Tiles_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-0_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-0_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-1_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-1_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-2_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-2_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-3_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-3_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-4_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-4_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-5_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-5_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-6_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/Lightmap-6_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-1.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-2.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-3.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-4.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-5.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Graveyard_Demo/ReflectionProbe-6.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/Lightmap-0_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/Lightmap-0_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/Lightmap-1_comp_dir.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/Lightmap-1_comp_light.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Scenes/Overview_Scene/ReflectionProbe-1.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/Grass_1.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/Grass_2.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/Grass_3.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/Grass_4.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/Grass_5.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture1_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture1_h.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture2_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture2_h.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture3_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture3_h.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture4_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture4_h.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture5_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture5_h.jpg
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture6_d.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Terrain Textures/GroundTexture6_h.jpg
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Beech_bark_medium_01_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Beech_bark_medium_01_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_beech_leaves_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_beech_leaves_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_blackberry_AO.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_blackberry_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_blackberry_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_dead_leaves_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_01_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_01_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_01_T.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_02_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_02_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_02_T.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_03_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_03_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_03_T.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_bark_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_deadtree_bark_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_01_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_01_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_01_T.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_02_BC.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_02_M.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_tree_02_T.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Wild_rose_BC.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Imported Packages/NatureManufacture Assets/PBR Graveyard/Trees/Models/Textures/T_Wild_rose_MT_AO_SM.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Shaders_Reforged/Gradient.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Shaders_Reforged/Pink.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AlphaCircle.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeImpacts_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeSlash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeSlashFlipbook.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/AnimeSmoke_Flip.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/ArcaneRing.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/ArcaneRing_Runes.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/ArcaneRunes_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/BloodRibbon.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Bolt_KeyNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/BubblesWater.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Chromatic_Psychodelic2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/circle_04.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/CrystalNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Disolve_Twirly.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Electric_Pickbook2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Electricity.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FireNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FireQuad_Stylized.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_AnamorphicWide.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Cross.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_FatDot.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Glint.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Glowdot.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Rainbow_180.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Rainbow_360.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_SoftCross.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flare_Ultrawide.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FlarePacked.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Flecks_Fluid.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Fleks_AlphaClipped.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Fleks_Shiny.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/FlowyTwotone_Trail.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Galaxy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Glowdots_Speckles.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/gradient_001 - Copy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/gradient_002.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/gradient_002_Clamped.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Gradient_003 - Copy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Gradient_003.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/gradient_004.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/gradient_horizontal_Simple.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Gradient_Quad.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Gradient_Quad03.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/GroundTech_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/HexTiles_HexagonInception.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Hit_Spikes.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/HolySymbols_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/IceNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Impact_Lightrays.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Impact_LightraysBlurry.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/LeafAtlas_Nature.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/LightFlash.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/LightRay_Generic.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/ManaSpecks.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MaskPacked.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Matcaps/SpecularGlobe.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MusicalNotes.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/MusicalNotes_Glow.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/muzzle_05_rotated.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Noise_SuperContrasted.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Noise_Water.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/NoiseCloudy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Packed_HolyDust.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/PackedNoises_Generic.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/PackedNoises_Organic.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/PearlyRainbowNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Polarized_Circle.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowColors.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowFlare.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowMirrorNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowRound.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RainbowSided.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RemasterList/Notes 1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/RibbonTwirly.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_MiddleNegativeSpace.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_Nature.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_ShockwaveLiquidy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Ring_Soft_Thin.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Shields_Packed.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Shock_Pickbook.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SmokeHarsh.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SmokeHarsh_BlackSpots.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SmokePuff_Quad.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SmokePuff_Twirly.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SmokyRibbon.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SnowflakeFlare.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Spark_1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Spark_3.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Spark_5.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/spark_05_rotated.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Spark_6.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/spark_07.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Sparks_Atlas.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Speckle_Cluster.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Star_FourSide.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Star_FourSide_Fat.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/StarburstImpact.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/SwordSlash_Anime_Square.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/T_GradientNoise001.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/T_Snowflake_V20.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tapered_HorizontalGrad.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tech_Hexagons.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tech_Packed_002.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tech_SimpleShapesPickbook.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tech_TexturesPacked.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/TechnoNoise.TGA
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/TechSquare.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/tex_Noise_Caustic_001.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/tex_Rift.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/trace_07_rotated.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Trail_SmokyArcane.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Trail_Wavy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Trail_WispyGeneric.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Fire_dissolve_04.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Noise_05.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Noise_13.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Noise_18.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Noise_32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Tx_Noise_36.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/UniverseTile.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Viking_Runes.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/Vines.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/VoidRibbon.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WackyGrads.tga
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WaveTrail.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WebbedNoise.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/White.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WindBlades.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Piloto Studio/Textures/WindStreak_Clamped.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.3.2/Starter Assets/DemoSceneAssets/Textures/Concrete_Albedo.tif
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.3.2/Starter Assets/DemoSceneAssets/Textures/Concrete_Metallic.tif
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.3.2/Starter Assets/Textures/DefaultMaterial_AO.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothControllers_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothControllers_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothHands_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/BothHands_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HandCursor_mac_32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HandCursor_win_64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HeadsetCursor_mac_32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/HeadsetCursor_win_64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftController_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftController_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftHand_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/LeftHand_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightController_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightController_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightHand_mac32.png
+      toggle: 0
+      value: -1
+    - guid: Assets/Samples/XR Interaction Toolkit/3.6.1/XR Interaction Simulator/UI/Cursors/RightHand_win64.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/MuzzleFlash_Bright_WhiteYellow.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/MuzzleFlash_Bright_YellowOrange.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/MuzzleFlash_Rounded.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/MuzzleFlash_SmallerDarker.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Materials/Muzzle_Flash/MuzzleFlash_SmallerLighter.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Scenes/Demo_Scene/ReflectionProbe-0.exr
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleFlash_Puffy.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleFlash_RaggedCircular.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleFlash_Soft.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleLight_Cookie.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/MuzzleSpark_Streak.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/SmokePuff.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/SmokeTexture1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/SmokeTexture2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/TracerRound_Alternate1.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/TracerRound_Alternate2.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/TracerRound_Soft.png
+      toggle: 0
+      value: -1
+    - guid: Assets/SwitchbackGames/BulletTracers/Textures/TracerRound_TailThinner.png
+      toggle: 0
+      value: -1
+    - guid: Assets/TextMesh Pro/Sprites/EmojiOne.png
+      toggle: 0
+      value: -1
+    ticketValue: 0
+    savedInFixAll: 0
+    lastValues:
+    - False
+    - False
+    lastObjects:
+    - Assets/ValemStudio/Textures/T_ExempleTexture 1.jpg
+    - Assets/ValemStudio/Textures/T_ExempleTexture.jpg
+  IsBigTicket: 0

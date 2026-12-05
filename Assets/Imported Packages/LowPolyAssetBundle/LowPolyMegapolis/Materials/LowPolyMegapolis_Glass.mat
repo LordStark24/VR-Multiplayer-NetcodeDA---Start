@@ -43,6 +43,7 @@ Material:
   - TransparentBackface
   - MOTIONVECTORS
   - DepthOnly
+  - SHADOWCASTER
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -283,6 +284,8 @@ Material:
     - _ReceivesSSR: 1
     - _RefractionModel: 0
     - _SSRefractionProjectionModel: 0
+    - _ScreenSpaceReflections: 1
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShiverDirectionality: 0.5
     - _ShiverDrag: 0.2
     - _Smoothness: 0.7
@@ -324,7 +327,7 @@ Material:
     - _ZWrite: 0
     m_Colors:
     - _BaseColor: {r: 0.4186988, g: 0.71653605, b: 0.9150943, a: 0.18431373}
-    - _Color: {r: 0.35457453, g: 0.68348557, b: 0.9056604, a: 0.27450982}
+    - _Color: {r: 0.41869876, g: 0.71653605, b: 0.9150943, a: 0.18431373}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
