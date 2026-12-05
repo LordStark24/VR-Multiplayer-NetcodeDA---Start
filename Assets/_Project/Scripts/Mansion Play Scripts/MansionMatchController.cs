@@ -19,6 +19,14 @@ public class MansionMatchController : NetworkBehaviour
     [SerializeField, Min(1f)]
     private float matchDurationSeconds = 360f;
 
+    [Header("Match Start")]
+    [SerializeField, Min(1f)] private float countdownSeconds = 3f;
+    [SerializeField, Min(0f)] private float orientationSeconds = 1f;
+    private bool testStart;
+
+    // The orientation period is included in the shared network deadline.
+    public float CountdownDuration => countdownSeconds;
+
     [Header("Ammo Pickup Spots")]
     [SerializeField] private AmmoPickup[] ammoPickupSpots = new AmmoPickup[5];
 
@@ -139,8 +147,8 @@ public class MansionMatchController : NetworkBehaviour
         if (phase.Value != MatchPhase.WaitingForPlayers)
             return;
 
-        phaseEndTime.Value = NetworkManager.ServerTime.Time + 5d;
-        phase.Value = MatchPhase.Countdown;
+        testStart = true;
+        BeginCountdown();
     }
 
     public override void OnNetworkDespawn()
@@ -170,6 +178,15 @@ public class MansionMatchController : NetworkBehaviour
         }
 
         double now = NetworkManager.ServerTime.Time;
+
+        if (phase.Value == MatchPhase.Countdown && !testStart &&
+            !EveryoneReady())
+        {
+            phase.Value = MatchPhase.WaitingForPlayers;
+            phaseEndTime.Value = 0d;
+            Debug.LogWarning("[Match] Readiness changed; waiting again.");
+            return;
+        }
 
         if (phase.Value == MatchPhase.Countdown &&
             now >= phaseEndTime.Value)
@@ -221,39 +238,39 @@ public class MansionMatchController : NetworkBehaviour
         }
     }
 
-    private void TryStartWhenEveryoneReady()
+    private bool EveryoneReady()
     {
         if (connectionManager == null)
-        {
-            connectionManager =
-                UnityEngine.Object.FindFirstObjectByType<ConnectionManager>();
-        }
+            connectionManager = Object.FindFirstObjectByType<ConnectionManager>();
 
         if (connectionManager == null || connectionManager.IsBusy)
-            return;
+            return false;
 
         var session = connectionManager.CurrentSession;
         var expectedIds = connectionManager.ExpectedMansionPlayerIds;
-
         if (session == null || expectedIds == null || expectedIds.Length == 0)
+            return false;
+
+        return expectedIds.All(id => session.Players.Any(player =>
+            player.Id == id &&
+            player.Properties.TryGetValue("mansion_ready", out var ready) &&
+            ready.Value == session.Id));
+    }
+
+    private void TryStartWhenEveryoneReady()
+    {
+        if (!EveryoneReady() || !TryConfigureAmmoPickups())
             return;
 
-        bool everyoneReady = expectedIds.All(id =>
-            session.Players.Any(player =>
-                player.Id == id &&
-                player.Properties.TryGetValue("mansion_ready", out var ready) &&
-                ready.Value == session.Id));
+        BeginCountdown();
+    }
 
-        if (!everyoneReady)
-            return;
-
-        if (!TryConfigureAmmoPickups())
-            return;
-
-        phaseEndTime.Value =
-            NetworkManager.ServerTime.Time + matchDurationSeconds;
-
-        phase.Value = MatchPhase.Playing;
+    private void BeginCountdown()
+    {
+        phaseEndTime.Value = NetworkManager.ServerTime.Time +
+            orientationSeconds + countdownSeconds;
+        phase.Value = MatchPhase.Countdown;
+        Debug.Log("[Match] Arena revealed; synchronized countdown started.");
     }
 
     private void CheckFinishAcknowledgements()

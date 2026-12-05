@@ -145,6 +145,7 @@ public class ConnectionManager : MonoBehaviour
         ExpectedMansionPlayerIds = (string[])expectedPlayerIds.Clone();
 
         connectionBusy = true;
+        Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginArena();
 
         try
         {
@@ -248,8 +249,6 @@ public class ConnectionManager : MonoBehaviour
                 $"Connected: {afterJoin != null && afterJoin.IsConnectedClient} | " +
                 $"Shutting down: {afterJoin != null && afterJoin.ShutdownInProgress}");
 
-            await ReportMansionReadyAsync();
-
             Debug.Log(
                 $"[Mansion] Connected | Scene: {sceneName} | " +
                 $"Session: {currentSession.Id}");
@@ -258,9 +257,13 @@ public class ConnectionManager : MonoBehaviour
 
             await GetComponent<GameVoiceChat>().JoinSessionAsync(
                 currentSession.Id, LocalDisplayName);
+
+            // Publish readiness only after local connection setup has completed.
+            await ReportMansionReadyAsync();
         }
         catch
         {
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.ShowFailure();
             OnConnectionEvent?.Invoke(ConnectionState.Failed);
             throw;
         }
@@ -293,10 +296,10 @@ public class ConnectionManager : MonoBehaviour
 
     public async Task ReturnToSocialHubAsync()
     {
-        if (connectionBusy || currentSession == null)
+        if (connectionBusy)
         {
             throw new System.InvalidOperationException(
-                "The connection is busy or no session is active.");
+                "The connection is busy.");
         }
 
         if (string.IsNullOrEmpty(SocialHubSceneName) ||
@@ -307,6 +310,7 @@ public class ConnectionManager : MonoBehaviour
         }
 
         connectionBusy = true;
+        Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginReturn();
 
         try
         {
@@ -314,12 +318,22 @@ public class ConnectionManager : MonoBehaviour
 
             Debug.Log("[Hub] Leaving mansion.");
 
+            bool noSessionToLeave = currentSession == null;
             await GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
-            await currentSession.LeaveAsync();
-            currentSession = null;
+            // A failed arena connection may not have created a session.
+            if (currentSession != null)
+            {
+                await currentSession.LeaveAsync();
+                currentSession = null;
+            }
 
             var network = Unity.Netcode.NetworkManager.Singleton;
+            if (noSessionToLeave && network != null && network.IsListening &&
+                !network.ShutdownInProgress)
+            {
+                network.Shutdown();
+            }
             float deadline = Time.realtimeSinceStartup + 15f;
 
             while (network != null &&
@@ -379,6 +393,7 @@ public class ConnectionManager : MonoBehaviour
             rigRoot.position -= horizontalOffset;
 
             ExpectedMansionPlayerIds = null;
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.EndArena();
 
             var options = new SessionOptions
             {
@@ -441,6 +456,7 @@ public class ConnectionManager : MonoBehaviour
         }
         catch
         {
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.ShowFailure();
             OnConnectionEvent?.Invoke(ConnectionState.Failed);
             throw;
         }

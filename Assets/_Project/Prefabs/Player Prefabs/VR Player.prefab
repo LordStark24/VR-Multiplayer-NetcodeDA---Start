@@ -2081,6 +2081,7 @@ GameObject:
   - component: {fileID: 7250058857950405712}
   - component: {fileID: 3571202225600894340}
   - component: {fileID: 4453703946959251290}
+  - component: {fileID: 1570924686741914534}
   m_Layer: 2
   m_Name: VR Player
   m_TagString: Untagged
@@ -2226,6 +2227,22 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+--- !u!114 &1570924686741914534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183707270881355538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92d828bf767724c9f9ddb439308fe16b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaStartPresentation
+  headCamera: {fileID: 5113115139522849369}
+  waitingWarningSeconds: 120
+  revealFadeSeconds: 0.5
+  additionalGameplayBehaviours: []
 --- !u!1 &3197320633640300819
 GameObject:
   m_ObjectHideFlags: 0
