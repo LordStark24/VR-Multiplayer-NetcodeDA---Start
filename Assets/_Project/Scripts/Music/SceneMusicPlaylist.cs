@@ -134,6 +134,30 @@ public class SceneMusicPlaylist : MonoBehaviour
         }
     }
 
+    // This is an explicit interrupted-match stop, not a fade between songs.
+    public void FadeOutForInterruptedMatch(float duration = 2f)
+    {
+        if (!waitForMatchStart || musicSource == null)
+            return;
+        StopAllCoroutines();
+        StartCoroutine(FadeOutAndStop(Mathf.Max(0f, duration)));
+    }
+
+    private IEnumerator FadeOutAndStop(float duration)
+    {
+        float initialVolume = musicSource.volume;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            musicSource.volume = Mathf.Lerp(initialVolume, 0f,
+                Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration)));
+            yield return null;
+        }
+        musicSource.Stop();
+        musicSource.volume = trackVolume;
+    }
+
     private void OnApplicationPause(bool paused)
     {
         applicationPaused = paused;

@@ -17,6 +17,7 @@ public class ConnectionManager : MonoBehaviour
     public ISession CurrentSession => currentSession;
     public bool IsBusy => connectionBusy;
     public string[] ExpectedMansionPlayerIds { get; private set; }
+    public int ArenaMinimumPlayers { get; private set; } = 2;
     public string SocialHubSceneName { get; private set; }
     public string LocalPlayerId { get; private set; }
     public string LocalDisplayName { get; private set; } = "Gunner";
@@ -120,7 +121,8 @@ public class ConnectionManager : MonoBehaviour
     string mansionSessionId,
     string sceneName,
     int spawnIndex,
-    string[] expectedPlayerIds)
+    string[] expectedPlayerIds,
+    int minimumPlayers = 2)
     {
         if (connectionBusy || currentSession == null)
         {
@@ -143,6 +145,7 @@ public class ConnectionManager : MonoBehaviour
         SocialHubSceneName = SceneManager.GetActiveScene().name;
 
         ExpectedMansionPlayerIds = (string[])expectedPlayerIds.Clone();
+        ArenaMinimumPlayers = Mathf.Clamp(minimumPlayers, 1, 10);
 
         connectionBusy = true;
         Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginArena();

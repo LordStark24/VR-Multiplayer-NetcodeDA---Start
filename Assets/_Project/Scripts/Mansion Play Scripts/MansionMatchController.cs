@@ -11,10 +11,23 @@ public class MansionMatchController : NetworkBehaviour
         WaitingForPlayers,
         Countdown,
         Playing,
-        Finished
+        Finished,
+        Interrupted
     }
 
-    public MatchPhase CurrentPhase => phase.Value;
+    private bool interruptedLocally;
+    public MatchPhase CurrentPhase => interruptedLocally ? MatchPhase.Interrupted : phase.Value;
+
+    public const float InterruptedReturnDelay = 5f;
+    public int MinimumPlayersToContinue => minimumPlayers.Value;
+    public bool IsManualTest => testStart.Value;
+    public float InterruptedSecondsRemaining => IsSpawned && phase.Value == MatchPhase.Interrupted
+        ? (float)System.Math.Max(0d, phaseEndTime.Value - NetworkManager.ServerTime.Time)
+        : InterruptedReturnDelay;
+
+    // A local failsafe also blocks the existing weapon and health phase guards
+    // if the old controller disappears while NGO transfers ownership.
+    public void InterruptLocally() => interruptedLocally = true;
 
     [SerializeField, Min(1f)]
     private float matchDurationSeconds = 360f;
@@ -22,7 +35,10 @@ public class MansionMatchController : NetworkBehaviour
     [Header("Match Start")]
     [SerializeField, Min(1f)] private float countdownSeconds = 3f;
     [SerializeField, Min(0f)] private float orientationSeconds = 1f;
-    private bool testStart;
+    private NetworkVariable<bool> testStart = new(false,
+        NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    private NetworkVariable<int> minimumPlayers = new(2,
+        NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     // The orientation period is included in the shared network deadline.
     public float CountdownDuration => countdownSeconds;
@@ -104,7 +120,7 @@ public class MansionMatchController : NetworkBehaviour
     {
         get
         {
-            if (!IsSpawned ||
+            if (!IsSpawned || interruptedLocally ||
                 (phase.Value != MatchPhase.Countdown &&
                  phase.Value != MatchPhase.Playing))
             {
@@ -117,10 +133,20 @@ public class MansionMatchController : NetworkBehaviour
         }
     }
 
+    private void Awake()
+    {
+        // A shared match controller must survive its owning player leaving.
+        GetComponent<NetworkObject>().DontDestroyWithOwner = true;
+    }
+
     public override void OnNetworkSpawn()
     {
 
         base.OnNetworkSpawn();
+        interruptedLocally = false;
+        connectionManager = Object.FindFirstObjectByType<ConnectionManager>();
+        if (IsOwner && phase.Value == MatchPhase.WaitingForPlayers && connectionManager != null)
+            minimumPlayers.Value = connectionManager.ArenaMinimumPlayers;
 
         phase.OnValueChanged += OnPhaseChanged;
 
@@ -147,12 +173,13 @@ public class MansionMatchController : NetworkBehaviour
         if (phase.Value != MatchPhase.WaitingForPlayers)
             return;
 
-        testStart = true;
+        testStart.Value = true;
         BeginCountdown();
     }
 
     public override void OnNetworkDespawn()
     {
+        Debug.LogWarning($"[Match] Controller despawned | Object: {NetworkObjectId} | Phase: {phase.Value}");
         phase.OnValueChanged -= OnPhaseChanged;
         finalResults.OnValueChanged -= OnFinalResultsChanged;
         base.OnNetworkDespawn();
@@ -164,6 +191,34 @@ public class MansionMatchController : NetworkBehaviour
 
         if (!IsSpawned || !IsOwner)
             return;
+
+        // Make this shared scene controller follow the DA session coordinator.
+        // Existing NetworkVariable values are retained; never reset phase/time here.
+        if (NetworkManager.DistributedAuthorityMode)
+        {
+            if (!NetworkManager.ConnectedClientsIds.Contains(NetworkManager.CurrentSessionOwner))
+                return; // Session-coordinator election is still in progress.
+            if (OwnerClientId != NetworkManager.CurrentSessionOwner)
+            {
+                NetworkObject.ChangeOwnership(NetworkManager.CurrentSessionOwner);
+                return;
+            }
+            if (!NetworkObject.IsOwnershipSessionOwner)
+                NetworkObject.SetOwnershipStatus(Unity.Netcode.NetworkObject.OwnershipStatus.SessionOwner, true);
+        }
+
+        if (phase.Value == MatchPhase.Interrupted)
+            return; // Local presentation performs the delayed exit without finish ACKs.
+
+        if (phase.Value == MatchPhase.Playing &&
+            (interruptedLocally || (!testStart.Value &&
+             NetworkManager.ConnectedClientsIds.Count < minimumPlayers.Value)))
+        {
+            phaseEndTime.Value = NetworkManager.ServerTime.Time + InterruptedReturnDelay;
+            phase.Value = MatchPhase.Interrupted;
+            Debug.LogWarning("[Match] Interrupted: fewer than the minimum connected players.");
+            return;
+        }
 
         if (phase.Value == MatchPhase.Finished)
         {
@@ -179,7 +234,7 @@ public class MansionMatchController : NetworkBehaviour
 
         double now = NetworkManager.ServerTime.Time;
 
-        if (phase.Value == MatchPhase.Countdown && !testStart &&
+        if (phase.Value == MatchPhase.Countdown && !testStart.Value &&
             !EveryoneReady())
         {
             phase.Value = MatchPhase.WaitingForPlayers;
@@ -215,7 +270,7 @@ public class MansionMatchController : NetworkBehaviour
     {
         Debug.Log($"[Match] Phase: {previous} -> {current}");
 
-        if (current != MatchPhase.Finished)
+        if (current != MatchPhase.Finished || interruptedLocally)
             return;
 
         try
@@ -284,49 +339,38 @@ public class MansionMatchController : NetworkBehaviour
         if (session == null || expectedIds == null || expectedIds.Length == 0)
             return;
 
-        bool everyoneAcknowledged = expectedIds.All(id =>
-            session.Players.Any(player =>
-                player.Id == id &&
-                player.Properties.TryGetValue(
-                    "match_finished_ack", out var ack) &&
-                ack.Value == session.Id));
+        var connected = NetworkManager.ConnectedClientsIds;
+        var remainingPlayers = Object.FindObjectsByType<NetworkPlayerHealth>(FindObjectsSortMode.None)
+            .Where(player => player.IsSpawned && connected.Contains(player.OwnerClientId))
+            .Select(player => new { Health = player, Name = player.GetComponent<PlayerNameTag>() })
+            .Where(player => player.Name != null && expectedIds.Contains(player.Name.UnityPlayerId))
+            .GroupBy(player => player.Name.UnityPlayerId)
+            .Select(group => group.First()).ToArray();
 
+        // Do not complete against a partially replicated roster.
+        if (remainingPlayers.Length != connected.Count)
+            return;
+
+        bool everyoneAcknowledged = remainingPlayers.All(active =>
+            session.Players.Any(player => player.Id == active.Name.UnityPlayerId &&
+                player.Properties.TryGetValue("match_finished_ack", out var ack) &&
+                ack.Value == session.Id));
         if (!everyoneAcknowledged)
             return;
 
         var results = new MatchResults
         {
             matchId = session.Id,
-            players = UnityEngine.Object
-        .FindObjectsByType<NetworkPlayerHealth>(FindObjectsSortMode.None)
-        .Where(player => player.IsSpawned)
-        .OrderBy(player => player.OwnerClientId)
-        .Select(player =>
-        {
-            var nameTag = player.GetComponent<PlayerNameTag>();
-
-            return new PlayerResult
+            players = remainingPlayers.Select(player => new PlayerResult
             {
-                playerLabel = nameTag != null
-                    ? nameTag.DisplayName
-                    : $"Player {player.OwnerClientId}",
-                unityPlayerId = nameTag != null
-                    ? nameTag.UnityPlayerId
-                    : string.Empty,
-                damageDealt = player.DamageDealt,
-                kills = player.Kills,
-                deaths = player.Deaths
-            };
-        })
-        .ToArray()
+                playerLabel = player.Name.DisplayName,
+                unityPlayerId = player.Name.UnityPlayerId,
+                damageDealt = player.Health.DamageDealt,
+                kills = player.Health.Kills,
+                deaths = player.Health.Deaths
+            }).OrderByDescending(player => player.damageDealt)
+              .ThenByDescending(player => player.kills).ToArray()
         };
-
-        if (results.players.Length != expectedIds.Length)
-            return;
-        results.players = results.players
-            .OrderByDescending(player => player.damageDealt)
-            .ThenByDescending(player => player.kills)
-            .ToArray();
 
         var payload = new FixedString4096Bytes(JsonUtility.ToJson(results));
 
@@ -340,7 +384,8 @@ public class MansionMatchController : NetworkBehaviour
     private async void OnFinalResultsChanged(
         FixedString4096Bytes previous, FixedString4096Bytes current)
     {
-        if (current.Length == 0 || returningToHub)
+        if (current.Length == 0 || returningToHub || interruptedLocally ||
+            phase.Value == MatchPhase.Interrupted)
             return;
 
         LastMatchResultsJson = current.ToString();

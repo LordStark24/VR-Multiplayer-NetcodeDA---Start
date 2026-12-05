@@ -20,6 +20,7 @@ public class MansionTravelManager : MonoBehaviour
         public string sessionId;
         public string sceneName;
         public bool readyToTravel;
+        public int minimumPlayers = 2;
         public string[] playerIds;
         public int[] spawnIndices;
         public long createdUtcTicks;
@@ -114,6 +115,7 @@ public class MansionTravelManager : MonoBehaviour
             {
                 sessionId = Guid.NewGuid().ToString(),
                 sceneName = "ZombieMansionLevel01",
+                minimumPlayers = minimumPlayers,
                 playerIds = selectedIds,
                 spawnIndices = shuffledSpawns.Take(selectedIds.Length).ToArray(),
                 createdUtcTicks = DateTime.UtcNow.Ticks
@@ -440,7 +442,8 @@ public class MansionTravelManager : MonoBehaviour
             departure.sessionId,
             departure.sceneName,
             spawnIndex,
-            departure.playerIds);
+            departure.playerIds,
+            departure.minimumPlayers);
     }
 
     [ContextMenu("Test / Clear Stuck Departure")]

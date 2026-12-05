@@ -96,6 +96,14 @@ public class PlayerProgression : NetworkBehaviour
         Debug.Log(
             $"[Progression] Player: {playerId} | " +
             $"XP: {TotalXp} | Level: {Level}", this);
+
+        // Replay finalized interrupted matches after reloading the durable save.
+        // In the hub, also recover the last snapshot of an interrupted exit that
+        // was cut short by closing/restarting the app.
+        var connection = UnityEngine.Object.FindFirstObjectByType<ConnectionManager>();
+        bool recoverUnfinishedExit = connection != null &&
+            connection.ExpectedMansionPlayerIds == null;
+        AwardPendingInterruptedMatches(recoverUnfinishedExit);
     }
 
     public void AwardCompletedMatch(
@@ -108,6 +116,7 @@ public class PlayerProgression : NetworkBehaviour
             return;
         }
 
+        // Preserve the existing match-ID check and local-player result lookup.
         if (save.awardedMatchIds.Contains(results.matchId))
         {
             Debug.Log(
@@ -135,28 +144,95 @@ public class PlayerProgression : NetworkBehaviour
             return;
         }
 
+        TryAwardDamageXp(results.matchId, localResult, "Completed");
+    }
+
+    public void AwardPendingInterruptedMatches(bool recoverUnfinishedExit = false)
+    {
+        if (!IsSpawned || !IsOwner || save == null)
+            return;
+
+        try
+        {
+            var archive = InterruptedMatchStore.Load();
+            bool changed = false;
+            foreach (var entry in archive.entries)
+            {
+                if (entry == null || entry.player == null ||
+                    entry.player.unityPlayerId != playerId || entry.xpApplied ||
+                    string.IsNullOrWhiteSpace(entry.matchId))
+                    continue;
+
+                // Never credit the first snapshot while the five-second exit
+                // is still collecting in-flight combat confirmations.
+                if (!entry.finalized)
+                {
+                    if (!recoverUnfinishedExit)
+                        continue;
+                    entry.finalized = true;
+                    changed = true;
+                }
+
+                if (TryAwardDamageXp(entry.matchId, entry.player, "Interrupted"))
+                {
+                    entry.xpApplied = true;
+                    changed = true;
+                }
+            }
+
+            if (changed)
+                InterruptedMatchStore.Save(archive);
+        }
+        catch (Exception exception)
+        {
+            // Keep the archive for a later retry; do not block the lobby return.
+            Debug.LogException(exception, this);
+        }
+    }
+
+    private bool TryAwardDamageXp(string matchId,
+        MansionMatchController.PlayerResult localResult, string reason)
+    {
+        if (!IsSpawned || !IsOwner || save == null || localResult == null ||
+            localResult.unityPlayerId != playerId || string.IsNullOrWhiteSpace(matchId))
+            return false;
+
+        // Both paths share the SAME saved IDs, so replay or overlap cannot
+        // award this match once as interrupted and again as completed.
+        if (save.awardedMatchIds.Contains(matchId))
+            return true;
+
         long earnedXp = Math.Max(0, localResult.damageDealt);
         int previousLevel = Level;
+        var updated = new ProgressionSave
+        {
+            totalXp = save.totalXp + Math.Min(earnedXp, long.MaxValue - save.totalXp),
+            awardedMatchIds = new List<string>(save.awardedMatchIds)
+        };
+        updated.awardedMatchIds.Add(matchId);
 
-        save.totalXp += Math.Min(earnedXp, long.MaxValue - save.totalXp);
-        save.awardedMatchIds.Add(results.matchId);
+        // Same file location and JSON fields as before. Only adopt the new
+        // in-memory total after the XP and duplicate-award ID have been written.
+        string savedJson = JsonUtility.ToJson(updated);
+        try
+        {
+            File.WriteAllText(savePath, savedJson);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+            return false;
+        }
 
-        // Save the total and duplicate-award protection together.
-        string savedJson = JsonUtility.ToJson(save);
-
-        File.WriteAllText(savePath, savedJson);
-
-        Debug.Log(
-            $"[Progression SAVE] File: {savePath} | " +
-            $"JSON: {File.ReadAllText(savePath)}",
-            this);
-
+        save = updated;
         earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
 
         Debug.Log(
-            $"[Progression] Earned: {earnedXp} XP | " +
-            $"Total: {TotalXp} | Level: {previousLevel} -> {Level}",
-            this);
+            $"[Progression SAVE] File: {savePath} | JSON: {savedJson}", this);
+        Debug.Log(
+            $"[Progression] {reason} match | Earned: {earnedXp} XP | " +
+            $"Total: {TotalXp} | Level: {previousLevel} -> {Level}", this);
+        return true;
     }
 
     public override void OnNetworkDespawn()

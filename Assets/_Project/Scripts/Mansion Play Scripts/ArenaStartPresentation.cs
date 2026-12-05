@@ -36,6 +36,12 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     private Color savedBackground;
     private float waitStarted, goUntil, nextStatusRefresh;
     private Font font;
+    private bool hasPlayed, finishedNormally, interruptedExit, manualTest;
+    private bool finalInterruptionSnapshotSaved;
+    private int minimumPlayers = 2;
+    private float interruptionDeadline, controllerMissingSince = -1f;
+    private string matchSessionId;
+    private MansionMatchController.PlayerResult localCombatSnapshot;
 
     public bool canProcess => isActiveAndEnabled;
 
@@ -74,6 +80,12 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
         arenaActive = true;
         failed = returning = false;
+        hasPlayed = finishedNormally = interruptedExit = manualTest = false;
+        controllerMissingSince = -1f;
+        matchSessionId = null;
+        localCombatSnapshot = null;
+        connection = Object.FindFirstObjectByType<ConnectionManager>();
+        minimumPlayers = connection != null ? connection.ArenaMinimumPlayers : 2;
         match = null;
         waitStarted = Time.realtimeSinceStartup;
         goUntil = 0f;
@@ -103,7 +115,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         if (!arenaActive || overlay == null)
             return;
         failed = true;
-        returning = false;
+        returning = interruptedExit = false;
         overlay.SetActive(true);
         status.text = "Unable to finish connecting.\nReturn to the lobby and try again.";
         returnButton.gameObject.SetActive(true);
@@ -113,7 +125,10 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     public void EndArena()
     {
-        arenaActive = failed = returning = false;
+        arenaActive = failed = returning = interruptedExit = false;
+        hasPlayed = finishedNormally = false;
+        localCombatSnapshot = null;
+        matchSessionId = null;
         SetCovered(false);
         SetLocked(false);
         if (overlay != null)
@@ -133,12 +148,61 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         if (returning || failed)
             return;
 
+        if (interruptedExit)
+        {
+            TickInterruptedExit();
+            return;
+        }
+
         if (match == null)
             match = Object.FindFirstObjectByType<MansionMatchController>();
 
         bool hasMatch = match != null && match.IsSpawned;
         var phase = hasMatch ? match.CurrentPhase :
             MansionMatchController.MatchPhase.WaitingForPlayers;
+
+        if (hasMatch)
+        {
+            minimumPlayers = match.MinimumPlayersToContinue;
+            manualTest = match.IsManualTest;
+            if (phase == MansionMatchController.MatchPhase.Playing)
+                hasPlayed = true;
+            if (phase == MansionMatchController.MatchPhase.Finished)
+                finishedNormally = true;
+            if (phase == MansionMatchController.MatchPhase.Countdown ||
+                phase == MansionMatchController.MatchPhase.Playing ||
+                phase == MansionMatchController.MatchPhase.Interrupted)
+                CaptureLocalCombatStats();
+        }
+
+        var network = Unity.Netcode.NetworkManager.Singleton;
+        int connected = network != null && network.IsListening
+            ? network.ConnectedClientsIds.Count : 0;
+        bool belowMinimumAfterStart = hasPlayed && !finishedNormally && !manualTest &&
+            connected < minimumPlayers;
+        if (phase == MansionMatchController.MatchPhase.Interrupted || belowMinimumAfterStart)
+        {
+            BeginInterruptedExit();
+            return;
+        }
+
+        // Losing/replacing a controller must not turn a running game into a new ready check.
+        if (hasPlayed && !finishedNormally && (!hasMatch ||
+            phase == MansionMatchController.MatchPhase.WaitingForPlayers ||
+            phase == MansionMatchController.MatchPhase.Countdown))
+        {
+            SetLocked(true);
+            overlay.SetActive(true);
+            SetCovered(true);
+            returnButton.gameObject.SetActive(false);
+            status.text = "Restoring match connection...";
+            if (controllerMissingSince < 0f)
+                controllerMissingSince = Time.realtimeSinceStartup;
+            if (Time.realtimeSinceStartup - controllerMissingSince >= 10f)
+                ShowFailure();
+            return;
+        }
+        controllerMissingSince = -1f;
 
         if (phase == MansionMatchController.MatchPhase.WaitingForPlayers)
         {
@@ -186,6 +250,89 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         {
             SetLocked(true);
             overlay.SetActive(false);
+        }
+    }
+
+    private void CaptureLocalCombatStats()
+    {
+        var network = Unity.Netcode.NetworkManager.Singleton;
+        var player = network != null ? network.LocalClient?.PlayerObject : null;
+        if (player == null || connection == null || connection.CurrentSession == null)
+            return;
+        var health = player.GetComponent<NetworkPlayerHealth>();
+        if (health == null || !health.IsSpawned)
+            return;
+        var nameTag = player.GetComponent<PlayerNameTag>();
+        matchSessionId = connection.CurrentSession.Id;
+        localCombatSnapshot = new MansionMatchController.PlayerResult
+        {
+            unityPlayerId = connection.LocalPlayerId,
+            playerLabel = nameTag != null ? nameTag.DisplayName : connection.LocalDisplayName,
+            damageDealt = health.DamageDealt,
+            kills = health.Kills,
+            deaths = health.Deaths
+        };
+    }
+
+    private void BeginInterruptedExit()
+    {
+        interruptedExit = true;
+        finalInterruptionSnapshotSaved = false;
+        float delay = match != null && match.IsSpawned
+            ? match.InterruptedSecondsRemaining : MansionMatchController.InterruptedReturnDelay;
+        interruptionDeadline = Time.realtimeSinceStartup + delay;
+        if (match != null)
+            match.InterruptLocally();
+
+        SetLocked(true);
+        SetCovered(true);
+        overlay.SetActive(true);
+        returnButton.gameObject.SetActive(false);
+
+        try
+        {
+            if (localCombatSnapshot != null)
+                InterruptedMatchStore.Record(matchSessionId, localCombatSnapshot);
+            else
+                Debug.LogWarning("[Match] No local combat snapshot was available for this interruption.");
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+
+        foreach (var playlist in Object.FindObjectsByType<SceneMusicPlaylist>(FindObjectsSortMode.None))
+            playlist.FadeOutForInterruptedMatch();
+
+        Debug.LogWarning($"[Match] Interrupted exit | Minimum: {minimumPlayers} | " +
+            $"Controller spawned: {match != null && match.IsSpawned}");
+        TickInterruptedExit();
+    }
+
+    private void TickInterruptedExit()
+    {
+        // Allow already-in-flight combat confirmations to settle during the exit delay.
+        CaptureLocalCombatStats();
+        float seconds = Mathf.Max(0f, interruptionDeadline - Time.realtimeSinceStartup);
+        status.text = "Not enough players to continue.\nReturning to lobby... " + Mathf.CeilToInt(seconds);
+        if (seconds <= 0f && connection != null && !connection.IsBusy)
+        {
+            if (!finalInterruptionSnapshotSaved)
+            {
+                finalInterruptionSnapshotSaved = true;
+                try
+                {
+                    if (localCombatSnapshot != null)
+                        InterruptedMatchStore.Record(matchSessionId, localCombatSnapshot, finalized: true);
+                    if (PlayerProgression.Local != null)
+                        PlayerProgression.Local.AwardPendingInterruptedMatches();
+                }
+                catch (System.Exception exception)
+                {
+                    Debug.LogException(exception, this);
+                }
+            }
+            ReturnToLobby();
         }
     }
 
