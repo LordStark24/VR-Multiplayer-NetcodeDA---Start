@@ -32,6 +32,7 @@ public class ConnectionManager : MonoBehaviour
             return;
 
         connectionBusy = true;
+        Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginSocialHub();
 
         try
         {
@@ -48,6 +49,7 @@ public class ConnectionManager : MonoBehaviour
 
             if (!authenticated)
             {
+                Object.FindFirstObjectByType<ArenaStartPresentation>()?.ShowFailure();
                 OnConnectionEvent?.Invoke(ConnectionState.Failed);
                 return;
             }
@@ -97,7 +99,9 @@ public class ConnectionManager : MonoBehaviour
             await GetComponent<GameVoiceChat>().JoinSessionAsync(
                 currentSession.Id, LocalDisplayName);
 
-            await Task.Delay(2000);
+            await WaitForSocialHubPlayerAsync();
+
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.CompleteSocialHub();
 
             var network = Unity.Netcode.NetworkManager.Singleton;
 
@@ -109,6 +113,7 @@ public class ConnectionManager : MonoBehaviour
         catch (System.Exception exception)
         {
             Debug.LogException(exception);
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.ShowFailure();
             OnConnectionEvent?.Invoke(ConnectionState.Failed);
         }
         finally
@@ -396,7 +401,7 @@ public class ConnectionManager : MonoBehaviour
             rigRoot.position -= horizontalOffset;
 
             ExpectedMansionPlayerIds = null;
-            Object.FindFirstObjectByType<ArenaStartPresentation>()?.EndArena();
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginSocialHub();
 
             var options = new SessionOptions
             {
@@ -456,6 +461,8 @@ public class ConnectionManager : MonoBehaviour
 
             await GetComponent<GameVoiceChat>().JoinSessionAsync(
                 currentSession.Id, LocalDisplayName);
+            await WaitForSocialHubPlayerAsync();
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.CompleteSocialHub();
         }
         catch
         {
@@ -467,6 +474,87 @@ public class ConnectionManager : MonoBehaviour
         {
             connectionBusy = false;
         }
+    }
+
+    private async Task WaitForSocialHubPlayerAsync()
+    {
+        var session = currentSession;
+        if (session == null)
+            throw new System.InvalidOperationException("The Social Hub session is missing.");
+
+        float deadline = Time.realtimeSinceStartup + 60f;
+        while (true)
+        {
+            if (this == null || !Application.isPlaying)
+                throw new System.OperationCanceledException("Hub connection stopped.");
+            if (currentSession != session)
+                throw new System.InvalidOperationException("The Social Hub session changed while connecting.");
+
+            var network = Unity.Netcode.NetworkManager.Singleton;
+            var player = network != null ? network.LocalClient?.PlayerObject : null;
+            if (network != null && network.IsConnectedClient &&
+                !network.ShutdownInProgress && player != null && player.IsSpawned)
+            {
+                // Let player initialization callbacks finish before revealing it.
+                await Task.Yield();
+                if (currentSession == session && network != null &&
+                    network.IsConnectedClient && !network.ShutdownInProgress &&
+                    player != null && player.IsSpawned)
+                {
+                    Debug.Log($"[Hub] Local avatar ready | Session: {session.Id}");
+                    return;
+                }
+            }
+            if (Time.realtimeSinceStartup >= deadline)
+                throw new System.TimeoutException("The Social Hub network avatar did not become ready within 60 seconds.");
+            await Task.Yield();
+        }
+    }
+
+    public async void RetrySocialHubConnection()
+    {
+        // Retrying must not create parallel join operations or leave an old NGO
+        // connection running. This is a hub-only recovery path.
+        if (connectionBusy || ExpectedMansionPlayerIds != null)
+            return;
+
+        connectionBusy = true;
+        Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginSocialHub();
+        bool retry = false;
+        try
+        {
+            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
+            if (currentSession != null)
+            {
+                await currentSession.LeaveAsync();
+                currentSession = null;
+            }
+            var network = Unity.Netcode.NetworkManager.Singleton;
+            if (network != null && network.IsListening && !network.ShutdownInProgress)
+                network.Shutdown();
+            float deadline = Time.realtimeSinceStartup + 15f;
+            while (network != null && (network.IsListening || network.ShutdownInProgress))
+            {
+                if (this == null || !Application.isPlaying)
+                    return;
+                if (Time.realtimeSinceStartup >= deadline)
+                    throw new System.TimeoutException("The previous hub connection did not shut down.");
+                await Task.Yield();
+            }
+            retry = this != null && Application.isPlaying;
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception);
+            Object.FindFirstObjectByType<ArenaStartPresentation>()?.ShowFailure();
+            OnConnectionEvent?.Invoke(ConnectionState.Failed);
+        }
+        finally
+        {
+            connectionBusy = false;
+        }
+        if (retry)
+            QuickJoinOrCreateSession();
     }
 
     private async Task ReportMansionReadyAsync()

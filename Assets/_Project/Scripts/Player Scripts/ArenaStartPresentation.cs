@@ -16,6 +16,19 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     [SerializeField] private Camera headCamera;
     [SerializeField, Min(10f)] private float waitingWarningSeconds = 120f;
     [SerializeField, Min(0.01f)] private float revealFadeSeconds = 0.5f;
+    [Tooltip("Distance from the head camera in metres. Applied when the overlay is created.")]
+    [SerializeField, Min(0.65f)] private float messageDistance = 1.5f;
+    [SerializeField] private bool coverSocialHubOnStartup = true;
+    [SerializeField, Min(1f)] private float hubMessageSeconds = 4f;
+    [SerializeField]
+    private string[] hubMessages =
+    {
+        "Finding somewhere to park your digital self...",
+        "Choosing an avatar colour that matches your inner personality...",
+        "Checking your pockets for imaginary weapons...",
+        "Convincing the lobby you're on the guest list...",
+        "Polishing the doors to Triple Threat VR..."
+    };
     [Tooltip("Optional custom movement scripts only. Never assign tracking, cameras, " +
              "input action managers, network scripts, or the wrist menu.")]
     [SerializeField] private Behaviour[] additionalGameplayBehaviours;
@@ -30,6 +43,10 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     private Image backdrop;
     private Text status;
     private Button returnButton;
+    private Text returnButtonLabel;
+    private bool hubActive, hubReady;
+    private float nextHubMessage;
+    private int hubMessageIndex;
     private bool arenaActive, locked, covered, cameraOverridden, failed, returning;
     private int savedCullingMask;
     private CameraClearFlags savedClearFlags;
@@ -68,6 +85,75 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         }
 
         BuildOverlay();
+        // Cover before the first rendered frame. Direct arena test scenes retain
+        // their existing manual-test behaviour rather than waiting for a hub join.
+        if (coverSocialHubOnStartup &&
+            Object.FindFirstObjectByType<MansionMatchController>() == null)
+            BeginSocialHub();
+    }
+
+    public void BeginSocialHub()
+    {
+        if (!isActiveAndEnabled || headCamera == null || overlay == null)
+            return;
+        EndArena();
+        hubActive = true;
+        hubReady = failed = returning = false;
+        connection = Object.FindFirstObjectByType<ConnectionManager>();
+        hubMessageIndex = 0;
+        nextHubMessage = Time.unscaledTime;
+        overlay.SetActive(true);
+        returnButtonLabel.text = "Retry connection";
+        returnButton.gameObject.SetActive(false);
+        status.text = "Opening the Social Hub...";
+        SetLocked(true);
+        SetCovered(true);
+    }
+
+    public void CompleteSocialHub()
+    {
+        if (!hubActive || failed)
+            return;
+        hubReady = true;
+        status.text = "Welcome to Triple Threat VR!";
+        returnButton.gameObject.SetActive(false);
+        // Restore world rendering, then fade the opaque overlay away.
+        SetCovered(false);
+    }
+
+    private void TickSocialHub()
+    {
+        if (connection == null)
+            connection = Object.FindFirstObjectByType<ConnectionManager>();
+        returnButton.interactable = connection != null && !connection.IsBusy;
+        if (failed)
+            return;
+        if (hubReady)
+        {
+            backdrop.color = new Color(0f, 0f, 0f,
+                Mathf.MoveTowards(backdrop.color.a, 0f,
+                    Time.unscaledDeltaTime / Mathf.Max(0.01f, revealFadeSeconds)));
+            if (backdrop.color.a <= 0f)
+            {
+                hubActive = hubReady = false;
+                overlay.SetActive(false);
+                SetLocked(false);
+            }
+            return;
+        }
+        if (Time.unscaledTime >= nextHubMessage)
+        {
+            nextHubMessage = Time.unscaledTime + Mathf.Max(1f, hubMessageSeconds);
+            if (hubMessages != null && hubMessages.Length > 0)
+            {
+                string message = hubMessages[hubMessageIndex];
+                hubMessageIndex = (hubMessageIndex + 1) % hubMessages.Length;
+                status.text = string.IsNullOrWhiteSpace(message)
+                    ? "Connecting to the Social Hub..." : message;
+            }
+            else
+                status.text = "Connecting to the Social Hub...";
+        }
     }
 
     public void BeginArena()
@@ -79,6 +165,8 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         }
 
         arenaActive = true;
+        hubActive = hubReady = false;
+        returnButtonLabel.text = "Return to lobby";
         failed = returning = false;
         hasPlayed = finishedNormally = interruptedExit = manualTest = false;
         controllerMissingSince = -1f;
@@ -112,6 +200,18 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     public void ShowFailure()
     {
+        if (hubActive && overlay != null)
+        {
+            hubReady = false;
+            failed = true;
+            status.text = "Couldn't connect to the Social Hub.\nCheck your connection and try again.";
+            returnButtonLabel.text = "Retry connection";
+            returnButton.gameObject.SetActive(true);
+            overlay.SetActive(true);
+            SetLocked(true);
+            SetCovered(true);
+            return;
+        }
         if (!arenaActive || overlay == null)
             return;
         failed = true;
@@ -125,6 +225,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     public void EndArena()
     {
+        hubActive = hubReady = false;
         arenaActive = failed = returning = interruptedExit = false;
         hasPlayed = finishedNormally = false;
         localCombatSnapshot = null;
@@ -138,6 +239,11 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void Update()
     {
+        if (hubActive && overlay != null)
+        {
+            TickSocialHub();
+            return;
+        }
         if (!arenaActive || overlay == null)
             return;
 
@@ -438,6 +544,19 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         }
     }
 
+    private void OnPresentationButton()
+    {
+        if (hubActive)
+        {
+            if (connection == null)
+                connection = Object.FindFirstObjectByType<ConnectionManager>();
+            if (connection != null && !connection.IsBusy)
+                connection.RetrySocialHubConnection();
+            return;
+        }
+        ReturnToLobby();
+    }
+
     private void BuildOverlay()
     {
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -445,9 +564,10 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
             typeof(Canvas), typeof(TrackedDeviceGraphicRaycaster));
         overlay.layer = LayerMask.NameToLayer("UI");
         overlay.transform.SetParent(headCamera.transform, false);
-        overlay.transform.localPosition = new Vector3(0f, 0f,
-            Mathf.Max(0.65f, headCamera.nearClipPlane + 0.1f));
-        overlay.transform.localScale = Vector3.one * 0.001f;
+        float distance = Mathf.Max(0.65f, messageDistance, headCamera.nearClipPlane + 0.1f);
+        overlay.transform.localPosition = new Vector3(0f, 0f, distance);
+        // Preserve angular text/button size as the whole overlay moves farther away.
+        overlay.transform.localScale = Vector3.one * (0.001f * distance / 0.65f);
         var canvas = overlay.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.worldCamera = headCamera;
@@ -469,8 +589,9 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         buttonImage.color = new Color(0.12f, 0.22f, 0.35f, 1f);
         returnButton = buttonRect.gameObject.AddComponent<Button>();
         returnButton.targetGraphic = buttonImage;
-        returnButton.onClick.AddListener(ReturnToLobby);
-        Label("Label", buttonRect, new Vector2(370f, 80f), Vector2.zero).text = "Return to lobby";
+        returnButton.onClick.AddListener(OnPresentationButton);
+        returnButtonLabel = Label("Label", buttonRect, new Vector2(370f, 80f), Vector2.zero);
+        returnButtonLabel.text = "Return to lobby";
         overlay.SetActive(false);
     }
 
