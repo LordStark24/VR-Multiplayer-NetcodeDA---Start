@@ -10324,7 +10324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8648437622461781108, guid: 23b4adea9542548a484ff0a775e3bb72, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.511
+      value: 0.531
       objectReference: {fileID: 0}
     - target: {fileID: 8648437622461781108, guid: 23b4adea9542548a484ff0a775e3bb72, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11548,6 +11548,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MansionMatchController
   ShowTopMostFoldoutHeaderGroup: 1
   matchDurationSeconds: 600
+  countdownSeconds: 3
+  orientationSeconds: 1
   ammoPickupSpots:
   - {fileID: 2308477034037164886}
   - {fileID: 1095201760}
@@ -14689,6 +14691,7 @@ MonoBehaviour:
   shuffle: 1
   waitForMatchStart: 1
   matchController: {fileID: 1417147381}
+  fadeInSeconds: 2
 --- !u!1001 &1908650057
 PrefabInstance:
   m_ObjectHideFlags: 0

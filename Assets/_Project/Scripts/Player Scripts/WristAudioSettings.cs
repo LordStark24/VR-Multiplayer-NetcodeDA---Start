@@ -23,8 +23,8 @@ public class WristAudioSettings : MonoBehaviour
     {
         muted = PlayerPrefs.GetInt(Prefix + "Muted", 0) != 0;
         voiceLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Voice", 1f));
-        effectsLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Effects", 1f));
-        musicLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Music", 1f));
+        effectsLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Effects", 0.5f));
+        musicLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Music", 0.2f));
 
         if (muteMicrophone != null)
         {
