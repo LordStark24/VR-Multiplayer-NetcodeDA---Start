@@ -566,8 +566,9 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         overlay.transform.SetParent(headCamera.transform, false);
         float distance = Mathf.Max(0.65f, messageDistance, headCamera.nearClipPlane + 0.1f);
         overlay.transform.localPosition = new Vector3(0f, 0f, distance);
-        // Preserve angular text/button size as the whole overlay moves farther away.
-        overlay.transform.localScale = Vector3.one * (0.001f * distance / 0.65f);
+        // Preserve angular text/button size as the whole overlay moves farther away. 
+        // overlay.transform.localScale = Vector3.one * (0.001f * distance / 0.65f); -Previous text distance code
+        overlay.transform.localScale = Vector3.one * 0.001f;
         var canvas = overlay.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.worldCamera = headCamera;
