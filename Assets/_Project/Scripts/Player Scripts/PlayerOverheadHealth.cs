@@ -69,8 +69,12 @@ public class PlayerOverheadHealth : MonoBehaviour
 
         if (viewingCamera != null)
         {
-            // Each client turns the bar towards its own view.
-            transform.rotation = viewingCamera.transform.rotation;
+            // Follow the viewer's horizontal facing only.
+            // Keep the health bar upright with no pitch or roll.
+            transform.rotation = Quaternion.Euler(
+                0f,
+                viewingCamera.transform.eulerAngles.y,
+                0f);
         }
 
         int current = playerHealth.CurrentHealth;

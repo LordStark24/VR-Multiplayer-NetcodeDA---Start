@@ -41,6 +41,10 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     private readonly Dictionary<Behaviour, bool> savedEnabled = new();
     private readonly Dictionary<GameObject, int> savedLineLayers = new();
     private GameObject overlay;
+    private GameObject messageOverlay;
+    private bool messagePositionPending = true;
+    private Vector3 messageHeadSample;
+    private float messageStableSince = -1f;
     private Image backdrop;
     private Text status;
     private Button returnButton;
@@ -277,6 +281,8 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         SetLocked(false);
         if (overlay != null)
             overlay.SetActive(false);
+        if (messageOverlay != null)
+            messageOverlay.SetActive(false);
         match = null;
     }
 
@@ -543,6 +549,12 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void SetCovered(bool value)
     {
+        if (value && !covered)
+        {
+            messagePositionPending = true;
+            messageStableSince = -1f;
+        }
+
         covered = value;
         if (headCamera == null)
             return;
@@ -611,6 +623,68 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         ReturnToLobby();
     }
 
+    private void LateUpdate()
+    {
+        if (messageOverlay == null || overlay == null || headCamera == null)
+            return;
+
+        if (!overlay.activeSelf)
+        {
+            messageOverlay.SetActive(false);
+            return;
+        }
+
+        if (messagePositionPending)
+        {
+            // On the headset, wait until tracking is available.
+            var headset = InputSystem.GetDevice<
+                UnityEngine.InputSystem.XR.XRHMD>();
+
+            if (!Application.isEditor &&
+                (headset == null || !headset.isTracked.isPressed))
+            {
+                messageOverlay.SetActive(false);
+                return;
+            }
+
+            // Allow startup tracking and height adjustments to settle.
+            Vector3 headPosition =
+                transform.InverseTransformPoint(headCamera.transform.position);
+
+            if (messageStableSince < 0f ||
+                Vector3.Distance(headPosition, messageHeadSample) > 0.025f)
+            {
+                messageHeadSample = headPosition;
+                messageStableSince = Time.unscaledTime;
+                messageOverlay.SetActive(false);
+                return;
+            }
+
+            if (Time.unscaledTime - messageStableSince < 0.5f)
+            {
+                messageOverlay.SetActive(false);
+                return;
+            }
+
+            // Place the panel ahead of the player, upright.
+            Quaternion facing = Quaternion.Euler(
+                0f, headCamera.transform.eulerAngles.y, 0f);
+
+            float distance = Mathf.Max(
+                0.65f, messageDistance,
+                headCamera.nearClipPlane + 0.1f);
+
+            messageOverlay.transform.SetPositionAndRotation(
+                headCamera.transform.position +
+                    facing * Vector3.forward * distance,
+                facing);
+
+            messagePositionPending = false;
+        }
+
+        messageOverlay.SetActive(true);
+    }
+
     private void BuildOverlay()
     {
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -626,18 +700,40 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.worldCamera = headCamera;
         canvas.overrideSorting = true;
-        canvas.sortingOrder = 32767;
+        canvas.sortingOrder = 32766;
         overlay.GetComponent<RectTransform>().sizeDelta = new Vector2(1000f, 600f);
 
         var background = Element("Cover", overlay.transform, new Vector2(10000f, 10000f), Vector2.zero);
         backdrop = background.gameObject.AddComponent<Image>();
         backdrop.color = Color.black;
         backdrop.raycastTarget = false;
+        // A separate canvas for text and buttons.
+        // Parent it to the player root rather than the headset.
+        messageOverlay = new GameObject(
+            "Waiting Messages",
+            typeof(RectTransform),
+            typeof(Canvas),
+            typeof(TrackedDeviceGraphicRaycaster));
 
-        status = Label("Status", overlay.transform, new Vector2(900f, 220f), new Vector2(0f, 30f));
+        messageOverlay.layer = LayerMask.NameToLayer("UI");
+        messageOverlay.transform.SetParent(transform, false);
+        messageOverlay.transform.localScale = Vector3.one * 0.001f;
+
+        var messageCanvas = messageOverlay.GetComponent<Canvas>();
+        messageCanvas.renderMode = RenderMode.WorldSpace;
+        messageCanvas.worldCamera = headCamera;
+        messageCanvas.overrideSorting = true;
+        messageCanvas.sortingOrder = 32767;
+
+        messageOverlay.GetComponent<RectTransform>().sizeDelta =
+            new Vector2(1000f, 600f);
+
+        messageOverlay.SetActive(false);
+
+        status = Label("Status", messageOverlay.transform, new Vector2(900f, 220f), new Vector2(0f, 30f));
         status.fontSize = 44;
 
-        var buttonRect = Element("Return To Lobby", overlay.transform,
+        var buttonRect = Element("Return To Lobby", messageOverlay.transform,
             new Vector2(380f, 85f), new Vector2(0f, -145f));
         var buttonImage = buttonRect.gameObject.AddComponent<Image>();
         buttonImage.color = new Color(0.12f, 0.22f, 0.35f, 1f);
@@ -686,5 +782,8 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
                     interactor.selectFilters.Remove(this);
         if (overlay != null)
             Destroy(overlay);
+
+        if (messageOverlay != null)
+            Destroy(messageOverlay);
     }
 }
