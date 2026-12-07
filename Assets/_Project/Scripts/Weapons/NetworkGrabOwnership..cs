@@ -17,6 +17,16 @@ public class NetworkGrabOwnership : NetworkBehaviour
             return;
         }
 
+        // A personal rifle cannot become a shared pickup through this event.
+        // The holster's select filter normally rejects the grab before this runs.
+        var chestHolster = GetComponent<RifleChestHolster>();
+        if (chestHolster != null && !chestHolster.CanLocalPlayerGrab)
+        {
+            Debug.LogWarning("[Weapon] This starting rifle belongs to another player.", this);
+            StartCoroutine(ReleasePreviousGrab());
+            return;
+        }
+
         if (!IsOwner)
         {
             NetworkObject.ChangeOwnership(

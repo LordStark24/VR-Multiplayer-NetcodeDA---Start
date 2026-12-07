@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -47,7 +48,38 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     private bool hubActive, hubReady;
     private float nextHubMessage;
     private int hubMessageIndex;
+    private readonly UnityEngine.InputSystem.InputAction retryAction = new(
+        "Retry Hub Connection", UnityEngine.InputSystem.InputActionType.Button,
+        "<XRController>{RightHand}/primaryButton");
     private bool arenaActive, locked, covered, cameraOverridden, failed, returning;
+    private bool presentationLockRequested, comfortLockRequested;
+
+    public bool IsGameplayLocked => locked;
+
+    // Update the state to restore after loading/focus holds without enabling a
+    // provider while the rig is locked. Used by the local turning preference.
+    public void SetLocomotionPreference(LocomotionProvider provider, bool value)
+    {
+        if (provider == null || !provider.transform.IsChildOf(transform))
+            return;
+        if (locked)
+        {
+            savedEnabled[provider] = value;
+            provider.enabled = false;
+        }
+        else
+        {
+            provider.enabled = value;
+        }
+    }
+
+    // Loading/countdown and focus/tracking are independent reasons to hold
+    // locomotion. Only restore the original enabled states when both clear.
+    public void SetComfortLock(bool value)
+    {
+        comfortLockRequested = value;
+        ApplyGameplayLock(presentationLockRequested || comfortLockRequested);
+    }
     private int savedCullingMask;
     private CameraClearFlags savedClearFlags;
     private Color savedBackground;
@@ -70,6 +102,9 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void Awake()
     {
+#if UNITY_EDITOR
+        retryAction.AddBinding("<Keyboard>/r");
+#endif
         if (headCamera == null)
             headCamera = GetComponentInChildren<Camera>(true);
 
@@ -90,6 +125,11 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         if (coverSocialHubOnStartup &&
             Object.FindFirstObjectByType<MansionMatchController>() == null)
             BeginSocialHub();
+    }
+
+    private void OnEnable()
+    {
+        retryAction.Enable();
     }
 
     public void BeginSocialHub()
@@ -204,7 +244,10 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         {
             hubReady = false;
             failed = true;
-            status.text = "Couldn't connect to the Social Hub.\nCheck your connection and try again.";
+            status.text = "Couldn't connect to the Social Hub.\nPress A on your right controller to retry.";
+#if UNITY_EDITOR
+            status.text = "Couldn't connect to the Social Hub.\nPress A, or focus Game view and press R, to retry.";
+#endif
             returnButtonLabel.text = "Retry connection";
             returnButton.gameObject.SetActive(true);
             overlay.SetActive(true);
@@ -239,6 +282,11 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void Update()
     {
+        // Recovery input must not depend on an EventSystem, visible ray, or a
+        // successful network connection. Only consume it on the hub failure screen.
+        if (hubActive && failed && retryAction.WasPressedThisFrame() && Application.isFocused)
+            OnPresentationButton();
+
         if (hubActive && overlay != null)
         {
             TickSocialHub();
@@ -458,6 +506,12 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void SetLocked(bool value)
     {
+        presentationLockRequested = value;
+        ApplyGameplayLock(presentationLockRequested || comfortLockRequested);
+    }
+
+    private void ApplyGameplayLock(bool value)
+    {
         if (locked == value)
             return;
         locked = value;
@@ -566,8 +620,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         overlay.transform.SetParent(headCamera.transform, false);
         float distance = Mathf.Max(0.65f, messageDistance, headCamera.nearClipPlane + 0.1f);
         overlay.transform.localPosition = new Vector3(0f, 0f, distance);
-        // Preserve angular text/button size as the whole overlay moves farther away. 
-        // overlay.transform.localScale = Vector3.one * (0.001f * distance / 0.65f); -Previous text distance code
+        // Keep world size fixed so a larger distance reduces angular text width.
         overlay.transform.localScale = Vector3.one * 0.001f;
         var canvas = overlay.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
@@ -620,11 +673,13 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void OnDisable()
     {
+        retryAction.Disable();
         EndArena();
     }
 
     private void OnDestroy()
     {
+        retryAction.Dispose();
         if (interactors != null)
             foreach (var interactor in interactors)
                 if (interactor != null)

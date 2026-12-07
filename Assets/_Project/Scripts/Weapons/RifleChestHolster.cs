@@ -1,13 +1,16 @@
 using UnityEngine;
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Filtering;
 
 [DefaultExecutionOrder(100)]
 [RequireComponent(typeof(NetworkObject))]
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(XRGrabInteractable))]
-public class RifleChestHolster : NetworkBehaviour
+public class RifleChestHolster : NetworkBehaviour, IXRSelectFilter
 {
     private Rigidbody body;
     private XRGrabInteractable grab;
@@ -21,6 +24,22 @@ public class RifleChestHolster : NetworkBehaviour
         IsSpawned &&
         IsOwner &&
         startingPlayerId.Value == NetworkManager.LocalClientId;
+
+    public bool IsStartingRifle => startingPlayerId.Value != ulong.MaxValue;
+
+    // Preserve ordinary pickup behaviour until a rifle is explicitly assigned
+    // by the existing starting-weapon spawner. Other weapons remain shared.
+    public bool CanLocalPlayerGrab =>
+        IsSpawned && NetworkManager != null &&
+        (!IsStartingRifle || IsMyStartingRifle);
+
+    public bool canProcess => true;
+
+    public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
+    {
+        return CanLocalPlayerGrab;
+    }
+
     private Collider[] rifleColliders;
     private CharacterController ignoredController;
 
@@ -30,18 +49,48 @@ public class RifleChestHolster : NetworkBehaviour
         grab = GetComponent<XRGrabInteractable>();
         rifleColliders = GetComponentsInChildren<Collider>(true);
 
+        grab.selectFilters.Add(this);
         grab.selectEntered.AddListener(OnGrabbed);
         grab.selectExited.AddListener(OnReleased);
     }
 
     public override void OnNetworkSpawn()
     {
+        startingPlayerId.OnValueChanged += OnStartingPlayerChanged;
         // Remote copies receive movement through NetworkTransform.
         if (!IsOwner)
         {
             body.useGravity = false;
             body.isKinematic = true;
         }
+
+        ProtectStartingRifleOwnership();
+    }
+
+    private void OnStartingPlayerChanged(ulong previous, ulong current)
+    {
+        // Assignment may arrive just after a remote client tried to select the
+        // newly spawned object. Release that local selection once identity syncs.
+        if (CanLocalPlayerGrab || grab == null || !grab.isSelected ||
+            grab.interactionManager == null)
+            return;
+
+        var selectingInteractors = new List<IXRSelectInteractor>(grab.interactorsSelecting);
+        foreach (var interactor in selectingInteractors)
+            grab.interactionManager.SelectExit(interactor, grab);
+    }
+
+    private void ProtectStartingRifleOwnership()
+    {
+        if (!IsSpawned || !IsOwner || !IsStartingRifle ||
+            NetworkManager == null || !NetworkManager.DistributedAuthorityMode)
+            return;
+
+        // Personal rifles must not transfer on a grab OR be redistributed when
+        // another player joins. This changes only this assigned spawned instance.
+        // A false return can simply mean these flags are already applied.
+        NetworkObject.SetOwnershipStatus(
+            Unity.Netcode.NetworkObject.OwnershipStatus.None, true);
     }
 
     private void UpdatePlayerCollisionExclusion()
@@ -111,6 +160,7 @@ public class RifleChestHolster : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        startingPlayerId.OnValueChanged -= OnStartingPlayerChanged;
         RestorePlayerCollisions();
         base.OnNetworkDespawn();
     }
@@ -164,6 +214,7 @@ public class RifleChestHolster : NetworkBehaviour
         }
 
         startingPlayerId.Value = clientId;
+        ProtectStartingRifleOwnership();
     }
 
     private void OnGrabbed(SelectEnterEventArgs args)
@@ -189,7 +240,7 @@ public class RifleChestHolster : NetworkBehaviour
             return;
         }
 
-        // Found weapons and another player's rifle drop normally.
+        // Unassigned found weapons still drop normally.
         holster = null;
         body.isKinematic = false;
         body.useGravity = true;
@@ -210,6 +261,7 @@ public class RifleChestHolster : NetworkBehaviour
         if (grab == null)
             return;
 
+        grab.selectFilters.Remove(this);
         grab.selectEntered.RemoveListener(OnGrabbed);
         grab.selectExited.RemoveListener(OnReleased);
     }
