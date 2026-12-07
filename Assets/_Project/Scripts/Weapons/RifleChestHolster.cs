@@ -242,8 +242,8 @@ public class RifleChestHolster : NetworkBehaviour, IXRSelectFilter
 
         // Unassigned found weapons still drop normally.
         holster = null;
-        body.isKinematic = false;
-        body.useGravity = true;
+        body.isKinematic = true;
+        body.useGravity = false;
     }
 
     public override void OnLostOwnership()

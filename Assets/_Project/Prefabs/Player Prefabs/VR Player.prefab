@@ -998,7 +998,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Mediator: {fileID: 1520792478040895408}
   m_TransformationPriority: 0
-  m_MoveSpeed: 1
+  m_MoveSpeed: 0.6
   m_InAirControlModifier: 0.5
   m_EnableStrafe: 1
   m_EnableFly: 0
@@ -2511,10 +2511,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814ca1e4c1c404d3e9adddcd882ca110, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerComfortCalibration
-  head: {fileID: 7977984098269900720}
+  head: {fileID: 8564981209474709059}
   heightCalibration: {fileID: 115690367335178971}
   presentation: {fileID: 1570924686741914534}
-  targetEyeHeight: 1.65
+  targetEyeHeight: 1.5
   stableSeconds: 0.5
   calibrationMovementTolerance: 0.025
 --- !u!114 &7199237120385874450

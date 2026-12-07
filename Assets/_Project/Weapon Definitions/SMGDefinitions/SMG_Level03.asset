@@ -20,7 +20,7 @@ MonoBehaviour:
   fireRate: 100
   shotsPerTriggerPull: 0
   range: 60
-  magazineCapacity: 60
-  startingAmmo: 60
+  magazineCapacity: 140
+  startingAmmo: 140
   canRefill: 0
   despawnWhenEmpty: 1
