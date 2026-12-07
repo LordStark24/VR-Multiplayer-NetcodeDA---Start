@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 3896324173768536299}
   - component: {fileID: 6455347634771307914}
   - component: {fileID: 8228809564295190262}
+  - component: {fileID: 6201460803316373254}
   m_Layer: 0
   m_Name: AmmoPickUp
   m_TagString: Untagged
@@ -192,7 +193,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.57, y: 1, z: 0.64}
   m_Center: {x: 0, y: 0, z: 0}
@@ -269,8 +270,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 0.6459206
+  m_Center: {x: 0, y: 0.14545953, z: 0.00046104193}
 --- !u!114 &8228809564295190262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,6 +288,29 @@ MonoBehaviour:
   pickupVisual: {fileID: 8478358572472067499}
   pickupTierVisual: {fileID: 328174607371130919}
   respawnSeconds: 60
+--- !u!136 &6201460803316373254
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2830965452954139031}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.7087293
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.35436463, z: 0}
 --- !u!1 &2835613526680093660
 GameObject:
   m_ObjectHideFlags: 0

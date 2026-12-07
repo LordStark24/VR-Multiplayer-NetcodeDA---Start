@@ -276,7 +276,6 @@ GameObject:
   - component: {fileID: 6320739141156727522}
   - component: {fileID: 5276637106674518746}
   - component: {fileID: 3896324173768536299}
-  - component: {fileID: 6455347634771307914}
   - component: {fileID: 3028676291046508933}
   - component: {fileID: 446390322695232458}
   - component: {fileID: 258347641874855804}
@@ -322,10 +321,10 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.57, y: 1, z: 0.64}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.27, y: 1.5626748, z: 0.34}
+  m_Center: {x: 0, y: 0.28133738, z: 0}
 --- !u!114 &5276637106674518746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,27 +379,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!135 &6455347634771307914
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2830965452954139031}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3028676291046508933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -439,7 +417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 6455347634771307914}
+  - {fileID: 6320739141156727522}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -512,7 +490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22eca044c38ec469a84abb6e43c2a6ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPickupGrab
-  pickupCollider: {fileID: 6455347634771307914}
+  pickupCollider: {fileID: 6320739141156727522}
 --- !u!1 &3880564432124259334
 GameObject:
   m_ObjectHideFlags: 0

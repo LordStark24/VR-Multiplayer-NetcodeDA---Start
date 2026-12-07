@@ -11661,8 +11661,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MansionTravelManager
   connectionManager: {fileID: 976124872}
-  minimumPlayers: 1
-  maximumPlayers: 1
+  minimumPlayers: 2
+  maximumPlayers: 10
 --- !u!114 &976124871
 MonoBehaviour:
   m_ObjectHideFlags: 0
