@@ -382,7 +382,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "a122dc90cbe2d4cc2669ddad00b12b3917ef934b"
+      "hash": "aeb24753b7dedba7c76eaf2f1c4f7bb9a834d094"
     },
     "xyz.staggartcreations.skyboxes": {
       "version": "file:xyz.staggartcreations.skyboxes",

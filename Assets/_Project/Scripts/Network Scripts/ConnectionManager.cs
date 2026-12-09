@@ -5,13 +5,22 @@ using Unity.Services.Multiplayer;
 using System.Threading.Tasks;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using Unity.Services.Core.Environments;
 
 [RequireComponent(typeof(GameVoiceChat))]
 public class ConnectionManager : MonoBehaviour
 {
     private const string SocialHubSessionId = "80af543c-3012-4b16-a403-a30571739581";
+#if UNITY_EDITOR || TT_TEST_ENV
+    private const string ServicesEnvironment = "dev";
+#else
+    private const string ServicesEnvironment = "production";
+#endif
+
+    public static string ActiveServicesEnvironment => ServicesEnvironment;
 
     private bool connectionBusy;
+    private bool arenaSearchBusy;
     public int maxPlayer = 10;
     private ISession currentSession;
     public ISession CurrentSession => currentSession;
@@ -123,11 +132,14 @@ public class ConnectionManager : MonoBehaviour
     }
 
     public async Task TravelToMansionAsync(
-    string mansionSessionId,
-    string sceneName,
-    int spawnIndex,
-    string[] expectedPlayerIds,
-    int minimumPlayers = 2)
+        string mansionSessionId,
+        string sceneName,
+        int spawnIndex,
+        string[] expectedPlayerIds,
+        int minimumPlayers = 2,
+        bool joinExisting = false,
+        string creatorId = null,
+        string creatorName = null)
     {
         if (connectionBusy || currentSession == null)
         {
@@ -224,14 +236,48 @@ public class ConnectionManager : MonoBehaviour
                 spawn.position,
                 spawn.rotation);
 
-            Debug.Log(
-                $"[Mansion] Positioned at {spawn.name} | Index: {spawnIndex}");
+            string arenaName = string.IsNullOrWhiteSpace(creatorName) ? "Public Arena" : $"{creatorName}'s Arena";
 
             var options = new SessionOptions
             {
-                Name = sceneName,
+                Name = arenaName,
                 MaxPlayers = 10,
-                IsPrivate = false
+                IsPrivate = false,
+                SessionProperties =
+        new System.Collections.Generic.Dictionary<string, SessionProperty>
+        {
+            {
+                "tt_game",
+                new SessionProperty(
+                    "arena",
+                    VisibilityPropertyOptions.Public,
+                    PropertyIndex.String1)
+            },
+            {
+                "tt_scene",
+                new SessionProperty(
+                    sceneName, VisibilityPropertyOptions.Public)
+            },
+            {
+                "tt_state",
+                new SessionProperty(
+                    "preparing",
+                    VisibilityPropertyOptions.Public,
+                    PropertyIndex.String2)
+            },
+            {
+                "tt_creator_id",
+                new SessionProperty(
+                    creatorId ?? "",
+                    VisibilityPropertyOptions.Public)
+            },
+            {
+                "tt_creator_name",
+                new SessionProperty(
+                    creatorName ?? "",
+                    VisibilityPropertyOptions.Public)
+},
+            },
             }.WithDistributedAuthorityNetwork();
 
             var beforeJoin = Unity.Netcode.NetworkManager.Singleton;
@@ -242,10 +288,32 @@ public class ConnectionManager : MonoBehaviour
                 $"Listening: {beforeJoin != null && beforeJoin.IsListening} | " +
                 $"Shutting down: {beforeJoin != null && beforeJoin.ShutdownInProgress}");
 
-            currentSession =
-                await MultiplayerService.Instance.CreateOrJoinSessionAsync(
-                    mansionSessionId,
-                    options);
+            if (joinExisting)
+            {
+                // Join this exact arena. Never create a replacement.
+                currentSession =
+                    await MultiplayerService.Instance.JoinSessionByIdAsync(
+                        mansionSessionId);
+            }
+            else
+            {
+                // Preserve the existing coordinated new-arena departure.
+                if (joinExisting)
+                {
+                    // Join this exact arena. Never create a replacement.
+                    currentSession =
+                        await MultiplayerService.Instance.JoinSessionByIdAsync(
+                            mansionSessionId);
+                }
+                else
+                {
+                    // Create or join the coordinated new arena.
+                    currentSession =
+                        await MultiplayerService.Instance.CreateOrJoinSessionAsync(
+                            mansionSessionId,
+                            options);
+                }
+            }
 
             var afterJoin = Unity.Netcode.NetworkManager.Singleton;
 
@@ -635,6 +703,10 @@ public class ConnectionManager : MonoBehaviour
             if (UnityServices.State == ServicesInitializationState.Uninitialized)
             {
                 var options = new InitializationOptions();
+                options.SetEnvironmentName(ServicesEnvironment);
+
+                Debug.Log(
+                    $"[Connection] Unity Services environment: {ServicesEnvironment}");
 
 #if UNITY_EDITOR
                 // The clone shown in your Console is in the project folder ending in "_clone_0".
@@ -659,6 +731,202 @@ public class ConnectionManager : MonoBehaviour
         {
             Debug.LogException(e);
             return false;
+        }
+    }
+
+    public async Task JoinRunningArenaAsync(string arenaId)
+    {
+        if (connectionBusy || arenaSearchBusy || currentSession == null)
+        {
+            throw new System.InvalidOperationException(
+                "Wait for the current connection or search to finish.");
+        }
+
+        if (currentSession.Id != SocialHubSessionId)
+        {
+            throw new System.InvalidOperationException(
+                "Join an arena from the Social Hub.");
+        }
+
+        if (string.IsNullOrWhiteSpace(arenaId) ||
+            string.IsNullOrWhiteSpace(LocalPlayerId))
+        {
+            throw new System.InvalidOperationException(
+                "The arena or local player ID is missing.");
+        }
+
+        var hub = currentSession;
+        arenaSearchBusy = true;
+
+        try
+        {
+            // Check again: availability may have changed since Refresh.
+            var options = new QuerySessionsOptions
+            {
+                FilterOptions =
+                    new System.Collections.Generic.List<FilterOption>
+                    {
+                    new FilterOption(
+                        FilterField.StringIndex1,
+                        "arena",
+                        FilterOperation.Equal),
+
+                    new FilterOption(
+                        FilterField.StringIndex2,
+                        "playing",
+                        FilterOperation.Equal)
+                    }
+            };
+
+            var results =
+                await MultiplayerService.Instance.QuerySessionsAsync(options);
+
+            if (this == null || !Application.isPlaying)
+                return;
+
+            if (currentSession != hub || connectionBusy)
+            {
+                throw new System.InvalidOperationException(
+                    "The connection changed. Refresh the arena list.");
+            }
+
+            bool available = false;
+
+            foreach (var arena in results.Sessions)
+            {
+                if (arena.Id == arenaId &&
+                    !arena.IsLocked &&
+                    !arena.HasPassword &&
+                    arena.AvailableSlots > 0)
+                {
+                    available = true;
+                    break;
+                }
+            }
+
+            if (!available)
+            {
+                throw new System.InvalidOperationException(
+                    "That arena is no longer available. Refresh the list.");
+            }
+
+            // The mansion currently has ten spawn markers.
+            int spawnIndex = UnityEngine.Random.Range(0, 10);
+
+            await TravelToMansionAsync(
+                arenaId,
+                "ZombieMansionLevel01",
+                spawnIndex,
+                new string[] { LocalPlayerId },
+                minimumPlayers: 2,
+                joinExisting: true);
+        }
+        finally
+        {
+            arenaSearchBusy = false;
+        }
+    }
+
+    public event System.Action ArenaSearchStarted;
+
+    public event System.Action<string, string, int, int> ArenaFound;
+
+    public event System.Action<string> ArenaSearchFinished;
+
+    [ContextMenu("Test / Find Running Arenas")]
+    public async void FindRunningArenas()
+    {
+        if (!Application.isPlaying ||
+            connectionBusy ||
+            arenaSearchBusy ||
+            currentSession == null)
+        {
+            Debug.LogWarning(
+                "[Arena Search] Connect to the Social Hub first " +
+                "and wait for connection work to finish.");
+            return;
+        }
+
+        if (SceneManager.GetActiveScene().name == "ZombieMansionLevel01")
+        {
+            Debug.LogWarning("[Arena Search] Run this from the Social Hub.");
+            return;
+        }
+
+        var hub = currentSession;
+        arenaSearchBusy = true;
+        ArenaSearchStarted?.Invoke();
+
+        try
+        {
+            var options = new QuerySessionsOptions
+            {
+                FilterOptions =
+                    new System.Collections.Generic.List<FilterOption>
+                    {
+                    new FilterOption(
+                        FilterField.StringIndex1,
+                        "arena",
+                        FilterOperation.Equal),
+
+                    new FilterOption(
+                        FilterField.StringIndex2,
+                        "playing",
+                        FilterOperation.Equal)
+                    }
+            };
+
+            var results =
+                await MultiplayerService.Instance.QuerySessionsAsync(options);
+
+            if (this == null ||
+                !Application.isPlaying ||
+                currentSession != hub)
+            {
+                return;
+            }
+
+            int found = 0;
+
+            foreach (var arena in results.Sessions)
+            {
+                if (arena.Id == hub.Id ||
+                    arena.IsLocked ||
+                    arena.HasPassword ||
+                    arena.AvailableSlots <= 0)
+                {
+                    continue;
+                }
+
+                found++;
+
+                int players = arena.MaxPlayers - arena.AvailableSlots;
+
+                ArenaFound?.Invoke(arena.Id, arena.Name, players, arena.MaxPlayers);
+
+                Debug.Log(
+                    $"[Arena Search] {arena.Name} | " +
+                    $"Players: {players}/{arena.MaxPlayers} | " +
+                    $"Session ID: {arena.Id}");
+            }
+
+            Debug.Log(
+                $"[Arena Search] Found {found} running arena(s) " +
+                $"on this results page | Environment: {ServicesEnvironment}");
+
+            ArenaSearchFinished?.Invoke(found == 0 ? "No public arenas available." : $"Found {found} public arena(s).");
+
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning(
+                $"[Arena Search] Search failed: {exception.Message}");
+
+            ArenaSearchFinished?.Invoke("Could not refresh arenas. Try again.");
+        }
+        finally
+        {
+            arenaSearchBusy = false;
         }
     }
 

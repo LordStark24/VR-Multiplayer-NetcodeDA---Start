@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponId: Pistol03
   displayName: Special Pistol L3
-  weaponPrefab: {fileID: 8473569956689620845, guid: ec74c2053f4a44c479efee72c9cd8903, type: 3}
+  weaponPrefab: {fileID: 8473569956689620845, guid: 5d4f1228af74445ea94ae2768c11c8ec, type: 3}
   requiredPlayerLevel: 3
   damage: 40
   fireRate: 5

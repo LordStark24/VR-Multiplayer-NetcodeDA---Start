@@ -317,6 +317,32 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         if (match == null)
             match = Object.FindFirstObjectByType<MansionMatchController>();
 
+        var joiningNetwork = Unity.Netcode.NetworkManager.Singleton;
+
+        bool localPlayerReady =
+            connection != null &&
+            !connection.IsBusy &&
+            connection.CurrentSession != null &&
+            joiningNetwork != null &&
+            joiningNetwork.IsConnectedClient &&
+            joiningNetwork.LocalClient?.PlayerObject != null &&
+            joiningNetwork.LocalClient.PlayerObject.IsSpawned;
+
+        if (!localPlayerReady)
+        {
+            SetLocked(true);
+            SetCovered(true);
+            overlay.SetActive(true);
+
+            status.text = "Connecting to arena...";
+
+            bool longWait =
+                Time.realtimeSinceStartup - waitStarted >= waitingWarningSeconds;
+
+            returnButton.gameObject.SetActive(longWait);
+            return;
+        }
+
         bool hasMatch = match != null && match.IsSpawned;
         var phase = hasMatch ? match.CurrentPhase :
             MansionMatchController.MatchPhase.WaitingForPlayers;

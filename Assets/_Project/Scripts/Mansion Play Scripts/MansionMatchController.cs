@@ -113,6 +113,10 @@ public class MansionMatchController : NetworkBehaviour
     private ConnectionManager connectionManager;
     private bool finishAcknowledgementsConfirmed;
     private bool returningToHub;
+    private bool publishingSessionState;
+    private float nextSessionStateAttempt;
+    private string publishedSessionId;
+    private string publishedSessionState;
 
 
 
@@ -158,6 +162,47 @@ public class MansionMatchController : NetworkBehaviour
             $"Owner: {OwnerClientId} | " +
             $"Local owner: {IsOwner} | " +
             $"Phase: {phase.Value}");
+
+        StartCoroutine(HandleInitialMatchState());
+    }
+
+    private System.Collections.IEnumerator HandleInitialMatchState()
+    {
+        // Wait until ConnectionManager finishes joining the arena.
+        while (IsSpawned && Application.isPlaying)
+        {
+            if (connectionManager == null)
+            {
+                connectionManager =
+                    Object.FindFirstObjectByType<ConnectionManager>();
+            }
+
+            if (connectionManager != null &&
+                !connectionManager.IsBusy &&
+                connectionManager.CurrentSession != null)
+            {
+                break;
+            }
+
+            yield return null;
+        }
+
+        if (!IsSpawned || !Application.isPlaying)
+            yield break;
+
+        // Initial NetworkVariable values may already say Finished.
+        if (phase.Value == MatchPhase.Finished)
+        {
+            OnPhaseChanged(
+                MatchPhase.Finished,
+                MatchPhase.Finished);
+        }
+
+        // Results may also have arrived before we subscribed.
+        if (finalResults.Value.Length > 0)
+        {
+            OnFinalResultsChanged(default, finalResults.Value);
+        }
     }
 
     [ContextMenu("Start Test Match")]
@@ -185,9 +230,92 @@ public class MansionMatchController : NetworkBehaviour
         base.OnNetworkDespawn();
     }
 
+    private async void PublishSessionState()
+    {
+        if (!IsSpawned || !IsOwner ||
+            publishingSessionState ||
+            Time.unscaledTime < nextSessionStateAttempt)
+        {
+            return;
+        }
+
+        if (connectionManager == null)
+            connectionManager =
+                Object.FindFirstObjectByType<ConnectionManager>();
+
+        if (connectionManager == null || connectionManager.IsBusy)
+            return;
+
+        var session = connectionManager.CurrentSession;
+
+        if (session == null || !session.IsHost)
+            return;
+
+        // Only update an arena session, never the Social Hub.
+        if (!session.Properties.TryGetValue("tt_game", out var game) ||
+            game.Value != "arena")
+        {
+            return;
+        }
+
+        string state = CurrentPhase == MatchPhase.Playing
+            ? "playing"
+            : CurrentPhase == MatchPhase.Finished ||
+              CurrentPhase == MatchPhase.Interrupted
+                ? "closed"
+                : "preparing";
+
+        if (publishedSessionId == session.Id &&
+            publishedSessionState == state)
+        {
+            return;
+        }
+
+        publishingSessionState = true;
+        nextSessionStateAttempt = Time.unscaledTime + 2f;
+
+        try
+        {
+            var host = session.AsHost();
+
+            host.SetProperty(
+                "tt_state",
+                new Unity.Services.Multiplayer.SessionProperty(
+                    state,
+                    Unity.Services.Multiplayer.VisibilityPropertyOptions.Public,
+                    Unity.Services.Multiplayer.PropertyIndex.String2));
+
+            await host.SavePropertiesAsync();
+
+            if (this == null)
+                return;
+
+            publishedSessionId = session.Id;
+            publishedSessionState = state;
+
+            Debug.Log($"[Match Listing] State published: {state}");
+        }
+        catch (System.Exception exception)
+        {
+            if (this != null)
+            {
+                nextSessionStateAttempt = Time.unscaledTime + 5f;
+
+                Debug.LogWarning(
+                    $"[Match Listing] Could not publish state: " +
+                    exception.Message);
+            }
+        }
+        finally
+        {
+            publishingSessionState = false;
+        }
+    }
+
 
     private void Update()
     {
+        PublishSessionState();
 
         if (!IsSpawned || !IsOwner)
             return;
@@ -296,15 +424,21 @@ public class MansionMatchController : NetworkBehaviour
     private bool EveryoneReady()
     {
         if (connectionManager == null)
-            connectionManager = Object.FindFirstObjectByType<ConnectionManager>();
+            connectionManager =
+                Object.FindFirstObjectByType<ConnectionManager>();
 
         if (connectionManager == null || connectionManager.IsBusy)
             return false;
 
         var session = connectionManager.CurrentSession;
         var expectedIds = connectionManager.ExpectedMansionPlayerIds;
-        if (session == null || expectedIds == null || expectedIds.Length == 0)
+
+        if (session == null ||
+            expectedIds == null ||
+            expectedIds.Length == 0)
+        {
             return false;
+        }
 
         return expectedIds.All(id => session.Players.Any(player =>
             player.Id == id &&
@@ -343,7 +477,7 @@ public class MansionMatchController : NetworkBehaviour
         var remainingPlayers = Object.FindObjectsByType<NetworkPlayerHealth>(FindObjectsSortMode.None)
             .Where(player => player.IsSpawned && connected.Contains(player.OwnerClientId))
             .Select(player => new { Health = player, Name = player.GetComponent<PlayerNameTag>() })
-            .Where(player => player.Name != null && expectedIds.Contains(player.Name.UnityPlayerId))
+            .Where(player => player.Name != null && !string.IsNullOrEmpty(player.Name.UnityPlayerId))
             .GroupBy(player => player.Name.UnityPlayerId)
             .Select(group => group.First()).ToArray();
 
