@@ -2,11 +2,16 @@ using UnityEngine;
 using Unity.Netcode;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 
 [RequireComponent(typeof(NetworkObject))]
 public class NetworkPlayerHealth : NetworkBehaviour
 {
     private const int StartingHealth = 100;
+
+    private MansionSpawnPoints fallRecoverySpawns;
+    private ConnectionManager fallRecoveryConnection;
 
     private NetworkVariable<int> health =
         new NetworkVariable<int>(
@@ -249,6 +254,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
         Vector3 capsuleFeet = controller.center - Vector3.up * halfHeight;
         Vector3 rootPosition = penaltySpawn.transform.position - rotation * capsuleFeet;
 
+        ResetFallingMotion(rigRoot);
         rigRoot.SetPositionAndRotation(rootPosition, rotation);
 
         Debug.Log("[Health] Moved local player to the penalty room.");
@@ -268,8 +274,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
             UnityEngine.Object.FindFirstObjectByType<MansionMatchController>();
 
         // Don't respawn if the match has finished.
-        if (match == null ||
-            match.CurrentPhase != MansionMatchController.MatchPhase.Playing)
+        if (match == null || !match.IsSpawned || match.CurrentPhase != MansionMatchController.MatchPhase.Playing)
         {
             yield break;
         }
@@ -376,6 +381,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
             return false;
         }
 
+        ResetFallingMotion(rigRoot);
         rigRoot.SetPositionAndRotation(rootPosition, rotation);
         health.Value = StartingHealth;
         Debug.Log($"[Health] Respawned at {marker.name} with {health.Value} health.");
@@ -428,6 +434,104 @@ public class NetworkPlayerHealth : NetworkBehaviour
             $"Health: {CurrentHealth}/{MaximumHealth}", this);
 
         return CurrentHealth > previous;
+    }
+
+    private void LateUpdate()
+    {
+        // Only this player's owner processes their fall.
+        if (!IsSpawned || !IsOwner || !IsAlive ||
+            NetworkManager == null ||
+            !NetworkManager.IsConnectedClient ||
+            NetworkManager.ShutdownInProgress)
+        {
+            return;
+        }
+
+        var scene = SceneManager.GetActiveScene();
+
+        if (scene.name != "ZombieMansionLevel01")
+            return;
+
+        if (fallRecoveryConnection == null)
+        {
+            fallRecoveryConnection =
+                UnityEngine.Object.FindFirstObjectByType<ConnectionManager>();
+        }
+
+        // Do not process falls while entering or leaving a session.
+        if (fallRecoveryConnection == null ||
+            fallRecoveryConnection.IsBusy ||
+            fallRecoveryConnection.IsQuitting ||
+            fallRecoveryConnection.CurrentSession == null)
+        {
+            return;
+        }
+
+        if (fallRecoverySpawns == null)
+        {
+            fallRecoverySpawns =
+                UnityEngine.Object.FindFirstObjectByType<MansionSpawnPoints>();
+        }
+
+        if (fallRecoverySpawns == null ||
+            fallRecoverySpawns.gameObject.scene != scene ||
+            fallRecoverySpawns.fallBoundary == null)
+        {
+            return;
+        }
+
+        var rig = VRRigReferences.Instance;
+
+        if (rig == null)
+            return;
+
+        Transform rigRoot = rig.transform.root;
+
+        if (rigRoot.position.y >=
+            fallRecoverySpawns.fallBoundary.position.y)
+        {
+            return;
+        }
+
+        // Require a spawned, playing controller in this arena.
+        var controllers =
+            UnityEngine.Object.FindObjectsByType<MansionMatchController>(
+                FindObjectsSortMode.None);
+
+        bool playing = false;
+
+        foreach (var match in controllers)
+        {
+            if (match.IsSpawned &&
+                match.gameObject.scene == scene &&
+                match.CurrentPhase ==
+                    MansionMatchController.MatchPhase.Playing)
+            {
+                playing = true;
+                break;
+            }
+        }
+
+        if (!playing)
+            return;
+
+        Debug.Log(
+            $"[Fall Recovery] Player {OwnerClientId} fell below " +
+            $"the arena boundary. Processing one death.",
+            this);
+
+        // OnHealthChanged already counts the death and moves the player.
+        // Do not increment deaths here as well.
+        health.Value = 0;
+    }
+
+    private void ResetFallingMotion(Transform rigRoot)
+    {
+        var gravityProviders =
+            rigRoot.GetComponentsInChildren<GravityProvider>(true);
+
+        foreach (var provider in gravityProviders)
+            provider.ResetFallForce();
     }
 
 
