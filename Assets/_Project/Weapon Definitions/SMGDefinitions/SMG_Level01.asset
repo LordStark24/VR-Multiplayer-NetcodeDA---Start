@@ -16,11 +16,11 @@ MonoBehaviour:
   displayName: SMG L1
   weaponPrefab: {fileID: 8473569956689620845, guid: 3ffc027eee1c94b0f92da24a16c255d4, type: 3}
   requiredPlayerLevel: 1
-  damage: 5
+  damage: 10
   fireRate: 50
   shotsPerTriggerPull: 0
   range: 60
-  magazineCapacity: 100
-  startingAmmo: 100
+  magazineCapacity: 150
+  startingAmmo: 150
   canRefill: 0
   despawnWhenEmpty: 1

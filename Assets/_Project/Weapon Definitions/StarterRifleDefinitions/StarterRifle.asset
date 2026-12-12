@@ -16,11 +16,11 @@ MonoBehaviour:
   displayName: Basic Rifle
   weaponPrefab: {fileID: 8473569956689620845, guid: 491fc627e9bb54d95855a009cf20c4f5, type: 3}
   requiredPlayerLevel: 1
-  damage: 5
+  damage: 25
   fireRate: 5
   shotsPerTriggerPull: 1
-  range: 50
-  magazineCapacity: 30
+  range: 100
+  magazineCapacity: 70
   startingAmmo: 0
   canRefill: 1
   despawnWhenEmpty: 0

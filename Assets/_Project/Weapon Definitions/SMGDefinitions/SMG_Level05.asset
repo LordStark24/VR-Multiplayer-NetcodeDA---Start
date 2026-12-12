@@ -19,7 +19,7 @@ MonoBehaviour:
   damage: 20
   fireRate: 75
   shotsPerTriggerPull: 0
-  range: 150
+  range: 100
   magazineCapacity: 180
   startingAmmo: 180
   canRefill: 0

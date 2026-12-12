@@ -16,9 +16,9 @@ MonoBehaviour:
   displayName: Level 6 SemiAuto
   weaponPrefab: {fileID: 8473569956689620845, guid: 785d1cbb6b7a240e388eab30e827d263, type: 3}
   requiredPlayerLevel: 3
-  damage: 10
+  damage: 30
   fireRate: 10
-  shotsPerTriggerPull: 5
+  shotsPerTriggerPull: 0
   range: 60
   magazineCapacity: 160
   startingAmmo: 160

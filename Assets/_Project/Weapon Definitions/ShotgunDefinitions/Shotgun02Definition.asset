@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponId: Level02_Shotgun
   displayName: L2 Shotgun
-  weaponPrefab: {fileID: 8473569956689620845, guid: 0976d530d319141d0ad46d94eea2d623, type: 3}
+  weaponPrefab: {fileID: 8473569956689620845, guid: 2d9bd6b721aeb42e2a3e072f23df1014, type: 3}
   requiredPlayerLevel: 2
   damage: 37
   fireRate: 1

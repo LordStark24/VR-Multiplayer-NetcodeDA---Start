@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponId: Level05_Shotgun
   displayName: L5 Shotgun
-  weaponPrefab: {fileID: 8473569956689620845, guid: d5fabacbb9d8a43149262c65da8a97ae, type: 3}
+  weaponPrefab: {fileID: 8473569956689620845, guid: 6a27cd0e23fdc462286fd68773da8bd6, type: 3}
   requiredPlayerLevel: 5
   damage: 45
   fireRate: 1

@@ -16,11 +16,11 @@ MonoBehaviour:
   displayName: Special Pistol L1
   weaponPrefab: {fileID: 8473569956689620845, guid: 75d670a6cf2054152a07cea07a2661e6, type: 3}
   requiredPlayerLevel: 1
-  damage: 30
+  damage: 10
   fireRate: 5
   shotsPerTriggerPull: 1
-  range: 100
-  magazineCapacity: 50
-  startingAmmo: 50
+  range: 50
+  magazineCapacity: 25
+  startingAmmo: 25
   canRefill: 0
   despawnWhenEmpty: 1
