@@ -30,6 +30,19 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         "Convincing the lobby you're on the guest list...",
         "Polishing the doors to Triple Threat VR..."
     };
+
+    [SerializeField]
+    private string[] returnHubMessages =
+    {
+        "Heading back to the Social Hub...",
+        "Putting the imaginary weapons away...",
+        "Making room for your next grand entrance...",
+        "Taking a breather between adventures...",
+        "Getting the lobby ready for your return..."
+    };
+
+    private bool useReturnHubMessages;
+
     [Tooltip("Optional custom movement scripts only. Never assign tracking, cameras, " +
              "input action managers, network scripts, or the wrist menu.")]
     [SerializeField] private Behaviour[] additionalGameplayBehaviours;
@@ -140,16 +153,27 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     {
         if (!isActiveAndEnabled || headCamera == null || overlay == null)
             return;
+
+        // Preserve the return message selection through scene loading.
+        bool wasReturning = useReturnHubMessages;
+
         EndArena();
+
+        useReturnHubMessages = wasReturning;
         hubActive = true;
         hubReady = failed = returning = false;
         connection = Object.FindFirstObjectByType<ConnectionManager>();
-        hubMessageIndex = 0;
-        nextHubMessage = Time.unscaledTime;
+
+        if (!wasReturning)
+            hubMessageIndex = 0;
+
         overlay.SetActive(true);
         returnButtonLabel.text = "Retry connection";
         returnButton.gameObject.SetActive(false);
-        status.text = "Opening the Social Hub...";
+
+        if (!wasReturning || Time.unscaledTime >= nextHubMessage)
+            ShowNextHubMessage();
+
         SetLocked(true);
         SetCovered(true);
     }
@@ -159,10 +183,42 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         if (!hubActive || failed)
             return;
         hubReady = true;
-        status.text = "Welcome to Triple Threat VR!";
+        status.text = useReturnHubMessages
+    ? "Welcome back to the Social Hub!"
+    : "Welcome to Triple Threat VR!";
         returnButton.gameObject.SetActive(false);
         // Restore world rendering, then fade the opaque overlay away.
         SetCovered(false);
+    }
+
+    private void ShowNextHubMessage()
+    {
+        string[] messages = useReturnHubMessages
+            ? returnHubMessages
+            : hubMessages;
+
+        string fallback = useReturnHubMessages
+            ? "Returning to the Social Hub..."
+            : "Connecting to the Social Hub...";
+
+        if (messages != null && messages.Length > 0)
+        {
+            hubMessageIndex %= messages.Length;
+
+            string message = messages[hubMessageIndex];
+            hubMessageIndex = (hubMessageIndex + 1) % messages.Length;
+
+            status.text = string.IsNullOrWhiteSpace(message)
+                ? fallback
+                : message;
+        }
+        else
+        {
+            status.text = fallback;
+        }
+
+        nextHubMessage =
+            Time.unscaledTime + Mathf.Max(1f, hubMessageSeconds);
     }
 
     private void TickSocialHub()
@@ -186,18 +242,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
             return;
         }
         if (Time.unscaledTime >= nextHubMessage)
-        {
-            nextHubMessage = Time.unscaledTime + Mathf.Max(1f, hubMessageSeconds);
-            if (hubMessages != null && hubMessages.Length > 0)
-            {
-                string message = hubMessages[hubMessageIndex];
-                hubMessageIndex = (hubMessageIndex + 1) % hubMessages.Length;
-                status.text = string.IsNullOrWhiteSpace(message)
-                    ? "Connecting to the Social Hub..." : message;
-            }
-            else
-                status.text = "Connecting to the Social Hub...";
-        }
+            ShowNextHubMessage();
     }
 
     public void BeginArena()
@@ -208,6 +253,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
             return;
         }
 
+        useReturnHubMessages = false;
         arenaActive = true;
         hubActive = hubReady = false;
         returnButtonLabel.text = "Return to lobby";
@@ -233,11 +279,17 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
     {
         if (!arenaActive || overlay == null)
             return;
+
+        useReturnHubMessages = true;
+        hubMessageIndex = 0;
         returning = true;
         failed = false;
+
         overlay.SetActive(true);
         returnButton.gameObject.SetActive(false);
-        status.text = "Returning to lobby...";
+
+        ShowNextHubMessage();
+
         SetLocked(true);
         SetCovered(true);
     }
@@ -272,6 +324,7 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     public void EndArena()
     {
+        useReturnHubMessages = false;
         hubActive = hubReady = false;
         arenaActive = failed = returning = interruptedExit = false;
         hasPlayed = finishedNormally = false;
@@ -288,6 +341,14 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
 
     private void Update()
     {
+        if (connection == null)
+            connection = Object.FindFirstObjectByType<ConnectionManager>();
+
+        // Intentional quitting must not trigger connection recovery
+        // or the interrupted-match return flow.
+        if (connection != null && connection.IsQuitting)
+            return;
+
         // Recovery input must not depend on an EventSystem, visible ray, or a
         // successful network connection. Only consume it on the hub failure screen.
         if (hubActive && failed && retryAction.WasPressedThisFrame() && Application.isFocused)
@@ -305,7 +366,15 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
             connection = Object.FindFirstObjectByType<ConnectionManager>();
         returnButton.interactable = connection != null && !connection.IsBusy && !returning;
 
-        if (returning || failed)
+        if (returning)
+        {
+            if (!failed && Time.unscaledTime >= nextHubMessage)
+                ShowNextHubMessage();
+
+            return;
+        }
+
+        if (failed)
             return;
 
         if (interruptedExit)

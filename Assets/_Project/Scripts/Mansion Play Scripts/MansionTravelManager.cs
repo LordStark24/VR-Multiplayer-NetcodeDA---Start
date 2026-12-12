@@ -10,6 +10,7 @@ public class MansionTravelManager : MonoBehaviour
 
     private const string DepartureKey = "mansion_departure";
     private bool publishing;
+    public bool IsPreparing => publishing;
 
     private string lastDepartureJson;
     private string travelStartedFor;
@@ -45,6 +46,13 @@ public class MansionTravelManager : MonoBehaviour
         if (connectionManager == null)
         {
             Debug.LogWarning("[Mansion] ConnectionManager is not assigned.");
+            return;
+        }
+
+        if (connectionManager.IsBusy)
+        {
+            Debug.LogWarning(
+                "[Mansion] Wait for the current connection operation to finish.");
             return;
         }
 
@@ -196,9 +204,22 @@ public class MansionTravelManager : MonoBehaviour
             }
 
             // Ignore a confirmed departure already present on connection.
-            if (firstDepartureSeen && departure.readyToTravel)
+            // An acknowledged departure is valid even if its confirmed
+            // instruction is the first version observed locally.
+            bool acknowledgedThisDeparture =
+                session.CurrentPlayer.Properties.TryGetValue(
+                    "mansion_ack", out var acknowledgement) &&
+                acknowledgement.Value == departure.sessionId;
+
+            // Ignore an existing confirmed instruction unless this player
+            // has acknowledged that specific departure.
+            if (firstDepartureSeen &&
+                departure.readyToTravel &&
+                !acknowledgedThisDeparture)
             {
-                Debug.Log("[Mansion] Ignoring an existing confirmed departure.");
+                Debug.Log(
+                    "[Mansion] Ignoring an existing confirmed departure " +
+                    "that this player has not acknowledged.");
                 return;
             }
 
@@ -343,7 +364,7 @@ public class MansionTravelManager : MonoBehaviour
                 connectionManager.CurrentSession != session)
                 return;
 
-            await session.RefreshAsync();
+            //await session.RefreshAsync();
         }
     }
 
@@ -382,7 +403,7 @@ public class MansionTravelManager : MonoBehaviour
             await Task.Delay(1500);
 
             // Confirm the travel signal was successfully saved.
-            await hub.RefreshAsync();
+            //await hub.RefreshAsync();
 
             if (!hub.Properties.TryGetValue(
                 DepartureKey, out var property))
@@ -422,7 +443,7 @@ public class MansionTravelManager : MonoBehaviour
                 if (!Application.isPlaying || this == null)
                     return;
 
-                await hub.RefreshAsync();
+                //await hub.RefreshAsync();
             }
         }
 

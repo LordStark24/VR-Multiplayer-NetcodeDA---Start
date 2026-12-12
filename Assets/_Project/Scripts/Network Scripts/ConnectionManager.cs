@@ -20,6 +20,8 @@ public class ConnectionManager : MonoBehaviour
     public static string ActiveServicesEnvironment => ServicesEnvironment;
 
     private bool connectionBusy;
+    private bool quitting;
+    public bool IsQuitting => quitting;
     private bool arenaSearchBusy;
     public int maxPlayer = 10;
     private ISession currentSession;
@@ -36,6 +38,21 @@ public class ConnectionManager : MonoBehaviour
 
     public async void QuickJoinOrCreateSession()
     {
+        string activeScene = SceneManager.GetActiveScene().name;
+
+        Debug.Log(
+            $"[Hub Join] Requested | Scene: {activeScene} | " +
+            $"Busy: {connectionBusy} | " +
+            $"Current session: {currentSession?.Id ?? "none"}");
+
+        if (activeScene != "Start Scene")
+        {
+            Debug.LogWarning(
+                $"[Hub Join] Ignored outside the Social Hub. " +
+                $"Current scene: {activeScene}");
+            return;
+        }
+
         // Prevent duplicate connection requests.
         if (connectionBusy || currentSession != null)
             return;
@@ -103,14 +120,16 @@ public class ConnectionManager : MonoBehaviour
                 $"Actual session: {currentSession.Id} | " +
                 $"Player: {AuthenticationService.Instance.PlayerId}");
 
-            OnConnectionEvent?.Invoke(ConnectionState.Success);
-
-            await GetComponent<GameVoiceChat>().JoinSessionAsync(
-                currentSession.Id, LocalDisplayName);
-
+            // Wait for the local network player before reporting success.
             await WaitForSocialHubPlayerAsync();
 
+            OnConnectionEvent?.Invoke(ConnectionState.Success);
+
             Object.FindFirstObjectByType<ArenaStartPresentation>()?.CompleteSocialHub();
+
+            // Start voice without holding up the connection flow.
+            _ = GetComponent<GameVoiceChat>().JoinSessionAsync(
+                currentSession.Id, LocalDisplayName);
 
             var network = Unity.Netcode.NetworkManager.Singleton;
 
@@ -173,7 +192,7 @@ public class ConnectionManager : MonoBehaviour
 
             OnConnectionEvent?.Invoke(ConnectionState.Disconnecting);
 
-            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
+            _ = GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
             await currentSession.LeaveAsync();
             currentSession = null;
@@ -329,13 +348,35 @@ public class ConnectionManager : MonoBehaviour
                 $"[Mansion] Connected | Scene: {sceneName} | " +
                 $"Session: {currentSession.Id}");
 
+            // Wait for the local network player and publish arena readiness.
+            await ReportMansionReadyAsync();
+
+            var controllers =
+    Object.FindObjectsByType<MansionMatchController>(
+        FindObjectsSortMode.None);
+
+            Debug.Log(
+                $"[Arena Join Check] Session: {currentSession.Id} | " +
+                $"Joining existing: {joinExisting} | " +
+                $"Controllers found: {controllers.Length}");
+
+            foreach (var controller in controllers)
+            {
+                Debug.Log(
+                    $"[Arena Join Check] Controller: {controller.name} | " +
+                    $"Spawned: {controller.IsSpawned} | " +
+                    $"Object: {controller.NetworkObjectId} | " +
+                    $"Owner: {controller.OwnerClientId} | " +
+                    $"Local owner: {controller.IsOwner} | " +
+                    $"Phase: {controller.CurrentPhase}",
+                    controller);
+            }
+
             OnConnectionEvent?.Invoke(ConnectionState.Success);
 
-            await GetComponent<GameVoiceChat>().JoinSessionAsync(
+            // Start voice without holding up arena loading.
+            _ = GetComponent<GameVoiceChat>().JoinSessionAsync(
                 currentSession.Id, LocalDisplayName);
-
-            // Publish readiness only after local connection setup has completed.
-            await ReportMansionReadyAsync();
         }
         catch
         {
@@ -372,6 +413,10 @@ public class ConnectionManager : MonoBehaviour
 
     public async Task ReturnToSocialHubAsync()
     {
+        // The application is closing; do not reconnect to the hub.
+        if (quitting)
+            return;
+
         if (connectionBusy)
         {
             throw new System.InvalidOperationException(
@@ -395,7 +440,7 @@ public class ConnectionManager : MonoBehaviour
             Debug.Log("[Hub] Leaving mansion.");
 
             bool noSessionToLeave = currentSession == null;
-            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
+            _ = GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
             // A failed arena connection may not have created a session.
             if (currentSession != null)
@@ -525,12 +570,16 @@ public class ConnectionManager : MonoBehaviour
 
             Debug.Log($"[Hub] Returned | Session: {currentSession.Id}");
 
+            // Wait for the local network player before reporting success.
+            await WaitForSocialHubPlayerAsync();
+
             OnConnectionEvent?.Invoke(ConnectionState.Success);
 
-            await GetComponent<GameVoiceChat>().JoinSessionAsync(
-                currentSession.Id, LocalDisplayName);
-            await WaitForSocialHubPlayerAsync();
             Object.FindFirstObjectByType<ArenaStartPresentation>()?.CompleteSocialHub();
+
+            // Start voice without holding up the return flow.
+            _ = GetComponent<GameVoiceChat>().JoinSessionAsync(
+                currentSession.Id, LocalDisplayName);
         }
         catch
         {
@@ -574,7 +623,23 @@ public class ConnectionManager : MonoBehaviour
                 }
             }
             if (Time.realtimeSinceStartup >= deadline)
-                throw new System.TimeoutException("The Social Hub network avatar did not become ready within 60 seconds.");
+            {
+                throw new System.TimeoutException(
+                    "[Hub Readiness] Timed out after 60 seconds | " +
+                    $"Configured environment: {ServicesEnvironment} | " +
+                    $"Scene: {SceneManager.GetActiveScene().name} | " +
+                    $"Session: {session.Id} | " +
+                    $"Session host: {session.IsHost} | " +
+                    $"Session members: {session.Players.Count} | " +
+                    $"NetworkManager exists: {network != null} | " +
+                    $"Manager active: {network != null && network.isActiveAndEnabled} | " +
+                    $"Listening: {network != null && network.IsListening} | " +
+                    $"Connected: {network != null && network.IsConnectedClient} | " +
+                    $"Shutting down: {network != null && network.ShutdownInProgress} | " +
+                    $"Local client exists: {network != null && network.LocalClient != null} | " +
+                    $"Player exists: {player != null} | " +
+                    $"Player spawned: {player != null && player.IsSpawned}");
+            }
             await Task.Yield();
         }
     }
@@ -591,7 +656,7 @@ public class ConnectionManager : MonoBehaviour
         bool retry = false;
         try
         {
-            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
+            _ = GetComponent<GameVoiceChat>().LeaveSessionAsync();
             if (currentSession != null)
             {
                 await currentSession.LeaveAsync();
@@ -638,10 +703,16 @@ public class ConnectionManager : MonoBehaviour
         while (true)
         {
             if (!Application.isPlaying || this == null)
-                return;
+            {
+                throw new System.OperationCanceledException(
+                    "Arena connection stopped.");
+            }
 
             if (currentSession != session)
-                return;
+            {
+                throw new System.OperationCanceledException(
+                    "The arena session changed while connecting.");
+            }
 
             var network = Unity.Netcode.NetworkManager.Singleton;
 
@@ -681,18 +752,154 @@ public class ConnectionManager : MonoBehaviour
             $"[Match] Spawn ready | Player: {session.CurrentPlayer.Id} | " +
             $"Session: {session.Id}");
     }
+
+    public async Task QuitGameAsync()
+    {
+        if (quitting)
+            return;
+
+        if (this == null || !Application.isPlaying)
+            return;
+
+        var travel = GetComponent<MansionTravelManager>();
+
+        // Do not compete with an active join, departure or return.
+        if (connectionBusy ||
+            arenaSearchBusy ||
+            (travel != null && travel.IsPreparing))
+        {
+            throw new System.InvalidOperationException(
+                "Please wait for the current connection or game preparation " +
+                "to finish, then try leaving again.");
+        }
+
+        // Quitting is terminal: keep other connection operations blocked.
+        quitting = true;
+        connectionBusy = true;
+
+        var session = currentSession;
+
+        // Stop other scripts from treating this session as available.
+        currentSession = null;
+
+        Debug.Log("[Quit] Leaving voice and multiplayer.");
+
+        Task cleanup = CleanupForQuitAsync(session);
+
+        // Give cleanup time to finish without trapping the player indefinitely.
+        Task completed = await Task.WhenAny(
+            cleanup,
+            Task.Delay(15000));
+
+        if (completed == cleanup)
+        {
+            await cleanup;
+        }
+        else
+        {
+            // This does not cancel cleanup. We are closing the application,
+            // and will not start another connection operation.
+            Debug.LogWarning(
+                "[Quit] Cleanup exceeded 15 seconds. " +
+                "Closing with best-effort cleanup.");
+        }
+
+        if (this == null || !Application.isPlaying)
+            return;
+
+        // LeaveAsync normally stops NGO. Stop any remaining local connection.
+        var network = Unity.Netcode.NetworkManager.Singleton;
+
+        if (network != null &&
+            network.IsListening &&
+            !network.ShutdownInProgress)
+        {
+            network.Shutdown();
+        }
+
+        float deadline = Time.realtimeSinceStartup + 3f;
+
+        while (network != null &&
+               (network.IsListening || network.ShutdownInProgress) &&
+               Time.realtimeSinceStartup < deadline)
+        {
+            if (this == null || !Application.isPlaying)
+                return;
+
+            await Task.Yield();
+        }
+
+        Debug.Log("[Quit] Closing Triple Threat VR.");
+
+#if UNITY_EDITOR
+    UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private async Task CleanupForQuitAsync(ISession session)
+    {
+        // Start both independently so voice cannot delay the session leave.
+        Task voiceCleanup =
+            GetComponent<GameVoiceChat>().LeaveSessionAsync();
+
+        try
+        {
+            if (session != null)
+            {
+                await session.LeaveAsync();
+                Debug.Log("[Quit] Multiplayer session left.");
+            }
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning(
+                $"[Quit] Session leave failed: {exception.Message}");
+        }
+
+        try
+        {
+            await voiceCleanup;
+            Debug.Log("[Quit] Voice cleanup finished.");
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning(
+                $"[Quit] Voice cleanup failed: {exception.Message}");
+        }
+    }
     public async void Disconnect()
     {
-        if (currentSession != null)
+        // Prevent disconnecting during another connection operation.
+        if (connectionBusy || arenaSearchBusy || currentSession == null)
+            return;
+
+        connectionBusy = true;
+        var session = currentSession;
+
+        try
         {
-            OnConnectionEvent.Invoke(ConnectionState.Disconnecting);
+            OnConnectionEvent?.Invoke(ConnectionState.Disconnecting);
 
-            await GetComponent<GameVoiceChat>().LeaveSessionAsync();
+            // Voice must not hold up the multiplayer disconnect.
+            _ = GetComponent<GameVoiceChat>().LeaveSessionAsync();
 
-            await currentSession.LeaveAsync();
-            currentSession = null;
+            await session.LeaveAsync();
 
-            OnConnectionEvent.Invoke(ConnectionState.Disconnected);
+            if (currentSession == session)
+                currentSession = null;
+
+            OnConnectionEvent?.Invoke(ConnectionState.Disconnected);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogException(exception);
+            OnConnectionEvent?.Invoke(ConnectionState.Failed);
+        }
+        finally
+        {
+            connectionBusy = false;
         }
     }
 

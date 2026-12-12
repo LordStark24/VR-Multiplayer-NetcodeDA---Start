@@ -3708,9 +3708,6 @@ PrefabInstance:
       addedObject: {fileID: 427203826}
     - targetCorrespondingSourceObject: {fileID: 3183707270881355538, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 427203827}
-    - targetCorrespondingSourceObject: {fileID: 3183707270881355538, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 427203832}
     - targetCorrespondingSourceObject: {fileID: 3183707270881355538, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       insertIndex: -1
@@ -4933,19 +4930,6 @@ MonoBehaviour:
   leftHand: {fileID: 1716202324}
   rightHand: {fileID: 816010383}
   rifleHolster: {fileID: 307593124}
---- !u!114 &427203827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 427203821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b24c418804a84cacbc2aa873e53e8cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KeepAccrossScenes
-  persistenceKey: 
 --- !u!114 &427203832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10182,9 +10166,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 887591944}
-    - targetCorrespondingSourceObject: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 887591950}
   m_SourcePrefab: {fileID: 100100000, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
 --- !u!1 &887591943 stripped
@@ -10192,19 +10173,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
   m_PrefabInstance: {fileID: 887591942}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &887591944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887591943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b24c418804a84cacbc2aa873e53e8cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KeepAccrossScenes
-  persistenceKey: 
 --- !u!114 &887591950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11661,7 +11629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MansionTravelManager
   connectionManager: {fileID: 976124872}
-  minimumPlayers: 2
+  minimumPlayers: 1
   maximumPlayers: 10
 --- !u!114 &976124871
 MonoBehaviour:
@@ -27997,7 +27965,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   quickJoinButton: {fileID: 4436940632900234458}
   disconnectButton: {fileID: 65186366}
-  connectionManager: {fileID: 0}
+  connectionManager: {fileID: 976124872}
   offlinePanel: {fileID: 781350133}
   connectingPanel: {fileID: 1709872064}
   connectedPanel: {fileID: 2007746791}

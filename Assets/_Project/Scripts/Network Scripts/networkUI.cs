@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.UI;
+using TMPro;
 
 public class networkUI : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class networkUI : MonoBehaviour
     public GameObject connectedPanel;
     public Button playMansionButton;
     private MansionTravelManager mansionTravelManager;
+    private TMP_Text startButtonLabel;
+    private string originalStartButtonText;
 
     void Start()
     {
@@ -27,6 +30,15 @@ public class networkUI : MonoBehaviour
         }
 
         mansionTravelManager = connectionManager.GetComponent<MansionTravelManager>();
+
+        if (playMansionButton != null)
+        {
+            startButtonLabel =
+                playMansionButton.GetComponentInChildren<TMP_Text>(true);
+
+            if (startButtonLabel != null)
+                originalStartButtonText = startButtonLabel.text;
+        }
 
         if (playMansionButton != null && mansionTravelManager != null)
         {
@@ -55,6 +67,38 @@ public class networkUI : MonoBehaviour
             UpdateUI(ConnectionManager.ConnectionState.Disconnected);
 
             connectionManager.QuickJoinOrCreateSession();
+        }
+    }
+
+    private void Update()
+    {
+        if (playMansionButton == null)
+            return;
+
+        bool preparing =
+            mansionTravelManager != null &&
+            mansionTravelManager.IsPreparing;
+
+        bool connectionBusy =
+            connectionManager != null &&
+            connectionManager.IsBusy;
+
+        bool canStart =
+            connectionManager != null &&
+            mansionTravelManager != null &&
+            connectionManager.CurrentSession != null &&
+            !connectionBusy &&
+            !preparing;
+
+        playMansionButton.interactable = canStart;
+
+        if (startButtonLabel != null)
+        {
+            startButtonLabel.text = preparing
+                ? "Preparing game..."
+                : connectionBusy
+                    ? "Please wait..."
+                    : originalStartButtonText;
         }
     }
 

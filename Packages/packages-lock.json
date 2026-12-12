@@ -78,6 +78,13 @@
       "source": "builtin",
       "dependencies": {}
     },
+    "com.unity.mobile.android-logcat": {
+      "version": "1.4.7",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.netcode.gameobjects": {
       "version": "2.13.3",
       "depth": 0,

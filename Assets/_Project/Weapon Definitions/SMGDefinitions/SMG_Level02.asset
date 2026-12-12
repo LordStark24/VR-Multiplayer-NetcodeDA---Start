@@ -17,7 +17,7 @@ MonoBehaviour:
   weaponPrefab: {fileID: 8473569956689620845, guid: 5e8bcb934791f4bd19bdf114ebead29e, type: 3}
   requiredPlayerLevel: 2
   damage: 5
-  fireRate: 5
+  fireRate: 50
   shotsPerTriggerPull: 0
   range: 60
   magazineCapacity: 120
