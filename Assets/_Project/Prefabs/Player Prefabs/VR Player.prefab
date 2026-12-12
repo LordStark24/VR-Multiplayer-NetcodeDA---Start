@@ -3808,7 +3808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WristMenuToggle
   menuRoot: {fileID: 2877232235863732280}
-  startVisible: 1
+  startVisible: 0
   toggleAction:
     m_Name: ToggleWristMenu
     m_Type: 1
