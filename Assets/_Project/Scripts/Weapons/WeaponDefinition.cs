@@ -5,10 +5,38 @@ using UnityEngine;
     menuName = "Zombie Mansion/Weapon Definition")]
 public class WeaponDefinition : ScriptableObject
 {
+    public enum FiringMode
+    {
+        Raycast = 0,
+        Projectile = 1
+    }
     [Header("Identity")]
     public string weaponId;
     public string displayName;
     public GameObject weaponPrefab;
+
+    [Header("Firing Method")]
+    public FiringMode firingMode = FiringMode.Raycast;
+
+    [Tooltip("Projectile prefab used when Firing Mode is Projectile.")]
+    public GameObject projectilePrefab;
+
+    [Header("Projectile Flight")]
+    [Tooltip("Initial projectile speed in metres per second.")]
+    [Min(0.1f)] public float projectileSpeed = 20f;
+
+    [Tooltip("Gravity multiplier. 0 = straight flight; 1 = normal gravity.")]
+    [Min(0f)] public float projectileGravityMultiplier = 1f;
+
+    [Tooltip("Maximum flight time before the projectile is removed.")]
+    [Min(0.1f)] public float projectileLifetime = 8f;
+
+    [Header("Explosion Damage")]
+    [Tooltip("Maximum damage applies inside this radius.")]
+    [Min(0f)] public float explosionCoreRadius = 1.5f;
+
+    [Tooltip("Damage decreases to zero at this outer radius.")]
+    [Min(0.1f)] public float explosionOuterRadius = 6f;
 
     [Header("Progression")]
     [Min(1)] public int requiredPlayerLevel = 1;

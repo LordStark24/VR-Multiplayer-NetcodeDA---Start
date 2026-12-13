@@ -50,6 +50,8 @@ public class NetworkPlayerHealth : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        processedBazookaProjectiles.Clear();
+        healthSpawnedAt = NetworkManager.ServerTime.Time;
         health.OnValueChanged += OnHealthChanged;
 
         Debug.Log(
@@ -59,6 +61,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        processedBazookaProjectiles.Clear();
         health.OnValueChanged -= OnHealthChanged;
     }
 
@@ -205,6 +208,85 @@ public class NetworkPlayerHealth : NetworkBehaviour
             $"Damage dealt: {shooterHealth.DamageDealt} | " +
             $"Kills: {shooterHealth.Kills} | " +
             $"Deaths: {shooterHealth.Deaths}");
+    }
+
+    // Only used by the separate bazooka damage path.
+    private readonly HashSet<ulong> processedBazookaProjectiles = new();
+    private double healthSpawnedAt;
+
+    // Called on each victim's own client after receiving the rocket's
+    // complete explosion state. The launcher is not needed here.
+    public void ApplyBazookaExplosion(BazookaProjectile projectile)
+    {
+        if (!IsSpawned || !IsOwner || projectile == null ||
+            !projectile.TryGetExplosion(out var blast))
+            return;
+
+        // Never process this rocket twice, including across a respawn.
+        if (!processedBazookaProjectiles.Add(projectile.NetworkObjectId))
+            return;
+
+        // A player joining after the impact must not receive historical damage.
+        if (blast.DetonatedAt < healthSpawnedAt)
+            return;
+
+        if (!IsAlive || blast.ShooterClientId == OwnerClientId ||
+            blast.ShooterClientId != projectile.OwnerClientId ||
+            blast.Damage <= 0 ||
+            float.IsNaN(blast.CoreRadius) || float.IsInfinity(blast.CoreRadius) ||
+            float.IsNaN(blast.OuterRadius) || float.IsInfinity(blast.OuterRadius) ||
+            blast.OuterRadius <= 0f || blast.CoreRadius < 0f ||
+            blast.CoreRadius > blast.OuterRadius ||
+            float.IsNaN(blast.Position.x) || float.IsInfinity(blast.Position.x) ||
+            float.IsNaN(blast.Position.y) || float.IsInfinity(blast.Position.y) ||
+            float.IsNaN(blast.Position.z) || float.IsInfinity(blast.Position.z))
+            return;
+
+        var match = UnityEngine.Object.FindFirstObjectByType<MansionMatchController>();
+        if (match == null || !match.IsSpawned ||
+            match.CurrentPhase != MansionMatchController.MatchPhase.Playing)
+            return;
+
+        // Measure to the player's body rather than just their root position.
+        // Ignore trigger volumes and colliders on separately networked objects
+        // such as held weapons.
+        float distance = float.PositiveInfinity;
+        foreach (var body in GetComponentsInChildren<Collider>())
+        {
+            if (!body.enabled || !body.gameObject.activeInHierarchy || body.isTrigger ||
+                body.GetComponentInParent<NetworkObject>() != NetworkObject)
+                continue;
+
+            // ClosestPoint requires a supported collider shape.
+            if (body is MeshCollider mesh && !mesh.convex)
+                continue;
+
+            distance = Mathf.Min(distance,
+                Vector3.Distance(blast.Position, body.ClosestPoint(blast.Position)));
+        }
+
+        if (float.IsPositiveInfinity(distance))
+            distance = Vector3.Distance(blast.Position, transform.position);
+
+        if (distance >= blast.OuterRadius)
+            return;
+
+        float multiplier = distance <= blast.CoreRadius ? 1f :
+            1f - Mathf.InverseLerp(blast.CoreRadius, blast.OuterRadius, distance);
+        int damage = Mathf.Clamp(
+            Mathf.RoundToInt(blast.Damage * multiplier), 0, blast.Damage);
+        int actualDamage = Mathf.Min(CurrentHealth, damage);
+
+        if (actualDamage <= 0)
+            return;
+
+        // Reuse the existing death callback and combat-credit path.
+        health.Value -= actualDamage;
+        AwardCombatCreditRpc(blast.ShooterClientId, actualDamage, health.Value == 0);
+
+        Debug.Log(
+            $"[Bazooka Damage] Player {OwnerClientId} hit by {blast.ShooterClientId} | " +
+            $"Damage: {actualDamage} | Health: {CurrentHealth}", this);
     }
 
     [ContextMenu("Test / Take 25 Damage")]

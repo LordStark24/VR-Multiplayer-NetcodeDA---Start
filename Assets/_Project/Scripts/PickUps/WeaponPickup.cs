@@ -201,11 +201,12 @@ public class WeaponPickup : NetworkBehaviour
         GameObject prefab = definition.weaponPrefab;
 
         if (prefab.GetComponent<NetworkObject>() == null ||
-            prefab.GetComponent<RifleWeapon>() == null)
+            (prefab.GetComponent<RifleWeapon>() == null &&
+            prefab.GetComponent<BazookaWeapon>() == null))
         {
             Debug.LogError(
-                "[Weapon Pickup] Weapon prefab requires " +
-                "NetworkObject and RifleWeapon.", this);
+                "[Weapon Pickup] Weapon prefab requires NetworkObject " +
+                "and either RifleWeapon or BazookaWeapon.", this);
 
             return false;
         }
