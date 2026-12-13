@@ -15,11 +15,18 @@ MonoBehaviour:
   weaponId: Level03_Shotgun
   displayName: L3 Shotgun
   weaponPrefab: {fileID: 8473569956689620845, guid: a32ddebbb5be14a509c558b55f4e11da, type: 3}
+  firingMode: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 20
+  projectileGravityMultiplier: 1
+  projectileLifetime: 8
+  explosionCoreRadius: 1.5
+  explosionOuterRadius: 6
   requiredPlayerLevel: 3
   damage: 40
   fireRate: 1
   shotsPerTriggerPull: 1
-  range: 13
+  range: 45
   magazineCapacity: 7
   startingAmmo: 7
   canRefill: 0

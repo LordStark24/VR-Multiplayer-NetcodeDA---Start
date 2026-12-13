@@ -15,11 +15,18 @@ MonoBehaviour:
   weaponId: Level04_Shotgun
   displayName: L4 Shotgun
   weaponPrefab: {fileID: 8473569956689620845, guid: 6ae58bb8d81064bfe9ccc5c1f3c25a8f, type: 3}
+  firingMode: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 20
+  projectileGravityMultiplier: 1
+  projectileLifetime: 8
+  explosionCoreRadius: 1.5
+  explosionOuterRadius: 6
   requiredPlayerLevel: 4
   damage: 42
   fireRate: 1
   shotsPerTriggerPull: 1
-  range: 13
+  range: 50
   magazineCapacity: 7
   startingAmmo: 7
   canRefill: 0

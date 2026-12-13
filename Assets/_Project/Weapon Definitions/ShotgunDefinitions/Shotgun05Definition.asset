@@ -15,11 +15,18 @@ MonoBehaviour:
   weaponId: Level05_Shotgun
   displayName: L5 Shotgun
   weaponPrefab: {fileID: 8473569956689620845, guid: 6a27cd0e23fdc462286fd68773da8bd6, type: 3}
+  firingMode: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 20
+  projectileGravityMultiplier: 1
+  projectileLifetime: 8
+  explosionCoreRadius: 1.5
+  explosionOuterRadius: 6
   requiredPlayerLevel: 5
   damage: 45
   fireRate: 1
   shotsPerTriggerPull: 1
-  range: 14
+  range: 55
   magazineCapacity: 8
   startingAmmo: 8
   canRefill: 0

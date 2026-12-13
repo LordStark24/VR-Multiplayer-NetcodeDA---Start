@@ -15,11 +15,18 @@ MonoBehaviour:
   weaponId: Level06_Shotgun
   displayName: L6 Shotgun
   weaponPrefab: {fileID: 8473569956689620845, guid: a13cb78d1d00f4e5c8af4a1b58d78e11, type: 3}
+  firingMode: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 20
+  projectileGravityMultiplier: 1
+  projectileLifetime: 8
+  explosionCoreRadius: 1.5
+  explosionOuterRadius: 6
   requiredPlayerLevel: 6
   damage: 48
   fireRate: 1
   shotsPerTriggerPull: 1
-  range: 14
+  range: 60
   magazineCapacity: 8
   startingAmmo: 8
   canRefill: 0
