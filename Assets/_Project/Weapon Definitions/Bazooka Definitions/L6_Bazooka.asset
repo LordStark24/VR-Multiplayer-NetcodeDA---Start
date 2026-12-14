@@ -20,8 +20,8 @@ MonoBehaviour:
   projectileSpeed: 25
   projectileGravityMultiplier: 1
   projectileLifetime: 8
-  explosionCoreRadius: 2.2
-  explosionOuterRadius: 7
+  explosionCoreRadius: 3
+  explosionOuterRadius: 11
   requiredPlayerLevel: 6
   damage: 100
   fireRate: 1

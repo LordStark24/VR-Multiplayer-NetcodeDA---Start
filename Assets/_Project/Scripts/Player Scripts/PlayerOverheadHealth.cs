@@ -47,6 +47,8 @@ public class PlayerOverheadHealth : MonoBehaviour
     private void LateUpdate()
     {
         bool visible =
+            UnityEngine.SceneManagement.SceneManager
+                .GetActiveScene().name == "ZombieMansionLevel01" &&
             playerHealth != null &&
             playerHealth.IsSpawned &&
             !playerHealth.IsOwner &&
@@ -93,7 +95,9 @@ public class PlayerOverheadHealth : MonoBehaviour
 
         if (healthFill != null)
         {
-            healthFill.fillAmount = fraction;
+            // Match WristHealthDisplay: resize a stretched Image left to right.
+            // In the prefab, Fill is a stretched child of Background.
+            healthFill.rectTransform.anchorMax = new Vector2(fraction, 1f);
 
             healthFill.color = fraction > 0.5f
                 ? healthyColour
@@ -103,6 +107,6 @@ public class PlayerOverheadHealth : MonoBehaviour
         }
 
         if (healthText != null)
-            healthText.text = $"{current} / {maximum}";
+            healthText.text = $"{Mathf.RoundToInt(fraction * 100f)}%";
     }
 }

@@ -14,6 +14,13 @@ public class PlayerNameTag : NetworkBehaviour
     [SerializeField] private GameObject silverTrophy;
     [SerializeField] private GameObject bronzeTrophy;
 
+    [Header("Trophy Position")]
+    [Tooltip("Assign the existing Trophies parent containing Gold, Silver and Bronze.")]
+    [SerializeField] private Transform trophyAnchor;
+
+    [Tooltip("World-space height above the Head transform, in metres.")]
+    [SerializeField, Min(0f)] private float trophyHeightAboveHead = 0.55f;
+
     private NetworkVariable<int> lastMatchPlace = new NetworkVariable<int>(
         0,
         NetworkVariableReadPermission.Everyone,
@@ -92,8 +99,20 @@ public class PlayerNameTag : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!IsSpawned || IsOwner ||
-            nameText == null || head == null ||
+        if (!IsSpawned || head == null)
+            return;
+
+        // Position the whole trophy group in world space so head pitch/roll
+        // cannot swing it down through the player's name.
+        if (trophyAnchor != null)
+        {
+            trophyAnchor.position =
+                head.position + Vector3.up * trophyHeightAboveHead;
+            trophyAnchor.rotation =
+                Quaternion.Euler(0f, head.eulerAngles.y, 0f);
+        }
+
+        if (IsOwner || nameText == null ||
             VRRigReferences.Instance == null ||
             VRRigReferences.Instance.head == null)
         {
