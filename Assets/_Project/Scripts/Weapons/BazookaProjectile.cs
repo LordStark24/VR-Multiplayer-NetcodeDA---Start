@@ -12,6 +12,12 @@ public class BazookaProjectile : NetworkBehaviour
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField, Min(0.1f)] private float explosionLifetime = 10f;
 
+    [Header("Visual Spin")]
+    [SerializeField] private float spinDegreesPerSecond = 720f;
+
+    private Quaternion initialVisualRotation;
+    private float spinAngle;
+
     [Header("Collision")]
     [SerializeField, Min(0.01f)] private float collisionRadius = 0.08f;
     [SerializeField] private LayerMask collisionLayers = ~0;
@@ -79,7 +85,11 @@ public class BazookaProjectile : NetworkBehaviour
     {
         // Independent of its launcher, but removed if its owner disconnects.
         GetComponent<NetworkObject>().DontDestroyWithOwner = false;
+
+        if (flightVisual != null && flightVisual != gameObject)
+            initialVisualRotation = flightVisual.transform.localRotation;
     }
+
 
     public void Launch(WeaponDefinition definition, NetworkObject launcher)
     {
@@ -294,5 +304,20 @@ public class BazookaProjectile : NetworkBehaviour
             flightAudioSource.Stop();
 
         base.OnNetworkDespawn();
+    }
+
+    private void LateUpdate()
+    {
+        if (!IsSpawned || explosion.Value.Detonated ||
+            flightVisual == null || flightVisual == gameObject)
+            return;
+
+        spinAngle = Mathf.Repeat(
+            spinAngle + spinDegreesPerSecond * Time.deltaTime,
+            360f);
+
+        flightVisual.transform.localRotation =
+            Quaternion.AngleAxis(spinAngle, Vector3.forward) *
+            initialVisualRotation;
     }
 }

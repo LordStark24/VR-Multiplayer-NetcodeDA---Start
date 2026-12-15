@@ -30,8 +30,10 @@ public class LastMatchResultsUI : MonoBehaviour
         }
 
         var display = new StringBuilder(title);
-        display.AppendLine(
-            "PLAYER<pos=32%>DAMAGE<pos=58%>KILLS<pos=75%>DEATHS");
+
+        LeaderboardFormatting.AppendRow(
+            display, resultsText,
+            "PLAYER", "LEV.", "DAMAGE", "KILLS", "DEATHS");
 
         int place = 1;
 
@@ -50,9 +52,18 @@ public class LastMatchResultsUI : MonoBehaviour
                 }
             }
 
-            display.AppendLine(
-                $"{place}. {player.playerLabel}<pos=32%>{player.damageDealt}" +
-                $"<pos=58%>{player.kills}<pos=75%>{player.deaths}");
+            string levelText = player.level > 0
+                ? player.level.ToString()
+                : "—";
+
+            LeaderboardFormatting.AppendRow(
+                display,
+                resultsText,
+                $"{place}. {player.playerLabel}",
+                levelText,
+                player.damageDealt.ToString(),
+                player.kills.ToString(),
+                player.deaths.ToString());
         }
 
         resultsText.text = display.ToString();

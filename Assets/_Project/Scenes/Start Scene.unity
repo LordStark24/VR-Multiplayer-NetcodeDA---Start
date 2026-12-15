@@ -1241,7 +1241,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1.5, y: 1.5}
+  m_SizeDelta: {x: 1.2, y: 1.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &66990903
 MonoBehaviour:
@@ -1263,7 +1263,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 11f13f4ad5ea048bdb924a4ac9392e33, type: 3}
+  m_Texture: {fileID: 2800000, guid: d2361d3ca6a704391a84ad808ae145d1, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2657,7 +2657,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -6.49, y: -3.13}
+  m_AnchoredPosition: {x: -6.53, y: -3.13}
   m_SizeDelta: {x: 1.5, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &214228566
@@ -8749,7 +8749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 11f13f4ad5ea048bdb924a4ac9392e33, type: 3}
+  m_Texture: {fileID: 2800000, guid: 03ee7a5dce2aa47748e5bb3d40e56d2d, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -11079,7 +11079,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.27340996, y: -0.06703997}
+  m_AnchoredPosition: {x: -0.27340996, y: -0.31703997}
   m_SizeDelta: {x: 1.5, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &943693002
@@ -11171,7 +11171,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948688830}
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: -9.458}
+  m_LocalPosition: {x: 0, y: 0, z: -9.385}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11180,7 +11180,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1.369, y: -0.188}
+  m_AnchoredPosition: {x: 1.43, y: -0.188}
   m_SizeDelta: {x: 1, y: 1.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &948688832
@@ -22401,7 +22401,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 11f13f4ad5ea048bdb924a4ac9392e33, type: 3}
+  m_Texture: {fileID: 2800000, guid: 03ee7a5dce2aa47748e5bb3d40e56d2d, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0

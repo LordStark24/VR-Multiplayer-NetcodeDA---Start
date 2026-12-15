@@ -105,6 +105,7 @@ public class MansionMatchController : NetworkBehaviour
     {
         public string playerLabel;
         public string unityPlayerId;
+        public int level;
         public int damageDealt;
         public int kills;
         public int deaths;
@@ -499,6 +500,7 @@ public class MansionMatchController : NetworkBehaviour
             {
                 playerLabel = player.Name.DisplayName,
                 unityPlayerId = player.Name.UnityPlayerId,
+                level = player.Health.GetComponent<PlayerProgression>()?.Level ?? 0,
                 damageDealt = player.Health.DamageDealt,
                 kills = player.Health.Kills,
                 deaths = player.Health.Deaths

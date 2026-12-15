@@ -19,9 +19,7 @@ public class MatchLeaderboard : MonoBehaviour
     {
         if (leaderboardText == null ||
             Time.unscaledTime < nextRefreshTime)
-        {
             return;
-        }
 
         nextRefreshTime = Time.unscaledTime + 0.5f;
 
@@ -35,24 +33,33 @@ public class MatchLeaderboard : MonoBehaviour
         display.Clear();
         display.AppendLine("MATCH LEADERBOARD");
         display.AppendLine();
-        display.AppendLine(
-            "PLAYER<pos=350>DAMAGE<pos=580>KILLS<pos=780>DEATHS");
+
+        LeaderboardFormatting.AppendRow(
+            display, leaderboardText,
+            "PLAYER", "LEV.", "DAMAGE", "KILLS", "DEATHS");
 
         foreach (var player in players)
         {
             var nameTag = player.GetComponent<PlayerNameTag>();
-            display.Append(nameTag != null
+            var progression = player.GetComponent<PlayerProgression>();
+
+            string playerName = nameTag != null
                 ? nameTag.DisplayName
-                : $"Player {player.OwnerClientId}");
+                : $"Player {player.OwnerClientId}";
 
-            display.Append("<pos=350>");
-            display.Append(player.DamageDealt);
+            string levelText =
+                progression != null && progression.IsSpawned
+                    ? progression.Level.ToString()
+                    : "—";
 
-            display.Append("<pos=580>");
-            display.Append(player.Kills);
-
-            display.Append("<pos=780>");
-            display.AppendLine(player.Deaths.ToString());
+            LeaderboardFormatting.AppendRow(
+                display,
+                leaderboardText,
+                playerName,
+                levelText,
+                player.DamageDealt.ToString(),
+                player.Kills.ToString(),
+                player.Deaths.ToString());
         }
 
         leaderboardText.text = display.ToString();
