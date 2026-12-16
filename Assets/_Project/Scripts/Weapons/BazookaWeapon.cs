@@ -192,8 +192,12 @@ public class BazookaWeapon : NetworkBehaviour
         }
 
         // This is a separate world object, not a child of the launcher.
+        Quaternion launchRotation = Quaternion.LookRotation(
+            firePoint.TransformVector(Vector3.forward),
+            firePoint.TransformVector(Vector3.up));
+
         GameObject instance = Instantiate(
-            prefab, firePoint.position, firePoint.rotation);
+            prefab, firePoint.position, launchRotation);
         NetworkObject rocket = instance.GetComponent<NetworkObject>();
 
         // Match the project's distributed-authority spawn approach.
