@@ -8,6 +8,9 @@ public class MansionTravelManager : MonoBehaviour
 {
     public ConnectionManager connectionManager;
 
+    [Header("Match Start Area")]
+    [SerializeField] private MatchStartBoundary startBoundary;
+
     private const string DepartureKey = "mansion_departure";
     private bool publishing;
     public bool IsPreparing => publishing;
@@ -92,19 +95,80 @@ public class MansionTravelManager : MonoBehaviour
                 }
             }
 
+            // Reconnect to the recreated hub boundary after returning from a match.
+            if (startBoundary == null)
+            {
+                startBoundary =
+                    UnityEngine.Object.FindFirstObjectByType<MatchStartBoundary>();
+            }
+
+            if (startBoundary == null)
+            {
+                Debug.LogWarning(
+                    "[Mansion] No active Match Start Boundary was found.", this);
+                return;
+            }
+
+            if (minimumPlayers < 1 ||
+                maximumPlayers > 10 ||
+                minimumPlayers > maximumPlayers)
+            {
+                Debug.LogWarning(
+                    "[Mansion] Player settings must satisfy: " +
+                    "1 <= Minimum Players <= Maximum Players <= 10.", this);
+                return;
+            }
+
+            // Identify network players whose tracked heads are inside the box.
+            var insidePlayerIds =
+                UnityEngine.Object.FindObjectsByType<NetworkPlayer>(
+                        FindObjectsSortMode.None)
+                    .Where(player => startBoundary.ContainsPlayer(player))
+                    .Select(player => player.GetComponent<PlayerNameTag>())
+                    .Where(nameTag =>
+                        nameTag != null &&
+                        !string.IsNullOrWhiteSpace(nameTag.UnityPlayerId))
+                    .Select(nameTag => nameTag.UnityPlayerId)
+                    .Distinct()
+                    .ToArray();
+
+            // Include only players who are still members of this hub session.
             var selectedIds = session.Players
+                .Where(player => insidePlayerIds.Contains(player.Id))
                 .OrderBy(player => player.Joined)
                 .ThenBy(player => player.Id, StringComparer.Ordinal)
-                .Take(maximumPlayers)
                 .Select(player => player.Id)
                 .ToArray();
+
+            // The person pressing Start must also be inside.
+            if (!selectedIds.Contains(session.CurrentPlayer.Id))
+            {
+                Debug.LogWarning(
+                    "[Mansion] Enter the match start area before pressing Start.",
+                    this);
+                return;
+            }
 
             if (selectedIds.Length < minimumPlayers)
             {
                 Debug.LogWarning(
-                    $"[Mansion] At least {minimumPlayers} player(s) are required.");
+                    $"[Mansion] At least {minimumPlayers} player(s) " +
+                    "must be inside the match start area.", this);
                 return;
             }
+
+            if (selectedIds.Length > maximumPlayers)
+            {
+                Debug.LogWarning(
+                    $"[Mansion] Maximum {maximumPlayers} players. " +
+                    $"There are currently {selectedIds.Length} inside the area.",
+                    this);
+                return;
+            }
+
+            Debug.Log(
+                $"[Mansion] Selected {selectedIds.Length} player(s) " +
+                "from the match start area.", this);
 
             // Matches the 10 spawn markers in the mansion scene.
             int[] shuffledSpawns = Enumerable.Range(0, 10).ToArray();
