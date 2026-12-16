@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponId: L3_Bazooka
   displayName: L3 Bazooka
-  weaponPrefab: {fileID: 8473569956689620845, guid: bcdc84066cb294e238d9dc4c3da9557d, type: 3}
+  weaponPrefab: {fileID: 8473569956689620845, guid: dbc7f28ffb35d4c5e969162110787fd2, type: 3}
   firingMode: 1
   projectilePrefab: {fileID: 8090934526250599901, guid: e6bfb9598eef54a9bb670714a91d1ba5, type: 3}
   projectileSpeed: 22
