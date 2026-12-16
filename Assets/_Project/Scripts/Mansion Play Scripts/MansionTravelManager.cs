@@ -38,7 +38,61 @@ public class MansionTravelManager : MonoBehaviour
     [SerializeField, Range(1, 10)]
     private int maximumPlayers = 10;
 
-    public async void StartMansion()
+    public void StartMansion()
+    {
+        if (publishing ||
+            connectionManager == null ||
+            connectionManager.IsBusy ||
+            connectionManager.CurrentSession == null)
+            return;
+
+        if (UnityEngine.SceneManagement.SceneManager
+                .GetActiveScene().name != "Start Scene")
+            return;
+
+        if (startBoundary == null)
+        {
+            startBoundary =
+                UnityEngine.Object.FindFirstObjectByType<MatchStartBoundary>();
+        }
+
+        var network = Unity.Netcode.NetworkManager.Singleton;
+        var localPlayer = network != null
+            ? network.LocalClient?.PlayerObject
+            : null;
+
+        if (localPlayer == null)
+        {
+            Debug.LogWarning(
+                "[Mansion] Wait for your network player to be ready.", this);
+            return;
+        }
+
+        var player = localPlayer.GetComponent<NetworkPlayer>();
+
+        if (startBoundary == null ||
+            !startBoundary.ContainsPlayer(player))
+        {
+            Debug.LogWarning(
+                "[Mansion] Enter the match start area before pressing Start.",
+                this);
+            return;
+        }
+
+        var relay = localPlayer.GetComponent<MatchStartRequestRelay>();
+
+        if (relay == null)
+        {
+            Debug.LogError(
+                "[Mansion] Add MatchStartRequestRelay to the " +
+                "VR Network Player prefab.", this);
+            return;
+        }
+
+        relay.RequestStart();
+    }
+
+    public async void StartMansionForRequester(NetworkPlayer requester)
     {
 
         Debug.Log("[Mansion] Play button reached StartMansion.");
@@ -68,11 +122,29 @@ public class MansionTravelManager : MonoBehaviour
         }
 
         if (!session.IsHost)
+            return;
+
+        if (UnityEngine.SceneManagement.SceneManager
+                .GetActiveScene().name != "Start Scene")
+            return;
+
+        if (requester == null || !requester.IsSpawned)
+            return;
+
+        var requesterTag = requester.GetComponent<PlayerNameTag>();
+
+        if (requesterTag == null ||
+            string.IsNullOrWhiteSpace(requesterTag.UnityPlayerId) ||
+            !session.Players.Any(
+                player => player.Id == requesterTag.UnityPlayerId))
         {
             Debug.LogWarning(
-                "[Mansion] Only the hub coordinator can start this departure.");
+                "[Mansion] Requester is not a ready member of this hub.", this);
             return;
         }
+
+        string requesterId = requesterTag.UnityPlayerId;
+        string requesterName = requesterTag.DisplayName;
 
         publishing = true;
 
@@ -141,7 +213,7 @@ public class MansionTravelManager : MonoBehaviour
                 .ToArray();
 
             // The person pressing Start must also be inside.
-            if (!selectedIds.Contains(session.CurrentPlayer.Id))
+            if (!selectedIds.Contains(requesterId))
             {
                 Debug.LogWarning(
                     "[Mansion] Enter the match start area before pressing Start.",
@@ -189,8 +261,8 @@ public class MansionTravelManager : MonoBehaviour
             {
                 sessionId = Guid.NewGuid().ToString(),
                 sceneName = "ZombieMansionLevel01",
-                creatorId = connectionManager.LocalPlayerId,
-                creatorName = connectionManager.LocalDisplayName,
+                creatorId = requesterId,
+                creatorName = requesterName,
                 minimumPlayers = minimumPlayers,
                 playerIds = selectedIds,
                 spawnIndices = shuffledSpawns.Take(selectedIds.Length).ToArray(),
