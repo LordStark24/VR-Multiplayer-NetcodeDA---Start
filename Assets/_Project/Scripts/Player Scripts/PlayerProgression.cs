@@ -29,6 +29,7 @@ public class PlayerProgression : NetworkBehaviour
     private string savePath;
 
     public int Level => earnedLevel.Value;
+    public PlayerProgressionDefinition Definition => definition;
     public long TotalXp => save != null ? save.totalXp : 0L;
 
     public static PlayerProgression Local { get; private set; }
