@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 10
+  version: 11
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -135,6 +135,7 @@ Material:
     - _ReceivesSSRTransparent: 0
     - _RenderQueueType: 4
     - _RequireSplitLighting: 0
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SoftFadeFactor: 1
     - _SourceBlendRGB: 1
     - _SrcBlend: 5
@@ -171,6 +172,7 @@ Material:
     - _UseShadowThreshold: 0
     - _UseSoftAlpha: 1
     - _UseUVOffset: 0
+    - _WritesColor: 1
     - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZTestDepthEqualForOpaque: 4

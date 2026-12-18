@@ -114,7 +114,7 @@ public class HealthPickup : NetworkBehaviour
             level);
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void RequestCollectionRpc(
         NetworkObjectReference playerReference,
         int playerLevel,
@@ -165,7 +165,7 @@ public class HealthPickup : NetworkBehaviour
             restoration);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void GrantCollectionRpc(
         NetworkObjectReference playerReference,
         ulong collectorId,
@@ -190,7 +190,7 @@ public class HealthPickup : NetworkBehaviour
         ConfirmCollectionRpc(number, restored);
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void ConfirmCollectionRpc(
         uint number,
         bool restored,

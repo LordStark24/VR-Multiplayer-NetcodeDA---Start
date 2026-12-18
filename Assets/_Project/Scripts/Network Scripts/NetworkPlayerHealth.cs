@@ -85,7 +85,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
             }
         }
     }
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     public void RequestWeaponDamageRpc(
     NetworkObjectReference weaponReference,
     bool confirmProcessing = false,
@@ -157,7 +157,7 @@ public class NetworkPlayerHealth : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
 
     private void AwardCombatCreditRpc(
     ulong shooterId,

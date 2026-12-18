@@ -17,7 +17,7 @@ public class MatchStartRequestRelay : NetworkBehaviour
         RequestStartRpc();
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void RequestStartRpc(RpcParams rpcParams = default)
     {
         if (!IsSpawned ||

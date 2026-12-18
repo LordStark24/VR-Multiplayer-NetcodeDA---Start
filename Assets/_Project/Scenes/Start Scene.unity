@@ -3866,6 +3866,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5556478127817942358, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7326784438025267009, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_InteractionManager
       value: 
@@ -3877,6 +3881,10 @@ PrefabInstance:
     - target: {fileID: 7861372568111541273, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_SphereCastLayerMask.m_Bits
       value: 4294967099
+      objectReference: {fileID: 0}
+    - target: {fileID: 8227742873604485458, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8514792944366339665, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: chestOffset.y
@@ -3921,6 +3929,10 @@ PrefabInstance:
     - target: {fileID: 8910618162354688695, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_PhysicsLayerMask.m_Bits
       value: 129
+      objectReference: {fileID: 0}
+    - target: {fileID: 9049375140346341624, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9090549858525315723, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_AnchorMax.x
@@ -7698,7 +7710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6882282842053114757, guid: cffdcd5d161d5fe4f8f5623e87f144f9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.48459
+      value: 9.182
       objectReference: {fileID: 0}
     - target: {fileID: 6882282842053114757, guid: cffdcd5d161d5fe4f8f5623e87f144f9, type: 3}
       propertyPath: m_LocalPosition.y

@@ -268,14 +268,14 @@ public class BazookaWeapon : NetworkBehaviour
             grab.interactionManager.SelectExit(interactor, grab);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayEmptySoundRpc()
     {
         if (shotAudioSource != null && emptyClip != null)
             shotAudioSource.PlayOneShot(emptyClip, shotVolume);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayShotEffectsRpc()
     {
         if (shotAudioSource != null && shotClip != null)

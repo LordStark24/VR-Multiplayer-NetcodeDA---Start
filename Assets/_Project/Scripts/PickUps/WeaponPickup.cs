@@ -116,7 +116,7 @@ public class WeaponPickup : NetworkBehaviour
             GetLocalLevel());
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void RequestCollectionRpc(
         NetworkObjectReference playerReference,
         int level,
@@ -158,7 +158,7 @@ public class WeaponPickup : NetworkBehaviour
             requester, level, number, approved);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void CollectionDecisionRpc(
         ulong collectorId,
         int level,
@@ -235,7 +235,7 @@ public class WeaponPickup : NetworkBehaviour
         return true;
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void ConfirmCollectionRpc(
         uint number,
         bool spawned,

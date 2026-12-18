@@ -164,7 +164,7 @@ public class RifleWeapon : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayEmptySoundRpc()
     {
         if (shotAudioSource != null && emptyClip != null)
@@ -344,7 +344,7 @@ public class RifleWeapon : NetworkBehaviour
         NetworkObject.Despawn();
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     public void ConfirmDamageProcessedRpc(
         NetworkObjectReference targetReference,
         RpcParams rpcParams = default)
@@ -425,7 +425,7 @@ public class RifleWeapon : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayMuzzleFlashRpc()
     {
         if (shotAudioSource != null && shotClip != null)
@@ -482,7 +482,7 @@ public class RifleWeapon : NetworkBehaviour
         return playerHealth != null && playerHealth.IsAlive;
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayImpactRpc(Vector3 position, Vector3 normal)
     {
         if (impactPrefab == null || normal.sqrMagnitude < 0.001f)
@@ -502,7 +502,7 @@ public class RifleWeapon : NetworkBehaviour
         Destroy(effect, impactLifetime);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void PlayTracerRpc(Vector3 endPoint)
     {
         if (tracerPrefab == null || firePoint == null)

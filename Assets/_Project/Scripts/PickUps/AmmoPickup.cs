@@ -107,7 +107,7 @@ public class AmmoPickup : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void RequestCollectionRpc(
         NetworkObjectReference weaponReference,
         RpcParams rpcParams = default)
@@ -147,7 +147,7 @@ public class AmmoPickup : NetworkBehaviour
             weaponReference, requester, collectionNumber);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = true)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Owner)]
     private void GrantCollectionRpc(
         NetworkObjectReference weaponReference,
         ulong collectorId,
@@ -171,7 +171,7 @@ public class AmmoPickup : NetworkBehaviour
         ConfirmCollectionRpc(number, refilled);
     }
 
-    [Rpc(SendTo.Owner, RequireOwnership = false)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     private void ConfirmCollectionRpc(
         uint number,
         bool refilled,
