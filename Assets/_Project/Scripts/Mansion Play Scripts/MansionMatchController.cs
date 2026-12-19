@@ -399,8 +399,13 @@ public class MansionMatchController : NetworkBehaviour
     {
         Debug.Log($"[Match] Phase: {previous} -> {current}");
 
-        if (current != MatchPhase.Finished || interruptedLocally)
+        if (current != MatchPhase.Finished ||
+            interruptedLocally ||
+            returningToHub ||
+            finalResults.Value.Length > 0)
+        {
             return;
+        }
 
         try
         {
@@ -418,6 +423,21 @@ public class MansionMatchController : NetworkBehaviour
         }
         catch (System.Exception exception)
         {
+            bool resultsAlreadyReceived = this != null &&
+                (returningToHub || finalResults.Value.Length > 0);
+
+            bool sessionMissing = exception.Message.IndexOf(
+                "session not found",
+                System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+            if (resultsAlreadyReceived && sessionMissing)
+            {
+                Debug.LogWarning(
+                    "[Match] Arena session closed before the finish " +
+                    "acknowledgement completed. Final results were received.");
+                return;
+            }
+
             Debug.LogException(exception);
         }
     }

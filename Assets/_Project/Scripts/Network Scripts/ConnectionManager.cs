@@ -932,6 +932,13 @@ public class ConnectionManager : MonoBehaviour
                 await AuthenticationService.Instance.SignInAnonymouslyAsync();
             }
 
+            // Start loading while the hub connection continues.
+            // The scripts are currently published in dev.
+            if (ServicesEnvironment == "dev")
+            {
+                _ = CloudPlayerProgression.LoadOnceAsync();
+            }
+
             return true;
         }
         catch (System.Exception e)

@@ -4,6 +4,8 @@ using UnityEngine;
 using System.IO;
 using Unity.Netcode;
 using Unity.Services.Authentication;
+using System.Threading.Tasks;
+using Unity.Services.CloudCode;
 
 [RequireComponent(typeof(NetworkObject))]
 public class PlayerProgression : NetworkBehaviour
@@ -17,16 +19,32 @@ public class PlayerProgression : NetworkBehaviour
         NetworkVariableWritePermission.Owner);
 
     [Serializable]
+    private class PendingCloudMatch
+    {
+        public string environment;
+        public string matchId;
+        public int damageDealt;
+        public int kills;
+        public int deaths;
+        public bool completed;
+    }
+
+    [Serializable]
     private class ProgressionSave
     {
         public long totalXp;
         public List<string> awardedMatchIds = new();
+        public List<PendingCloudMatch> pendingCloudMatches = new();
     }
 
     private ProgressionSave save;
     private string playerId;
     private string saveKey;
     private string savePath;
+    private bool cloudUploadBusy;
+    private float nextCloudUploadTime;
+    private int cloudUploadFailures;
+    private bool initialCloudLoadFinished;
 
     public int Level => earnedLevel.Value;
     public PlayerProgressionDefinition Definition => definition;
@@ -89,7 +107,11 @@ public class PlayerProgression : NetworkBehaviour
         if (save.awardedMatchIds == null)
             save.awardedMatchIds = new List<string>();
 
+        if (save.pendingCloudMatches == null)
+            save.pendingCloudMatches = new List<PendingCloudMatch>();
+
         save.totalXp = Math.Max(0L, save.totalXp);
+
         earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
 
         Local = this;
@@ -105,6 +127,8 @@ public class PlayerProgression : NetworkBehaviour
         bool recoverUnfinishedExit = connection != null &&
             connection.ExpectedMansionPlayerIds == null;
         AwardPendingInterruptedMatches(recoverUnfinishedExit);
+        initialCloudLoadFinished = false;
+        _ = ApplyInitialCloudProfileAsync();
     }
 
     public void AwardCompletedMatch(
@@ -191,49 +215,383 @@ public class PlayerProgression : NetworkBehaviour
         }
     }
 
-    private bool TryAwardDamageXp(string matchId,
-        MansionMatchController.PlayerResult localResult, string reason)
+    private bool TryAwardDamageXp(
+    string matchId,
+    MansionMatchController.PlayerResult localResult,
+    string reason)
     {
-        if (!IsSpawned || !IsOwner || save == null || localResult == null ||
-            localResult.unityPlayerId != playerId || string.IsNullOrWhiteSpace(matchId))
+        if (!IsSpawned || !IsOwner || save == null ||
+            localResult == null ||
+            localResult.unityPlayerId != playerId ||
+            string.IsNullOrWhiteSpace(matchId))
+        {
             return false;
+        }
 
-        // Both paths share the SAME saved IDs, so replay or overlap cannot
-        // award this match once as interrupted and again as completed.
         if (save.awardedMatchIds.Contains(matchId))
             return true;
 
         long earnedXp = Math.Max(0, localResult.damageDealt);
         int previousLevel = Level;
+
         var updated = new ProgressionSave
         {
-            totalXp = save.totalXp + Math.Min(earnedXp, long.MaxValue - save.totalXp),
-            awardedMatchIds = new List<string>(save.awardedMatchIds)
+            totalXp = save.totalXp +
+                Math.Min(earnedXp, long.MaxValue - save.totalXp),
+
+            awardedMatchIds = new List<string>(
+                save.awardedMatchIds),
+
+            pendingCloudMatches = new List<PendingCloudMatch>(
+                save.pendingCloudMatches)
         };
+
         updated.awardedMatchIds.Add(matchId);
 
-        // Same file location and JSON fields as before. Only adopt the new
-        // in-memory total after the XP and duplicate-award ID have been written.
-        string savedJson = JsonUtility.ToJson(updated);
+        updated.pendingCloudMatches.Add(new PendingCloudMatch
+        {
+            environment = ConnectionManager.ActiveServicesEnvironment,
+            matchId = matchId,
+            damageDealt = Math.Max(0, localResult.damageDealt),
+            kills = Math.Max(0, localResult.kills),
+            deaths = Math.Max(0, localResult.deaths),
+            completed = reason == "Completed"
+        });
+
+        if (!WriteProgressionSave(updated))
+            return false;
+
+        save = updated;
+        earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
+
+        Debug.Log(
+            $"[Progression] {reason} match | " +
+            $"Earned: {earnedXp} XP | Total: {TotalXp} | " +
+            $"Level: {previousLevel} -> {Level}", this);
+
+        Debug.Log(
+            $"[Cloud Queue] Saved match: {matchId} | " +
+            $"Pending: {save.pendingCloudMatches.Count}", this);
+
+        return true;
+    }
+
+    private async Task ApplyInitialCloudProfileAsync()
+    {
+        string loadingPlayerId = playerId;
+
         try
         {
-            File.WriteAllText(savePath, savedJson);
+            if (ConnectionManager.ActiveServicesEnvironment != "dev")
+                return;
+
+            await CloudPlayerProgression.LoadOnceAsync();
+
+            if (this == null || !IsSpawned || !IsOwner ||
+                Local != this ||
+                !AuthenticationService.Instance.IsSignedIn ||
+                AuthenticationService.Instance.PlayerId != loadingPlayerId)
+            {
+                return;
+            }
+
+            var response = CloudPlayerProgression.Cached;
+
+            if (response == null)
+            {
+                throw new InvalidOperationException(
+                    "Cloud progression could not be loaded.");
+            }
+
+            if (!response.exists)
+            {
+                Debug.LogWarning(
+                    "[Cloud Apply] No cloud profile exists. " +
+                    "Local progression and queued results were preserved.",
+                    this);
+                return;
+            }
+
+            var updated = BuildSaveFromCloud(response.progression);
+
+            if (!WriteProgressionSave(updated))
+            {
+                throw new IOException(
+                    "Could not save the reconciled cloud progression.");
+            }
+
+            save = updated;
+            earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
+
+            Debug.Log(
+                $"[Cloud Apply] XP: {TotalXp} | Level: {Level} | " +
+                $"Pending: {save.pendingCloudMatches.Count}", this);
+        }
+        catch (Exception exception)
+        {
+            if (this != null && IsSpawned && Local == this)
+            {
+                Debug.LogWarning(
+                    "[Cloud Apply] Local progression preserved: " +
+                    exception.Message, this);
+            }
+        }
+        finally
+        {
+            if (this != null && IsSpawned &&
+                Local == this && playerId == loadingPlayerId)
+            {
+                initialCloudLoadFinished = true;
+            }
+        }
+    }
+
+    private ProgressionSave BuildSaveFromCloud(
+    CloudPlayerProgression.Profile profile)
+    {
+        if (profile == null ||
+            profile.schemaVersion != 1 ||
+            profile.totalXp < 0 ||
+            profile.awardedMatchIds == null)
+        {
+            throw new InvalidOperationException(
+                "Cloud progression is invalid.");
+        }
+
+        string environment =
+            ConnectionManager.ActiveServicesEnvironment;
+
+        var cloudIds = new HashSet<string>(
+            profile.awardedMatchIds);
+
+        var queuedIds = new HashSet<string>();
+
+        foreach (var pending in save.pendingCloudMatches)
+        {
+            if (pending != null &&
+                pending.environment == environment)
+            {
+                queuedIds.Add(pending.matchId);
+            }
+        }
+
+        // Preserve the local save if some older awards have
+        // neither been migrated nor queued for this environment.
+        foreach (string awardedId in save.awardedMatchIds)
+        {
+            if (!cloudIds.Contains(awardedId) &&
+                !queuedIds.Contains(awardedId))
+            {
+                throw new InvalidOperationException(
+                    "Local match IDs are missing from the cloud " +
+                    "and upload queue. Local progression was preserved.");
+            }
+        }
+
+        var updated = new ProgressionSave
+        {
+            totalXp = profile.totalXp,
+            awardedMatchIds = new List<string>(cloudIds),
+            pendingCloudMatches = new List<PendingCloudMatch>()
+        };
+
+        var projectedIds = new HashSet<string>(cloudIds);
+
+        foreach (var pending in save.pendingCloudMatches)
+        {
+            if (pending == null)
+            {
+                throw new InvalidOperationException(
+                    "The saved upload queue contains an invalid entry.");
+            }
+
+            if (pending.environment != environment)
+            {
+                updated.pendingCloudMatches.Add(pending);
+                continue;
+            }
+
+            // Cloud already contains this result: don't count it again.
+            if (cloudIds.Contains(pending.matchId))
+                continue;
+
+            if (string.IsNullOrWhiteSpace(pending.matchId) ||
+                pending.damageDealt < 0 ||
+                pending.kills < 0 ||
+                pending.deaths < 0)
+            {
+                throw new InvalidOperationException(
+                    "The saved upload queue contains invalid match data.");
+            }
+
+            updated.pendingCloudMatches.Add(pending);
+
+            if (projectedIds.Add(pending.matchId))
+            {
+                updated.totalXp = checked(
+                    updated.totalXp + pending.damageDealt);
+
+                updated.awardedMatchIds.Add(pending.matchId);
+            }
+        }
+
+        return updated;
+    }
+
+    private bool WriteProgressionSave(ProgressionSave updated)
+    {
+        string temporaryPath = savePath + ".tmp";
+
+        try
+        {
+            string json = JsonUtility.ToJson(updated);
+            File.WriteAllText(temporaryPath, json);
+
+            if (File.Exists(savePath))
+            {
+                File.Replace(
+                    temporaryPath,
+                    savePath,
+                    savePath + ".bak");
+            }
+            else
+            {
+                File.Move(temporaryPath, savePath);
+            }
+
+            return true;
         }
         catch (Exception exception)
         {
             Debug.LogException(exception, this);
             return false;
         }
+    }
 
-        save = updated;
-        earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
+    [Serializable]
+    private class CloudUploadResponse
+    {
+        public bool duplicate;
+        public CloudPlayerProgression.Profile progression;
+    }
 
-        Debug.Log(
-            $"[Progression SAVE] File: {savePath} | JSON: {savedJson}", this);
-        Debug.Log(
-            $"[Progression] {reason} match | Earned: {earnedXp} XP | " +
-            $"Total: {TotalXp} | Level: {previousLevel} -> {Level}", this);
-        return true;
+    private void Update()
+    {
+        if (!IsSpawned || !IsOwner || Local != this ||
+            save == null || !initialCloudLoadFinished || cloudUploadBusy ||
+            Time.unscaledTime < nextCloudUploadTime)
+        {
+            return;
+        }
+
+        // Cloud scripts are currently configured and tested in dev.
+        if (ConnectionManager.ActiveServicesEnvironment != "dev")
+            return;
+
+        if (!AuthenticationService.Instance.IsSignedIn ||
+            AuthenticationService.Instance.PlayerId != playerId)
+        {
+            return;
+        }
+
+        var pending = save.pendingCloudMatches.Find(entry =>
+            entry != null &&
+            entry.environment == ConnectionManager.ActiveServicesEnvironment);
+
+        if (pending == null)
+        {
+            nextCloudUploadTime = Time.unscaledTime + 1f;
+            return;
+        }
+
+        _ = UploadCloudMatchAsync(pending);
+    }
+
+    private async Task UploadCloudMatchAsync(PendingCloudMatch pending)
+    {
+        cloudUploadBusy = true;
+        string uploadingPlayerId = playerId;
+
+        try
+        {
+            var response = await CloudCodeService.Instance
+                .CallEndpointAsync<CloudUploadResponse>(
+                    "TT_SubmitMatchResult",
+                    new Dictionary<string, object>
+                    {
+                    { "matchId", pending.matchId },
+                    { "damageDealt", pending.damageDealt },
+                    { "kills", pending.kills },
+                    { "deaths", pending.deaths },
+                    { "completed", pending.completed }
+                    });
+
+            // An old player object must not write after a scene change.
+            // The saved queue remains available to the next player object.
+            if (this == null || !IsSpawned || !IsOwner ||
+                Local != this ||
+                !AuthenticationService.Instance.IsSignedIn ||
+                AuthenticationService.Instance.PlayerId != uploadingPlayerId)
+            {
+                return;
+            }
+
+            var profile = response?.progression;
+
+            if (profile == null ||
+                profile.schemaVersion != 1 ||
+                profile.awardedMatchIds == null ||
+                !profile.awardedMatchIds.Contains(pending.matchId))
+            {
+                throw new InvalidOperationException(
+                    "Cloud response did not confirm this match.");
+            }
+
+            CloudPlayerProgression.UpdateFromConfirmedUpload(
+                uploadingPlayerId,
+                pending.environment,
+                profile);
+
+            var updated = BuildSaveFromCloud(profile);
+
+            if (!WriteProgressionSave(updated))
+            {
+                throw new IOException(
+                    "Could not save the upload acknowledgement.");
+            }
+
+            save = updated;
+            earnedLevel.Value = definition.GetEarnedLevel(TotalXp);
+            cloudUploadFailures = 0;
+            nextCloudUploadTime = Time.unscaledTime + 1f;
+
+            Debug.Log(
+                $"[Cloud Upload] Confirmed: {pending.matchId} | " +
+                $"Duplicate: {response.duplicate} | " +
+                $"Cloud XP: {profile.totalXp} | " +
+                $"Pending: {save.pendingCloudMatches.Count}", this);
+        }
+        catch (Exception exception)
+        {
+            if (this == null || !IsSpawned || Local != this)
+                return;
+
+            cloudUploadFailures = Math.Min(cloudUploadFailures + 1, 5);
+
+            float retrySeconds = Mathf.Min(
+                60f,
+                5f * Mathf.Pow(2f, cloudUploadFailures - 1));
+
+            nextCloudUploadTime = Time.unscaledTime + retrySeconds;
+
+            Debug.LogWarning(
+                $"[Cloud Upload] Match remains queued: {pending.matchId} | " +
+                $"Retry in {retrySeconds:0}s | {exception.Message}", this);
+        }
+        finally
+        {
+            cloudUploadBusy = false;
+        }
     }
 
     public override void OnNetworkDespawn()
