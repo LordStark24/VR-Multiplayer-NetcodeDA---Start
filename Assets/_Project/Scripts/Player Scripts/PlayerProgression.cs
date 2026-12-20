@@ -52,6 +52,28 @@ public class PlayerProgression : NetworkBehaviour
 
     public static PlayerProgression Local { get; private set; }
 
+    public bool IsCloudSyncComplete
+    {
+        get
+        {
+            if (ConnectionManager.ActiveServicesEnvironment != "dev")
+                return true;
+
+            if (save == null ||
+                !initialCloudLoadFinished ||
+                cloudUploadBusy)
+            {
+                return false;
+            }
+
+            return !save.pendingCloudMatches.Exists(entry =>
+                entry != null &&
+                entry.environment ==
+                    ConnectionManager.ActiveServicesEnvironment);
+        }
+    }
+
+
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
@@ -346,8 +368,9 @@ public class PlayerProgression : NetworkBehaviour
         }
     }
 
+
     private ProgressionSave BuildSaveFromCloud(
-    CloudPlayerProgression.Profile profile)
+        CloudPlayerProgression.Profile profile)
     {
         if (profile == null ||
             profile.schemaVersion != 1 ||
@@ -364,34 +387,17 @@ public class PlayerProgression : NetworkBehaviour
         var cloudIds = new HashSet<string>(
             profile.awardedMatchIds);
 
-        var queuedIds = new HashSet<string>();
+        var combinedIds = new HashSet<string>(
+            save.awardedMatchIds);
 
-        foreach (var pending in save.pendingCloudMatches)
-        {
-            if (pending != null &&
-                pending.environment == environment)
-            {
-                queuedIds.Add(pending.matchId);
-            }
-        }
-
-        // Preserve the local save if some older awards have
-        // neither been migrated nor queued for this environment.
-        foreach (string awardedId in save.awardedMatchIds)
-        {
-            if (!cloudIds.Contains(awardedId) &&
-                !queuedIds.Contains(awardedId))
-            {
-                throw new InvalidOperationException(
-                    "Local match IDs are missing from the cloud " +
-                    "and upload queue. Local progression was preserved.");
-            }
-        }
+        combinedIds.UnionWith(cloudIds);
 
         var updated = new ProgressionSave
         {
             totalXp = profile.totalXp,
-            awardedMatchIds = new List<string>(cloudIds),
+
+            awardedMatchIds = new List<string>(),
+
             pendingCloudMatches = new List<PendingCloudMatch>()
         };
 
@@ -400,19 +406,11 @@ public class PlayerProgression : NetworkBehaviour
         foreach (var pending in save.pendingCloudMatches)
         {
             if (pending == null)
-            {
-                throw new InvalidOperationException(
-                    "The saved upload queue contains an invalid entry.");
-            }
+                continue;
+
+            updated.pendingCloudMatches.Add(pending);
 
             if (pending.environment != environment)
-            {
-                updated.pendingCloudMatches.Add(pending);
-                continue;
-            }
-
-            // Cloud already contains this result: don't count it again.
-            if (cloudIds.Contains(pending.matchId))
                 continue;
 
             if (string.IsNullOrWhiteSpace(pending.matchId) ||
@@ -424,19 +422,28 @@ public class PlayerProgression : NetworkBehaviour
                     "The saved upload queue contains invalid match data.");
             }
 
-            updated.pendingCloudMatches.Add(pending);
+            combinedIds.Add(pending.matchId);
 
+            // Only project XP for matches not already
+            // included in the cloud progression.
             if (projectedIds.Add(pending.matchId))
             {
                 updated.totalXp = checked(
                     updated.totalXp + pending.damageDealt);
-
-                updated.awardedMatchIds.Add(pending.matchId);
             }
         }
 
+        // Preserve historical local XP during Alpha.
+        updated.totalXp = Math.Max(
+            save.totalXp,
+            updated.totalXp);
+
+        updated.awardedMatchIds =
+            new List<string>(combinedIds);
+
         return updated;
     }
+
 
     private bool WriteProgressionSave(ProgressionSave updated)
     {
@@ -472,6 +479,7 @@ public class PlayerProgression : NetworkBehaviour
     private class CloudUploadResponse
     {
         public bool duplicate;
+        public bool leaderboardSynced;
         public CloudPlayerProgression.Profile progression;
     }
 
@@ -514,17 +522,29 @@ public class PlayerProgression : NetworkBehaviour
 
         try
         {
+
+            string metaUsername = await MetaPlayerIdentity.GetUsernameAsync();
+
+            var parameters = new Dictionary<string, object>
+{
+    { "matchId", pending.matchId },
+    { "damageDealt", pending.damageDealt },
+    { "kills", pending.kills },
+    { "deaths", pending.deaths },
+    { "completed", pending.completed }
+};
+
+            // Include the cached Meta username when available.
+            if (!string.IsNullOrWhiteSpace(metaUsername))
+            {
+                parameters["playerName"] = metaUsername;
+            }
+
             var response = await CloudCodeService.Instance
                 .CallEndpointAsync<CloudUploadResponse>(
                     "TT_SubmitMatchResult",
-                    new Dictionary<string, object>
-                    {
-                    { "matchId", pending.matchId },
-                    { "damageDealt", pending.damageDealt },
-                    { "kills", pending.kills },
-                    { "deaths", pending.deaths },
-                    { "completed", pending.completed }
-                    });
+                    parameters);
+
 
             // An old player object must not write after a scene change.
             // The saved queue remains available to the next player object.
@@ -547,12 +567,22 @@ public class PlayerProgression : NetworkBehaviour
                     "Cloud response did not confirm this match.");
             }
 
+            if (!response.leaderboardSynced)
+            {
+                throw new InvalidOperationException(
+                    "Progression saved, but leaderboard synchronization failed.");
+            }
+
             CloudPlayerProgression.UpdateFromConfirmedUpload(
                 uploadingPlayerId,
                 pending.environment,
                 profile);
 
             var updated = BuildSaveFromCloud(profile);
+            updated.pendingCloudMatches.RemoveAll(entry =>
+                entry != null &&
+                entry.matchId == pending.matchId &&
+                entry.environment == pending.environment);
 
             if (!WriteProgressionSave(updated))
             {

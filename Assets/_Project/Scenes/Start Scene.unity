@@ -16785,7 +16785,6 @@ MonoBehaviour:
   rowPrefab: {fileID: 8795723401010303389, guid: 89cec664c01b846d9b277cd3cd92a0b4, type: 3}
   progressionDefinition: {fileID: 11400000, guid: 973a7fa912a254ed09a569128dc3bd88, type: 2}
   maximumPlayers: 100
-  refreshInterval: 300
 --- !u!1 &1287006704
 GameObject:
   m_ObjectHideFlags: 0
@@ -28555,6 +28554,10 @@ PrefabInstance:
     - target: {fileID: 1249945873632449331, guid: ac570deb5a14a468fb3bf34ff9d543ac, type: 3}
       propertyPath: m_Color.b
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1249945873632449331, guid: ac570deb5a14a468fb3bf34ff9d543ac, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1398249986587529845, guid: ac570deb5a14a468fb3bf34ff9d543ac, type: 3}
       propertyPath: m_AnchorMax.y

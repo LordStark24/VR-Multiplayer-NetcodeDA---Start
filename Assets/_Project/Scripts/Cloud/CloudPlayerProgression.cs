@@ -45,6 +45,7 @@ public static class CloudPlayerProgression
         accountKey = null;
     }
 
+
     public static Task LoadOnceAsync()
     {
         var authentication = AuthenticationService.Instance;
@@ -61,8 +62,20 @@ public static class CloudPlayerProgression
             accountKey = key;
         }
 
-        return loadTask ??= LoadAsync(generation);
+        // Reuse successfully retrieved progression.
+        if (Cached != null)
+            return Task.CompletedTask;
+
+        // Reuse an active request, but allow a failed
+        // request to be retried on the next invocation.
+        if (loadTask != null && !loadTask.IsCompleted)
+            return loadTask;
+
+        loadTask = LoadAsync(generation);
+
+        return loadTask;
     }
+
 
     public static void UpdateFromConfirmedUpload(
     string expectedPlayerId,

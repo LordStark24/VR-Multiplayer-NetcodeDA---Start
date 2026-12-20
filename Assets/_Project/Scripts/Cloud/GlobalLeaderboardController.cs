@@ -23,17 +23,17 @@ public class GlobalLeaderboardController : MonoBehaviour
     [SerializeField, Range(1, 100)]
     private int maximumPlayers = 100;
 
-    [SerializeField, Min(60)]
-    private float refreshInterval = 300f;
-
     private bool isLoading;
-    private float nextRefreshTime;
 
     private readonly List<GlobalLeaderboardRow> rows = new();
+
+    private static List<LeaderboardEntry> cachedEntries;
+    private static string cacheKey;
 
     [Serializable]
     private class PlayerMetadata
     {
+        public string playerName;
         public long totalXp;
         public long totalKills;
         public long totalDeaths;
@@ -41,25 +41,85 @@ public class GlobalLeaderboardController : MonoBehaviour
         public long matchesInterrupted;
     }
 
+    private class LeaderboardEntry
+    {
+        public int rank;
+        public string playerName;
+        public long totalXp;
+        public long score;
+        public long kills;
+        public long deaths;
+        public long matches;
+    }
+
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache()
+    {
+        cachedEntries = null;
+        cacheKey = null;
+    }
+
     private IEnumerator Start()
     {
-        // Wait for Unity Services and Authentication.
+        if (content == null ||
+            rowPrefab == null ||
+            progressionDefinition == null)
+        {
+            Debug.LogError(
+                "[Global Leaderboard] Missing Inspector references.");
+
+            yield break;
+        }
+
         while (!IsAuthenticated())
         {
             yield return new WaitForSecondsRealtime(1f);
         }
 
-        RefreshLeaderboard();
+        string currentKey = GetCacheKey();
 
-        while (true)
+        if (cacheKey != currentKey)
         {
-            yield return new WaitForSecondsRealtime(5f);
-
-            if (Time.realtimeSinceStartup >= nextRefreshTime)
-            {
-                RefreshLeaderboard();
-            }
+            cachedEntries = null;
+            cacheKey = currentKey;
         }
+
+        // Immediately restore previously retrieved rankings.
+        if (cachedEntries != null)
+        {
+            DisplayEntries(cachedEntries);
+
+            Debug.Log(
+                "[Global Leaderboard] Cached rankings restored.");
+        }
+        else
+        {
+            // Initial retrieval must not depend on cloud uploads.
+            RefreshLeaderboard();
+        }
+
+        // Wait for the local network player to become available.
+        while (PlayerProgression.Local == null)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        // If an upload is pending, retain the current rankings
+        // until synchronization completes.
+        while (PlayerProgression.Local == null ||
+               !PlayerProgression.Local.IsCloudSyncComplete)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        // Avoid overlapping leaderboard requests.
+        while (isLoading)
+        {
+            yield return null;
+        }
+
+        RefreshLeaderboard();
     }
 
     private bool IsAuthenticated()
@@ -69,14 +129,16 @@ public class GlobalLeaderboardController : MonoBehaviour
             AuthenticationService.Instance.IsSignedIn;
     }
 
+    private string GetCacheKey()
+    {
+        return ConnectionManager.ActiveServicesEnvironment +
+            ":" + AuthenticationService.Instance.PlayerId;
+    }
+
     [ContextMenu("Refresh Global Leaderboard")]
     public async void RefreshLeaderboard()
     {
-        if (isLoading ||
-            Time.realtimeSinceStartup < nextRefreshTime)
-            return;
-
-        if (!IsAuthenticated())
+        if (isLoading || !IsAuthenticated())
             return;
 
         if (content == null ||
@@ -86,16 +148,12 @@ public class GlobalLeaderboardController : MonoBehaviour
             Debug.LogError(
                 "[Global Leaderboard] Missing Inspector references.");
 
-            nextRefreshTime =
-                Time.realtimeSinceStartup + refreshInterval;
-
             return;
         }
 
         isLoading = true;
 
-        nextRefreshTime =
-            Time.realtimeSinceStartup + refreshInterval;
+        string requestKey = GetCacheKey();
 
         try
         {
@@ -108,51 +166,104 @@ public class GlobalLeaderboardController : MonoBehaviour
                         IncludeMetadata = true
                     });
 
-            if (this == null)
+            if (!IsAuthenticated() ||
+                GetCacheKey() != requestKey)
+            {
                 return;
+            }
 
-            ClearRows();
+            var updatedEntries =
+                new List<LeaderboardEntry>();
 
             foreach (var player in scores.Results)
             {
-                PlayerMetadata metadata = new PlayerMetadata();
+                PlayerMetadata metadata =
+                    new PlayerMetadata();
 
                 if (!string.IsNullOrWhiteSpace(player.Metadata))
                 {
-                    metadata =
-                        JsonUtility.FromJson<PlayerMetadata>(
-                            player.Metadata) ?? new PlayerMetadata();
+                    try
+                    {
+                        metadata =
+                            JsonUtility.FromJson<PlayerMetadata>(
+                                player.Metadata)
+                            ?? new PlayerMetadata();
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogWarning(
+                            "[Global Leaderboard] Invalid metadata: " +
+                            exception.Message);
+                    }
                 }
 
-                int level = progressionDefinition.GetEarnedLevel(
-                    metadata.totalXp);
+                string displayName =
+                    string.IsNullOrWhiteSpace(metadata.playerName)
+                    ? player.PlayerName
+                    : metadata.playerName;
 
-                var row = Instantiate(rowPrefab, content);
-
-                row.SetData(
-                    player.Rank + 1,
-                    player.PlayerName,
-                    level,
-                    (long)player.Score,
-                    metadata.totalKills,
-                    metadata.totalDeaths,
-                    metadata.matchesCompleted
-                );
-
-                rows.Add(row);
+                updatedEntries.Add(new LeaderboardEntry
+                {
+                    rank = player.Rank + 1,
+                    playerName = displayName,
+                    totalXp = metadata.totalXp,
+                    score = (long)player.Score,
+                    kills = metadata.totalKills,
+                    deaths = metadata.totalDeaths,
+                    matches = metadata.matchesCompleted
+                });
             }
 
+            // Replace the cache only after successful retrieval.
+            cachedEntries = updatedEntries;
+            cacheKey = requestKey;
+
+            if (this == null)
+                return;
+
+            DisplayEntries(cachedEntries);
+
             Debug.Log(
-                $"[Global Leaderboard] Loaded {rows.Count} players.");
+                $"[Global Leaderboard] Loaded " +
+                $"{cachedEntries.Count} players.");
         }
         catch (Exception exception)
         {
+            // Retain existing cached rankings and visible rows.
             Debug.LogWarning(
-                $"[Global Leaderboard] {exception.Message}");
+                "[Global Leaderboard] Refresh failed. " +
+                "Existing rankings retained. " +
+                exception.Message);
         }
         finally
         {
             isLoading = false;
+        }
+    }
+
+    private void DisplayEntries(
+        List<LeaderboardEntry> entries)
+    {
+        ClearRows();
+
+        foreach (var entry in entries)
+        {
+            int level = progressionDefinition.GetEarnedLevel(
+                entry.totalXp);
+
+            var row = Instantiate(rowPrefab, content);
+
+            row.SetData(
+                entry.rank,
+                entry.playerName,
+                level,
+                entry.score,
+                entry.kills,
+                entry.deaths,
+                entry.matches
+            );
+
+            rows.Add(row);
         }
     }
 
