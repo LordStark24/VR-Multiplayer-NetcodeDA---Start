@@ -101,6 +101,73 @@ public class AIBotHealth : NetworkBehaviour
         }
     }
 
+    public void ApplyBazookaExplosion(BazookaProjectile projectile)
+    {
+        if (!IsSpawned || !IsOwner || !IsAlive ||
+            projectile == null ||
+            !projectile.TryGetExplosion(out var blast))
+            return;
+
+        if (blast.Damage <= 0 ||
+            blast.OuterRadius <= 0f ||
+            blast.CoreRadius < 0f ||
+            blast.CoreRadius > blast.OuterRadius)
+            return;
+
+        var match = FindFirstObjectByType<MansionMatchController>();
+
+        if (match == null || !match.IsSpawned ||
+            match.CurrentPhase != MansionMatchController.MatchPhase.Playing)
+            return;
+
+        float distance = float.PositiveInfinity;
+
+        foreach (var body in GetComponentsInChildren<Collider>())
+        {
+            if (!body.enabled ||
+                !body.gameObject.activeInHierarchy ||
+                body.isTrigger ||
+                body.GetComponentInParent<NetworkObject>() != NetworkObject)
+                continue;
+
+            if (body is MeshCollider mesh && !mesh.convex)
+                continue;
+
+            distance = Mathf.Min(
+                distance,
+                Vector3.Distance(
+                    blast.Position,
+                    body.ClosestPoint(blast.Position)));
+        }
+
+        if (float.IsPositiveInfinity(distance) ||
+            distance >= blast.OuterRadius)
+            return;
+
+        float multiplier = distance <= blast.CoreRadius
+            ? 1f
+            : 1f - Mathf.InverseLerp(
+                blast.CoreRadius,
+                blast.OuterRadius,
+                distance);
+
+        int damage = Mathf.Clamp(
+            Mathf.RoundToInt(blast.Damage * multiplier),
+            0,
+            blast.Damage);
+
+        if (damage <= 0)
+            return;
+
+        ApplyDamage(damage);
+
+        Debug.Log(
+            $"[AI Bot Bazooka] Distance: {distance:F2}m | " +
+            $"Zone: {(distance <= blast.CoreRadius ? "Core" : "Outer")} | " +
+            $"Damage: {damage} | Health: {CurrentHealth}",
+            this);
+    }
+
 
     public void ApplyDamage(int amount)
     {

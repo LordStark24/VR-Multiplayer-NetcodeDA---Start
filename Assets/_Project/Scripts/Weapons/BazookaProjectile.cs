@@ -242,23 +242,32 @@ public class BazookaProjectile : NetworkBehaviour
         if (localDamageProcessed || !explosion.Value.Detonated)
             return;
 
-        // Only the local player's health is written on this client.
-        var player = NetworkManager.LocalClient?.PlayerObject;
-        if (player == null)
-        {
-            localDamageProcessed = true;
-            return;
-        }
-
-        var health = player.GetComponent<NetworkPlayerHealth>();
-        if (health == null || !health.IsSpawned || !health.IsOwner)
-        {
-            localDamageProcessed = true;
-            return;
-        }
-
         localDamageProcessed = true;
-        health.ApplyBazookaExplosion(this);
+
+        // Process the locally owned human player.
+        var player = NetworkManager.LocalClient?.PlayerObject;
+
+        if (player != null)
+        {
+            var health = player.GetComponent<NetworkPlayerHealth>();
+
+            if (health != null && health.IsSpawned && health.IsOwner)
+            {
+                health.ApplyBazookaExplosion(this);
+            }
+        }
+
+        // Process all locally owned AI bots.
+        var bots = FindObjectsByType<AIBotHealth>(
+            FindObjectsSortMode.None);
+
+        foreach (var bot in bots)
+        {
+            if (bot != null && bot.IsSpawned && bot.IsOwner)
+            {
+                bot.ApplyBazookaExplosion(this);
+            }
+        }
     }
 
     private void ShowExplosionOnce()
