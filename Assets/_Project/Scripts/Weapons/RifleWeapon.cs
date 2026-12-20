@@ -253,16 +253,34 @@ public class RifleWeapon : NetworkBehaviour
 
         PlayTracerRpc(shotEndPoint);
 
+
         if (hitSomething)
         {
             PlayImpactRpc(hit.point, hit.normal);
 
+            var botHealth =
+                hit.collider.GetComponentInParent<AIBotHealth>();
+
             var targetHealth =
                 hit.collider.GetComponentInParent<NetworkPlayerHealth>();
 
-            if (targetHealth != null &&
-                targetHealth.IsSpawned &&
-                targetHealth.OwnerClientId != OwnerClientId)
+            if (botHealth != null && botHealth.IsSpawned)
+            {
+                bool confirmProcessing = definition.despawnWhenEmpty;
+
+                if (confirmProcessing)
+                {
+                    pendingDamageTargets.Add(
+                        botHealth.NetworkObjectId);
+                }
+
+                botHealth.RequestWeaponDamageRpc(
+                    new NetworkObjectReference(NetworkObject),
+                    confirmProcessing);
+            }
+            else if (targetHealth != null &&
+                     targetHealth.IsSpawned &&
+                     targetHealth.OwnerClientId != OwnerClientId)
             {
                 bool confirmProcessing = definition.despawnWhenEmpty;
 
@@ -277,6 +295,7 @@ public class RifleWeapon : NetworkBehaviour
                     confirmProcessing);
             }
         }
+
 
         float distance = hitSomething
             ? hit.distance
@@ -344,6 +363,7 @@ public class RifleWeapon : NetworkBehaviour
         NetworkObject.Despawn();
     }
 
+
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Everyone)]
     public void ConfirmDamageProcessedRpc(
         NetworkObjectReference targetReference,
@@ -355,11 +375,16 @@ public class RifleWeapon : NetworkBehaviour
         if (!targetReference.TryGet(out NetworkObject target))
             return;
 
-        if (target.OwnerClientId != rpcParams.Receive.SenderClientId ||
-            target.GetComponent<NetworkPlayerHealth>() == null)
-        {
+        if (target.OwnerClientId !=
+            rpcParams.Receive.SenderClientId)
             return;
-        }
+
+        bool validTarget =
+            target.GetComponent<NetworkPlayerHealth>() != null ||
+            target.GetComponent<AIBotHealth>() != null;
+
+        if (!validTarget)
+            return;
 
         for (int i = 0; i < pendingDamageTargets.Count; i++)
         {
@@ -370,6 +395,7 @@ public class RifleWeapon : NetworkBehaviour
             }
         }
     }
+
 
     private void ReleaseLocalGrab()
     {
