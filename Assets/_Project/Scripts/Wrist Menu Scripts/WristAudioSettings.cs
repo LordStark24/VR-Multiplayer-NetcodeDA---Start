@@ -99,9 +99,26 @@ public class WristAudioSettings : MonoBehaviour
     private void ApplyMixer(string parameter, float value)
     {
         if (audioMixer == null) return;
-        float decibels = value <= 0f ? -80f : Mathf.Log10(value) * 20f;
+
+        value = Mathf.Clamp01(value);
+
+        float maximumDb = parameter == "MusicVolume"
+            ? -10f
+            : -4f;
+
+        float decibels = value <= 0f
+            ? -80f
+            : Mathf.Max(
+                -80f,
+                Mathf.Log10(value) * 20f + maximumDb
+            );
+
         if (!audioMixer.SetFloat(parameter, decibels))
-            Debug.LogWarning($"[Audio Settings] Expose and name the mixer parameter '{parameter}'.", this);
+        {
+            Debug.LogWarning(
+                $"[Audio Settings] Expose and name the mixer parameter '{parameter}'.",
+                this);
+        }
     }
 
     private void OnApplicationPause(bool paused)

@@ -111,7 +111,8 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: f8a853dda017a4b90a7e7ffdc00d9f81
   m_FloatValues:
-    5a9eb884f97ae4b3c8d59f73d7d64ca2: 0
+    4dedfc93ddde847a9ae417fd145b49dd: -19.928473
+    5a9eb884f97ae4b3c8d59f73d7d64ca2: -10.345207
   m_TransitionOverrides: {}
 --- !u!244 &3974151506283326927
 AudioMixerEffectController:
