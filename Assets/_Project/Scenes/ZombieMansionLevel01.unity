@@ -11746,7 +11746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MansionMatchController
   ShowTopMostFoldoutHeaderGroup: 1
-  matchDurationSeconds: 300
+  matchDurationSeconds: 600
   countdownSeconds: 3
   orientationSeconds: 1
   ammoPickupSpots:

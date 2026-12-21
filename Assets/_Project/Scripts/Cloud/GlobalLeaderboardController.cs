@@ -34,7 +34,9 @@ public class GlobalLeaderboardController : MonoBehaviour
     private class PlayerMetadata
     {
         public string playerName;
+        public int playerLevel;
         public long totalXp;
+        public long totalDamageDealt;
         public long totalKills;
         public long totalDeaths;
         public long matchesCompleted;
@@ -45,6 +47,7 @@ public class GlobalLeaderboardController : MonoBehaviour
     {
         public int rank;
         public string playerName;
+        public int playerLevel;
         public long totalXp;
         public long score;
         public long kills;
@@ -206,6 +209,7 @@ public class GlobalLeaderboardController : MonoBehaviour
                 {
                     rank = player.Rank + 1,
                     playerName = displayName,
+                    playerLevel = metadata.playerLevel,
                     totalXp = metadata.totalXp,
                     score = (long)player.Score,
                     kills = metadata.totalKills,
@@ -248,8 +252,9 @@ public class GlobalLeaderboardController : MonoBehaviour
 
         foreach (var entry in entries)
         {
-            int level = progressionDefinition.GetEarnedLevel(
-                entry.totalXp);
+            int level = entry.playerLevel > 0
+                ? entry.playerLevel
+                : progressionDefinition.GetEarnedLevel(entry.totalXp);
 
             var row = Instantiate(rowPrefab, content);
 

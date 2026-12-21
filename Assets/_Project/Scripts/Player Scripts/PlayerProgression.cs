@@ -526,13 +526,15 @@ public class PlayerProgression : NetworkBehaviour
             string metaUsername = await MetaPlayerIdentity.GetUsernameAsync();
 
             var parameters = new Dictionary<string, object>
-{
-    { "matchId", pending.matchId },
-    { "damageDealt", pending.damageDealt },
-    { "kills", pending.kills },
-    { "deaths", pending.deaths },
-    { "completed", pending.completed }
-};
+            {
+                { "matchId", pending.matchId },
+                { "damageDealt", pending.damageDealt },
+                { "kills", pending.kills },
+                { "deaths", pending.deaths },
+                { "completed", pending.completed },
+                { "playerLevel", definition.GetEarnedLevel(TotalXp) },
+                { "playerTotalXp", TotalXp },
+            };
 
             // Include the cached Meta username when available.
             if (!string.IsNullOrWhiteSpace(metaUsername))
