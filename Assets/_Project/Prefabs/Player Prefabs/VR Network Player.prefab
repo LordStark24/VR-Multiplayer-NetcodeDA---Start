@@ -543,7 +543,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2579396063392078768}
   - component: {fileID: 1045650584919789209}
-  - component: {fileID: 8296998949375010835}
+  - component: {fileID: 8185588625195174763}
   m_Layer: 6
   m_Name: Head
   m_TagString: Untagged
@@ -615,8 +615,8 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
---- !u!135 &8296998949375010835
-SphereCollider:
+--- !u!136 &8185588625195174763
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -633,9 +633,11 @@ SphereCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.05
-  m_Center: {x: 0, y: 0.04, z: 0.01}
+  serializedVersion: 2
+  m_Radius: 0.08
+  m_Height: 0.22
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0.01}
 --- !u!1 &4142800154335873319
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,7 +806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3575358219
+  GlobalObjectIdHash: 187148743
   InScenePlacedSourceGlobalObjectIdHash: 0
   GhostObject: {fileID: 0}
   HasGhost: 0
@@ -1313,6 +1315,7 @@ GameObject:
   - component: {fileID: 8109383611760808353}
   - component: {fileID: 5475055398702627749}
   - component: {fileID: 1782987250102712280}
+  - component: {fileID: 5478201683516873121}
   m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
@@ -1373,6 +1376,25 @@ CapsuleCollider:
   m_Height: 0.45
   m_Direction: 1
   m_Center: {x: 0, y: -0.25, z: 0}
+--- !u!114 &5478201683516873121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543302309501955512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec71dd92ec4e747cc97446574113ea66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyLookDownOffset
+  head: {fileID: 2579396063392078768}
+  torsoVisual: {fileID: 4396493937058658074}
+  enableLookDownOffset: 1
+  startAngle: 25
+  maximumAngle: 75
+  maximumBackwardOffset: 0.15
+  smoothingSpeed: 8
 --- !u!1 &8775854153536718354
 GameObject:
   m_ObjectHideFlags: 0
