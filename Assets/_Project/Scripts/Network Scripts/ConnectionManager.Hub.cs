@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Unity.Netcode;
@@ -17,6 +20,7 @@ public partial class ConnectionManager
     private const string HubScene = "Start Scene";
     private const string ProtocolRevision = "tt-network-1";
     private const float RequestSpacingSeconds = 1.1f;
+    private const string PublicHubPool = "tt-public-hubs-1";
 
     [Header("Connection recovery")]
     [SerializeField, Min(10f)] private float hubConnectionBudgetSeconds = 35f;
@@ -176,13 +180,128 @@ public partial class ConnectionManager
             }
         }
 
-        SetHubStage("Opening a Social Hub...");
-        await PaceJoinAsync();
-        currentSession = await RunOwnedServiceCallAsync<ISession>(
-            async token => await MultiplayerService.Instance.CreateSessionAsync(
-                CreateHubOptions(), token),
-            RemainingHubBudget(networkAttemptSeconds), "create hub network", true);
-        await FinishHubConnectionAsync();
+        await ConnectToPublicHubPoolAsync(memberships);
+    }
+
+    private async Task ConnectToPublicHubPoolAsync(List<string> memberships)
+    {
+        // Discovery can be stale during simultaneous launches. A shared UUID
+        // makes CreateOrJoin arbitrate that race instead of creating one random
+        // session per client. Reuse the latest slot before advancing on full/
+        // failed rooms; do not assume a newly observed slot is already full.
+        int slot = await FindLatestPublicHubSlotAsync();
+        Exception lastFailure = null;
+        bool retriedThrottle = false;
+        int attempts = 0;
+        while (attempts < 3)
+        {
+            string id = BuildPublicHubSlotId(slot);
+            if (IsHubExcluded(id))
+            {
+                slot = checked(slot + 1);
+                continue;
+            }
+            attempts++;
+            SetHubStage(attempts == 1 ? "Opening a Social Hub..." : "Trying another Social Hub...");
+            bool reconnect = memberships.Contains(id);
+            await PaceJoinAsync();
+            try
+            {
+                var options = CreateHubOptions();
+                options.SessionProperties["tt_hub_pool"] = new SessionProperty(
+                    PublicHubPool, VisibilityPropertyOptions.Public, PropertyIndex.String4);
+                options.SessionProperties["tt_hub_slot"] = new SessionProperty(
+                    slot.ToString(CultureInfo.InvariantCulture), VisibilityPropertyOptions.Public, PropertyIndex.Number1);
+                currentSession = await RunOwnedServiceCallAsync(
+                    token => reconnect
+                        ? MultiplayerService.Instance.ReconnectToSessionAsync(id, new ReconnectSessionOptions(), token)
+                        : MultiplayerService.Instance.CreateOrJoinSessionAsync(id, options, token),
+                    RemainingHubBudget(networkAttemptSeconds), "shared hub network", true);
+                await FinishHubConnectionAsync();
+                Debug.Log($"[Hub Pool] Ready | Slot: {slot} | Session: {currentSession.Id}");
+                return;
+            }
+            catch (Exception exception)
+            {
+                lastFailure = exception;
+                bool staleMembership = reconnect && exception is SessionException stale &&
+                    (stale.Error == SessionError.NotInLobby || stale.Error == SessionError.SessionNotFound);
+                bool throttled = exception is SessionException busy && busy.Error == SessionError.RateLimitExceeded;
+                bool retryable = CanTryAnotherHub(exception);
+                bool full = exception is SessionException && exception.Message != null &&
+                    exception.Message.IndexOf("full", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (retryable && !full)
+                    excludedHubs[id] = Time.realtimeSinceStartup + 60f;
+                await ResetConnectionAsync();
+                if (staleMembership)
+                {
+                    memberships.Remove(id);
+                    excludedHubs.Remove(id);
+                    continue;
+                }
+                if (throttled && !retriedThrottle)
+                {
+                    retriedThrottle = true;
+                    await Task.Delay(TimeSpan.FromSeconds(RemainingHubBudget(2f)), destroyCancellationToken);
+                    continue;
+                }
+                if (!retryable)
+                    throw;
+                Debug.LogWarning($"[Hub Pool] Trying next slot | Slot: {slot} | {DescribeError(exception)}");
+                slot = checked(slot + 1);
+            }
+        }
+        throw lastFailure ?? new InvalidOperationException("No Social Hub could be joined. Please retry.");
+    }
+
+    private async Task<int> FindLatestPublicHubSlotAsync()
+    {
+        var options = new QuerySessionsOptions
+        {
+            Count = 1,
+            FilterOptions = new List<FilterOption>
+            {
+                new(FilterField.StringIndex1, "hub", FilterOperation.Equal),
+                new(FilterField.StringIndex3, NetworkCompatibility, FilterOperation.Equal),
+                new(FilterField.StringIndex4, PublicHubPool, FilterOperation.Equal),
+                new(FilterField.NumberIndex1, "0", FilterOperation.Greater)
+            },
+            SortOptions = new List<SortOption> { new(SortOrder.Descending, SortField.NumberIndex1) }
+        };
+        for (int attempt = 1; attempt <= 2; attempt++)
+        {
+            await PaceQueryAsync();
+            try
+            {
+                var page = await RunOwnedServiceCallAsync(
+                    token => MultiplayerService.Instance.QuerySessionsAsync(options, token),
+                    RemainingHubBudget(querySeconds), "shared hub directory");
+                if (page.Sessions.Count == 0)
+                    return 1;
+                var properties = page.Sessions[0].Properties;
+                if (properties != null && properties.TryGetValue("tt_hub_slot", out var value) &&
+                    int.TryParse(value.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int slot) && slot > 0)
+                    return slot;
+                throw new InvalidOperationException("The hub directory returned an invalid room entry.");
+            }
+            catch (SessionException exception) when (attempt == 1 &&
+                (exception.Error == SessionError.Unknown || exception.Error == SessionError.RateLimitExceeded))
+            {
+                await Task.Delay(TimeSpan.FromSeconds(RemainingHubBudget(1.5f)), destroyCancellationToken);
+            }
+        }
+        throw new InvalidOperationException("The shared hub directory could not be read.");
+    }
+
+    private string BuildPublicHubSlotId(int slot)
+    {
+        string source = PublicHubPool + "|" + ServicesEnvironment + "|" + NetworkCompatibility + "|" +
+            slot.ToString(CultureInfo.InvariantCulture);
+        using var sha = SHA256.Create();
+        byte[] digest = sha.ComputeHash(Encoding.UTF8.GetBytes(source));
+        var id = new byte[16];
+        Buffer.BlockCopy(digest, 0, id, 0, id.Length);
+        return new Guid(id).ToString("D");
     }
 
     private async Task<ISession> JoinHubCandidateAsync(string id, bool reconnect)

@@ -21,9 +21,6 @@ public class GameVoiceChat : MonoBehaviour
 
     public async Task JoinSessionAsync(string sessionId, string displayName)
     {
-        if (ConnectionManager.ActiveServicesEnvironment == "dev")
-            return;
-
         int version = ++requestVersion;
         await gate.WaitAsync();
         try

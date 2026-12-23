@@ -12000,7 +12000,7 @@ MonoBehaviour:
   connectionManager: {fileID: 976124872}
   startBoundary: {fileID: 901292816}
   minimumPlayers: 1
-  maximumPlayers: 10
+  maximumPlayers: 2
 --- !u!114 &976124871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12026,6 +12026,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ddcfbb85bd47446591dfdaf0d66b290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConnectionManager
+  groupArrivalWindowSeconds: 90
+  hubConnectionBudgetSeconds: 35
+  networkAttemptSeconds: 12
+  querySeconds: 5
+  cleanupSeconds: 5
+  existingHubAttempts: 3
   maxPlayer: 10
   OnConnectionEvent:
     m_PersistentCalls:
@@ -14958,7 +14964,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1187428094}
-    PlayerPrefab: {fileID: 4807190496195787638, guid: d56f89b89c7e34176ac7c6742632d1dc, type: 3}
+    PlayerPrefab: {fileID: 4807190496195787638, guid: e45c3f2aaa9d0403cb8d16e1af4f46ed, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 054cb6144276ffb47b3d384c7297535b, type: 2}
