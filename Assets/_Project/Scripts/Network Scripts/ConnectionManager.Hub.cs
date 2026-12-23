@@ -67,7 +67,7 @@ public partial class ConnectionManager
         try
         {
             OnConnectionEvent?.Invoke(ConnectionState.Connecting);
-            await ConnectToAvailableHubAsync();
+            await ConnectToReturnDestinationAsync();
         }
         catch (Exception exception)
         {
@@ -225,7 +225,7 @@ public partial class ConnectionManager
         return new SessionOptions
         {
             Name = "SocialHub",
-            MaxPlayers = Mathf.Clamp(maxPlayer, 2, 30),
+            MaxPlayers = Mathf.Clamp(maxPlayer, 1, 30),
             IsPrivate = false,
             SessionProperties = new Dictionary<string, SessionProperty>
             {
@@ -651,6 +651,7 @@ public partial class ConnectionManager
 
     private void Update()
     {
+        MaintainGroupArrivalWindow();
         // Arena interruption/return remains owned by ArenaStartPresentation.
         // Recover an unexpected hub loss once; a failed recovery shows Retry
         // instead of launching an endless background loop.

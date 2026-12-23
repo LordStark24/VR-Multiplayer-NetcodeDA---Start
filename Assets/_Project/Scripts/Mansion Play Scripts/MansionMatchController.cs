@@ -590,6 +590,10 @@ public class MansionMatchController : NetworkBehaviour
 
             Debug.Log("[Match] Returning to SocialHub.");
 
+            // Keep the shared route even if the owner waits for departures,
+            // or the player uses the results/return button during that wait.
+            manager.PrepareMatchGroupReturn();
+
             if (leaveLast)
             {
                 Debug.Log(
@@ -621,7 +625,7 @@ public class MansionMatchController : NetworkBehaviour
                 }
             }
 
-            await manager.ReturnToSocialHubAsync();
+            await manager.ReturnToSocialHubAsync(returnWithMatchGroup: true);
         }
         catch (System.Exception exception)
         {

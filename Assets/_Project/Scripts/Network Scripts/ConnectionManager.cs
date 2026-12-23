@@ -22,8 +22,8 @@ public partial class ConnectionManager : MonoBehaviour
     private bool quitting;
     public bool IsQuitting => quitting;
     private bool arenaSearchBusy;
-    [Tooltip("Social Hub capacity only. Arena matches remain capped at 10. Test on Quest before increasing.")]
-    [Range(2, 30)] public int maxPlayer = 10;
+    [Tooltip("Maximum players in public Social Hubs. Reunion hubs also need space for the arena group. Test increases on Quest.")]
+    [Range(1, 30)] public int maxPlayer = 10;
     private ISession currentSession;
     public ISession CurrentSession => HasReadySession ? currentSession : null;
     public bool IsBusy => connectionBusy || !retiringOperation.IsCompleted;
@@ -65,6 +65,8 @@ public partial class ConnectionManager : MonoBehaviour
         }
 
         SocialHubSceneName = SceneManager.GetActiveScene().name;
+
+        ClearMatchReturnRoute();
 
         ExpectedMansionPlayerIds = (string[])expectedPlayerIds.Clone();
         ArenaMinimumPlayers = Mathf.Clamp(minimumPlayers, 1, 10);
@@ -189,6 +191,8 @@ public partial class ConnectionManager : MonoBehaviour
                         mansionSessionId, options, token),
                 networkAttemptSeconds, "arena network", true);
 
+            CaptureMatchReturnRoute(currentSession);
+
             var afterJoin = Unity.Netcode.NetworkManager.Singleton;
 
             Debug.Log(
@@ -277,7 +281,7 @@ public partial class ConnectionManager : MonoBehaviour
             $"Player: {LocalPlayerId}");
     }
 
-    public async Task ReturnToSocialHubAsync()
+    public async Task ReturnToSocialHubAsync(bool returnWithMatchGroup = false)
     {
         // The application is closing; do not reconnect to the hub.
         if (quitting)
@@ -288,6 +292,9 @@ public partial class ConnectionManager : MonoBehaviour
             throw new System.InvalidOperationException(
                 "The connection is busy.");
         }
+
+        if (returnWithMatchGroup)
+            PrepareMatchGroupReturn();
 
         if (string.IsNullOrEmpty(SocialHubSceneName) ||
             !Application.CanStreamedLevelBeLoaded(SocialHubSceneName))
@@ -351,7 +358,7 @@ public partial class ConnectionManager : MonoBehaviour
             ExpectedMansionPlayerIds = null;
             Object.FindFirstObjectByType<ArenaStartPresentation>()?.BeginSocialHub();
 
-            await ConnectToAvailableHubAsync();
+            await ConnectToReturnDestinationAsync();
         }
         catch (System.Exception exception)
         {
@@ -510,7 +517,7 @@ public partial class ConnectionManager : MonoBehaviour
         Debug.Log("[Quit] Closing Triple Threat VR.");
 
 #if UNITY_EDITOR
-    UnityEditor.EditorApplication.isPlaying = false;
+        UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();
 #endif
