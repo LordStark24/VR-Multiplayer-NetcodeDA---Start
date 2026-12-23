@@ -191,8 +191,21 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         SetCovered(false);
     }
 
+    public void SetHubConnectionStatus(string message)
+    {
+        if (hubActive && !failed && !hubReady && status != null)
+            status.text = message;
+    }
+
     private void ShowNextHubMessage()
     {
+        if (hubActive && connection != null &&
+            !string.IsNullOrEmpty(connection.HubConnectionStatus))
+        {
+            status.text = connection.HubConnectionStatus;
+            nextHubMessage = Time.unscaledTime + Mathf.Max(1f, hubMessageSeconds);
+            return;
+        }
         string[] messages = useReturnHubMessages
             ? returnHubMessages
             : hubMessages;
@@ -300,9 +313,12 @@ public class ArenaStartPresentation : MonoBehaviour, IXRSelectFilter
         {
             hubReady = false;
             failed = true;
-            status.text = "Couldn't connect to the Social Hub.\nPress A on your right controller to retry.";
+            string reason = string.IsNullOrEmpty(connection?.ConnectionFailureMessage)
+                ? "Couldn't connect to the Social Hub."
+                : connection.ConnectionFailureMessage;
+            status.text = reason + "\nPress A on your right controller to retry.";
 #if UNITY_EDITOR
-            status.text = "Couldn't connect to the Social Hub.\nPress A, or focus Game view and press R, to retry.";
+            status.text = reason + "\nPress A, or focus Game view and press R, to retry.";
 #endif
             returnButtonLabel.text = "Retry connection";
             returnButton.gameObject.SetActive(true);

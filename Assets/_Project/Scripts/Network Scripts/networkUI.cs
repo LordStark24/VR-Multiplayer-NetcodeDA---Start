@@ -46,11 +46,13 @@ public class networkUI : MonoBehaviour
                 mansionTravelManager.StartMansion);
         }
 
-        quickJoinButton.onClick.AddListener(
-            connectionManager.QuickJoinOrCreateSession);
+        if (quickJoinButton != null)
+            quickJoinButton.onClick.AddListener(
+                connectionManager.QuickJoinOrCreateSession);
 
-        disconnectButton.onClick.AddListener(
-            connectionManager.Disconnect);
+        if (disconnectButton != null)
+            disconnectButton.onClick.AddListener(
+                connectionManager.Disconnect);
 
         connectionManager.OnConnectionEvent.AddListener(UpdateUI);
 
@@ -58,7 +60,7 @@ public class networkUI : MonoBehaviour
         {
             UpdateUI(ConnectionManager.ConnectionState.Connecting);
         }
-        else if (connectionManager.CurrentSession != null)
+        else if (connectionManager.HasReadySession)
         {
             UpdateUI(ConnectionManager.ConnectionState.Success);
         }
@@ -86,7 +88,7 @@ public class networkUI : MonoBehaviour
         bool canStart =
             connectionManager != null &&
             mansionTravelManager != null &&
-            connectionManager.CurrentSession != null &&
+            connectionManager.IsInSocialHub &&
             !connectionBusy &&
             !preparing;
 
@@ -104,9 +106,9 @@ public class networkUI : MonoBehaviour
 
     public void UpdateUI(ConnectionManager.ConnectionState state)
     {
-        offlinePanel.SetActive(state == ConnectionManager.ConnectionState.Failed || state == ConnectionManager.ConnectionState.Disconnected);
-        connectingPanel.SetActive(state == ConnectionManager.ConnectionState.Connecting || state == ConnectionManager.ConnectionState.Disconnecting);
-        connectedPanel.SetActive(state == ConnectionManager.ConnectionState.Success);
+        offlinePanel?.SetActive(state == ConnectionManager.ConnectionState.Failed || state == ConnectionManager.ConnectionState.Disconnected);
+        connectingPanel?.SetActive(state == ConnectionManager.ConnectionState.Connecting || state == ConnectionManager.ConnectionState.Disconnecting);
+        connectedPanel?.SetActive(state == ConnectionManager.ConnectionState.Success);
     }
 
     private void OnDestroy()
