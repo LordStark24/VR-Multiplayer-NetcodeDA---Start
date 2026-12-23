@@ -4566,7 +4566,7 @@ Transform:
   m_GameObject: {fileID: 3183707270881355538}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4741,7 +4741,7 @@ MonoBehaviour:
   head: {fileID: 8564981209474709059}
   heightCalibration: {fileID: 115690367335178971}
   presentation: {fileID: 1570924686741914534}
-  targetEyeHeight: 1.35
+  targetEyeHeight: 1.65
   stableSeconds: 0.5
   calibrationMovementTolerance: 0.025
 --- !u!114 &7199237120385874450
@@ -5827,6 +5827,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerChestAnchor
   head: {fileID: 8564981209474709059}
   chestOffset: {x: 0, y: -0.4, z: 0.25}
+  enableLookDownOffset: 1
+  startAngle: 25
+  maximumAngle: 75
+  maximumBackwardOffset: 0.15
+  smoothingSpeed: 8
 --- !u!1 &4023434773452711950
 GameObject:
   m_ObjectHideFlags: 0
