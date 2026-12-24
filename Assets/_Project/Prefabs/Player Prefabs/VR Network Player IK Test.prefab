@@ -3209,7 +3209,7 @@ Transform:
   m_GameObject: {fileID: 8240660145862405955}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -3225,12 +3225,12 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8240660145862405955}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 959d14bf134f54a6e993fe6ca6e063c0, type: 3}
   m_Controller: {fileID: 9100000, guid: 78f02360f31c1a547b937559d34b03b1, type: 2}
-  m_CullingMode: 1
+  m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -3407,7 +3407,7 @@ MonoBehaviour:
       useAnimatedBendNormal: 0
     locomotion:
       mode: 1
-      weight: 0
+      weight: 1
       moveThreshold: 0.3
       animationHeader: 0
       minAnimationSpeed: 0.2
@@ -3527,6 +3527,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bc4e32948c134f2a8cae22f7d11d252, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TTAvatarRootFollow
+  ShowTopMostFoldoutHeaderGroup: 1
   trackedHead: {fileID: 2579396063392078768}
 --- !u!1 &8277087552443750491
 GameObject:
