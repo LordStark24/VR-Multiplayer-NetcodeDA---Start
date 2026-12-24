@@ -3760,6 +3760,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4453703946959251290, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
+      propertyPath: startVisible
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5179494532424719323, guid: a64fd4dc0697f8c48a5bddb3187ff2d9, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.6903456

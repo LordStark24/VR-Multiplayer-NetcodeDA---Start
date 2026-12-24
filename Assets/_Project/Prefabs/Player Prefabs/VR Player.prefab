@@ -4550,6 +4550,7 @@ GameObject:
   - component: {fileID: 1682502543081032029}
   - component: {fileID: 545231005109376522}
   - component: {fileID: 3572288150899996364}
+  - component: {fileID: 4138526433736277440}
   m_Layer: 2
   m_Name: VR Player
   m_TagString: Untagged
@@ -4814,6 +4815,23 @@ MonoBehaviour:
   rightHand: {fileID: 7326784438025267009}
   gripToggle: {fileID: 6726454715111034629}
   gripHold: {fileID: 2599972771638501526}
+--- !u!114 &4138526433736277440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183707270881355538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 385de6918a2f5498a96f0fbacffd39ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TTPlayerRun
+  moveProvider: {fileID: 864841044358680905}
+  runAction: {fileID: -4888689062997415705, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  walkSpeed: 4
+  runSpeed: 8
+  stopThreshold: 0.1
 --- !u!1 &3186892380693588581
 GameObject:
   m_ObjectHideFlags: 0
