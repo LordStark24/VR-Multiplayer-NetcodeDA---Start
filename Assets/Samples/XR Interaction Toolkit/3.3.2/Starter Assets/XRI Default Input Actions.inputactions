@@ -1457,7 +1457,7 @@
                 {
                     "name": "",
                     "id": "41f0f932-b421-448e-8c48-fe8997fe4186",
-                    "path": "<XRController>{LeftHand}/primary2DAxisClick",
+                    "path": "<XRController>{LeftHand}/{Primary2DAxisClick}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
