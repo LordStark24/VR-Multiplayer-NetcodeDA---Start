@@ -6,7 +6,8 @@ using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 using Unity.XR.CoreUtils;
 
-// LOCAL VR Player only. Does not move the rig root or scale tracked devices.
+// LOCAL VR Player only. Calibrates a shared camera/hand translation once to
+// the current avatar's neutral head geometry. Never scales the avatar or devices.
 [DefaultExecutionOrder(-900)]
 [DisallowMultipleComponent]
 public class PlayerComfortCalibration : MonoBehaviour
@@ -15,7 +16,6 @@ public class PlayerComfortCalibration : MonoBehaviour
     [Tooltip("Dedicated child of Camera Offset. Main Camera and both tracked hands must be children of this object.")]
     [SerializeField] private Transform heightCalibration;
     [SerializeField] private ArenaStartPresentation presentation;
-    [SerializeField, Range(1.2f, 2.1f)] private float targetEyeHeight = 1.65f;
     [SerializeField, Min(0.1f)] private float stableSeconds = 0.5f;
     [SerializeField, Min(0.005f)] private float calibrationMovementTolerance = 0.025f;
 
@@ -28,9 +28,16 @@ public class PlayerComfortCalibration : MonoBehaviour
     private bool configured, appFocused, paused, holding = true;
     private bool calibrated, calibrationRequested = true;
     private const string ModeKey = "TripleThreat.Comfort.Seated";
+    private float avatarHeadHeight;
+    private Vector3 eyeToHeadOffset;
+    private bool avatarHeightConfigured;
 
     public bool IsSeated => PlayerPrefs.GetInt(ModeKey, 0) != 0;
     public bool IsCalibrated => calibrated;
+    public bool IsTrackingReady => configured && calibrated && !calibrationRequested && HasValidTrackingAndFocus();
+    public float NeutralEyeHeight { get; private set; }
+    public Quaternion NeutralHeadRotation { get; private set; } = Quaternion.identity;
+    public int CalibrationRevision { get; private set; }
 
     private void Awake()
     {
@@ -54,6 +61,7 @@ public class PlayerComfortCalibration : MonoBehaviour
             return;
         }
 
+        ClearLegacyHeightOffset();
     }
 
     private void OnEnable()
@@ -82,20 +90,28 @@ public class PlayerComfortCalibration : MonoBehaviour
         if (validSince < 0f)
             validSince = Time.unscaledTime;
 
-        // Initial calibration completes before releasing movement. Returning
-        // from a system menu waits for valid tracking but never recalibrates.
-        if (calibrated && Time.unscaledTime - validSince >= stableSeconds)
+        // Initial tracking readiness completes before releasing movement.
+        // Returning from a system menu never changes the tracking transforms.
+        if (calibrated && !calibrationRequested && Time.unscaledTime - validSince >= stableSeconds)
             ReleaseMovement();
     }
 
     private void LateUpdate()
     {
-        if (!configured || !calibrationRequested || !HasValidTrackingAndFocus())
+        if (!configured || !avatarHeightConfigured || !calibrationRequested || !HasValidTrackingAndFocus())
             return;
 
         // Sample after tracked pose updates. A deliberate recalibration waits
         // until grounded (unless the existing loading/countdown lock holds us).
         if (calibrated && !presentation.IsGameplayLocked && !IsGrounded())
+        {
+            stillSince = -1f;
+            return;
+        }
+
+        // Capture a neutral forward-looking pose for the camera-to-head offset.
+        // This determines a fixed translation, never the avatar's size.
+        if (Mathf.Abs(Vector3.Dot(head.forward, transform.up)) > 0.35f)
         {
             stillSince = -1f;
             return;
@@ -122,25 +138,69 @@ public class PlayerComfortCalibration : MonoBehaviour
             Time.unscaledTime - stillSince < stableSeconds)
             return;
 
-        // Add a fixed translation to camera AND hands. Measuring the current
-        // calibrated height makes repeated calibration idempotent.
-        Vector3 correction = transform.TransformVector(Vector3.up * (targetEyeHeight - localHead.y));
-        heightCalibration.position += correction;
+        // Solve camera Y from the avatar's authored head height and the existing
+        // eye-to-head-bone offset. No arbitrary player-height constant is used.
+        NeutralHeadRotation = Quaternion.Inverse(transform.rotation) * head.rotation;
+        float boneOffsetY = (NeutralHeadRotation * eyeToHeadOffset).y;
+        float desiredEyeHeight = avatarHeadHeight - boneOffsetY;
+        float correctionY = desiredEyeHeight - localHead.y;
+        if (!IsFinite(correctionY) || desiredEyeHeight < 0.3f || desiredEyeHeight > 3f)
+        {
+            Debug.LogError("[Comfort] Invalid avatar-derived eye height. No translation applied.", this);
+            return;
+        }
+        // Translate the shared tracking parent so camera AND hands move equally.
+        heightCalibration.position += transform.TransformVector(Vector3.up * correctionY);
+        NeutralEyeHeight = desiredEyeHeight;
+        CalibrationRevision++;
         calibrated = true;
         calibrationRequested = false;
         stillSince = -1f;
         ResetFallForce();
         ReleaseMovement();
-        Debug.Log($"[Comfort] {(IsSeated ? "Seated" : "Standing")} calibrated | Eye height: {targetEyeHeight:F2}m | Offset Y: {heightCalibration.localPosition.y:F2}m", this);
+        Debug.Log($"[Comfort] Avatar eye alignment complete | Avatar-derived eye height: {desiredEyeHeight:F3}m | Tracking-parent correction: {correctionY:F3}m | Avatar scale unchanged.", this);
     }
 
-    // Wire these methods to ordinary wrist-menu UI buttons / a Toggle.
+    // The avatar supplies its neutral head height in metres above the rig floor,
+    // including the existing visual floor correction. Target offsets stay intact.
+    public void ConfigureAvatarHeight(float headHeight, Vector3 headOffset)
+    {
+        if (!IsFinite(headHeight) || headHeight <= 0f ||
+            !IsFinite(headOffset.x) || !IsFinite(headOffset.y) || !IsFinite(headOffset.z))
+        {
+            Debug.LogError("[Comfort] Invalid avatar head geometry.", this);
+            return;
+        }
+        bool sameAvatarHeight = avatarHeightConfigured &&
+            Mathf.Abs(avatarHeadHeight - headHeight) < 0.001f &&
+            (eyeToHeadOffset - headOffset).sqrMagnitude < 0.000001f;
+        avatarHeadHeight = headHeight;
+        eyeToHeadOffset = headOffset;
+        avatarHeightConfigured = true;
+        if (sameAvatarHeight) return; // Respawning/travelling must not recenter a crouch.
+        calibrationRequested = true;
+        stillSince = -1f;
+        if (configured) HoldMovement();
+    }
+
+    // Keep existing wrist-menu bindings compatible. Both postures use the
+    // avatar's normal height; the shared translation is measured per player.
     public void RecalibrateHeight()
     {
         if (!configured)
             return;
+        ClearLegacyHeightOffset();
         calibrationRequested = true;
         stillSince = -1f;
+    }
+
+    private void ClearLegacyHeightOffset()
+    {
+        // Remove only the translation previously owned by this component.
+        // XROrigin continues to own Camera Offset for its tracking-origin mode.
+        Vector3 position = heightCalibration.localPosition;
+        position.y = 0f;
+        heightCalibration.localPosition = position;
     }
 
     public void UseSeatedMode() => SetSeatedMode(true);
@@ -268,3 +328,4 @@ public class PlayerComfortCalibration : MonoBehaviour
         holding = true;
     }
 }
+

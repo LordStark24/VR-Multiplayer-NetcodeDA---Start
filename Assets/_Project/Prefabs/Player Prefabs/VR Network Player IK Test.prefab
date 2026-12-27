@@ -676,7 +676,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804829549121715031}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4916669, y: -0.42644268, z: -0.56340516, w: -0.5089057}
+  m_LocalRotation: {x: 0.4925335, y: -0.42533544, z: -0.56411034, w: -0.5082127}
   m_LocalPosition: {x: 0.048010003, y: -0.016749978, z: -0.1067}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1987,7 +1987,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3159672615
+  GlobalObjectIdHash: 4049796435
   InScenePlacedSourceGlobalObjectIdHash: 0
   GhostObject: {fileID: 0}
   HasGhost: 0
@@ -2876,8 +2876,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7219721761443049014}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.49999985, y: 0.49999976, z: 0.4999995, w: -0.5000009}
-  m_LocalPosition: {x: -0, y: -0.13196671, z: -0.1378473}
+  m_LocalRotation: {x: -0.49999988, y: 0.49999982, z: 0.49999946, w: -0.50000083}
+  m_LocalPosition: {x: 0, y: -0.13196671, z: -0.1378473}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2971,7 +2971,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7459246970318300599}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5635353, y: 0.50279254, z: -0.48946938, w: 0.4359442}
+  m_LocalRotation: {x: 0.5627389, y: 0.50382423, z: -0.48819023, w: 0.4372144}
   m_LocalPosition: {x: -0.05001488, y: -0.01674974, z: -0.10670377}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3210,7 +3210,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.98507494, y: 0.98507494, z: 0.98507494}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 980249559565252151}
@@ -3281,8 +3281,8 @@ MonoBehaviour:
     IKPositionWeight: 1
     root: {fileID: 0}
     LOD: 0
-    scale: 1
-    plantFeet: 0
+    scale: 0.98507494
+    plantFeet: 1
     spine:
       bones: []
       headTarget: {fileID: 8665924806521708700}
@@ -3414,9 +3414,9 @@ MonoBehaviour:
       maxAnimationSpeed: 3
       animationSmoothTime: 0.1
       rootPositionHeader: 0
-      standOffset: {x: 0, y: 0}
+      standOffset: {x: 0.0000009612739, y: -0.026152713}
       rootLerpSpeedWhileMoving: 30
-      rootLerpSpeedWhileStopping: 0
+      rootLerpSpeedWhileStopping: 10
       rootLerpSpeedWhileTurning: 10
       maxRootOffset: 0.5
       rootRotationHeader: 0
@@ -3529,6 +3529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TTAvatarRootFollow
   ShowTopMostFoldoutHeaderGroup: 1
   trackedHead: {fileID: 2579396063392078768}
+  visualHeightOffset: -0.0336
 --- !u!1 &8277087552443750491
 GameObject:
   m_ObjectHideFlags: 0

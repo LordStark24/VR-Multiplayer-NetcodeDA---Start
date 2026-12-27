@@ -1,152 +1,210 @@
 #if UNITY_EDITOR
 using System;
+using Unity.Netcode;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Install in Assets/_Project/Scripts/Editor. No runtime component is added.
+// Editor tool. Captures the evaluated live bones, not a saved/rest prefab pose.
 public class TTWristCalibrationWindow : EditorWindow
 {
-    [SerializeField] private GameObject localRigPrefab;
-    [SerializeField] private GameObject networkAvatarPrefab;
-    private string report;
-
-    private struct HandResult
+    private const string AvatarPath = "Assets/_Project/Prefabs/Player Prefabs/VR Network Player IK Test.prefab";
+    [Serializable]
+    private struct HandCapture
     {
-        public Transform target;
         public Vector3 position;
         public Quaternion rotation;
+        public float roll;
     }
+    [SerializeField] private HandCapture leftCapture, rightCapture;
+    [SerializeField] private bool hasCapture;
+    [SerializeField] private string capturedAssetGuid;
+    [SerializeField] private string report;
+    private Vector2 scroll;
 
     [MenuItem("Tools/Triple Threat/Calibrate Avatar Wrists")]
     private static void Open()
     {
-        GetWindow<TTWristCalibrationWindow>("Avatar Wrists");
+        GetWindow<TTWristCalibrationWindow>("Live Auto Hand Alignment");
     }
 
     private void OnGUI()
     {
+        scroll = EditorGUILayout.BeginScrollView(scroll);
         EditorGUILayout.HelpBox(
-            "Uses the saved prefab poses to match wrist position and palm orientation. " +
-            "Only the two IK hand targets are changed. Finger animation and head alignment are separate.",
+            "1. Run Play Mode unpaused, wait for your local avatar, and hold the hands still.\n" +
+            "2. Click Automatically Align Live Hand Roll. Both hands are measured and adjusted.\n" +
+            "3. Stop Play Mode and click Save Captured Alignment to Prefab.\n\n" +
+            "Reads the actual live wrist and knuckle bones. No manual rotation values or prefab assignments.",
             MessageType.Info);
 
-        localRigPrefab = (GameObject)EditorGUILayout.ObjectField(
-            "Local VR Player", localRigPrefab, typeof(GameObject), false);
-        networkAvatarPrefab = (GameObject)EditorGUILayout.ObjectField(
-            "Network IK Test", networkAvatarPrefab, typeof(GameObject), false);
-
-        bool blocked = EditorApplication.isPlayingOrWillChangePlaymode ||
-                       PrefabStageUtility.GetCurrentPrefabStage() != null;
-        if (blocked)
-            EditorGUILayout.HelpBox("Stop Play Mode and exit Prefab Mode before using this tool.", MessageType.Info);
-
-        using (new EditorGUI.DisabledScope(blocked || localRigPrefab == null || networkAvatarPrefab == null))
+        using (new EditorGUI.DisabledScope(!EditorApplication.isPlaying || EditorApplication.isPaused))
         {
-            if (GUILayout.Button("Preview Wrist Offsets"))
-                Process(false);
-            if (GUILayout.Button("Calculate and Save Both Wrist Targets"))
-                Process(true);
+            if (GUILayout.Button("Automatically Align Live Hand Roll")) CaptureLive();
         }
-
-        if (!string.IsNullOrEmpty(report))
-            EditorGUILayout.HelpBox(report, MessageType.None);
+        bool blocked = EditorApplication.isPlayingOrWillChangePlaymode ||
+                       PrefabStageUtility.GetCurrentPrefabStage() != null || !hasCapture;
+        using (new EditorGUI.DisabledScope(blocked))
+        {
+            if (GUILayout.Button("Save Captured Alignment to Prefab")) SaveCapture();
+        }
+        if (!string.IsNullOrEmpty(report)) EditorGUILayout.HelpBox(report, MessageType.None);
+        EditorGUILayout.EndScrollView();
     }
 
-    private void Process(bool save)
+    private void CaptureLive()
     {
-        GameObject local = null;
-        GameObject network = null;
         try
         {
-            string localPath = PrefabPath(localRigPrefab);
-            string networkPath = PrefabPath(networkAvatarPrefab);
-            if (localPath == networkPath)
-                throw new InvalidOperationException("Assign two different prefabs.");
+            var rig = VRRigReferences.Instance;
+            if (rig == null || rig.leftHand == null || rig.rightHand == null)
+                throw new InvalidOperationException("The local VR rig's hand references are not ready.");
+            NetworkManager manager = NetworkManager.Singleton;
+            NetworkObject player = manager != null && manager.IsListening ? manager.LocalClient?.PlayerObject : null;
+            if (player == null) throw new InvalidOperationException("Wait for your local network avatar to spawn.");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AvatarPath);
+            if (prefab == null) throw new InvalidOperationException("Cannot find the Network IK Test prefab.");
+            var source = PrefabUtility.GetCorrespondingObjectFromSource(player.gameObject);
+            if (source != null && source != prefab)
+                throw new InvalidOperationException("Your local network avatar is not the selected IK Test prefab.");
 
-            local = PrefabUtility.LoadPrefabContents(localPath);
-            network = PrefabUtility.LoadPrefabContents(networkPath);
+            Transform leftParent = FindUnique(player.transform, "Left Hand");
+            Transform rightParent = FindUnique(player.transform, "Right Hand");
+            Transform leftTarget = FindUnique(leftParent, "IKLeftHandTarget");
+            Transform rightTarget = FindUnique(rightParent, "IKRightHandTarget");
+            if (leftTarget.parent != leftParent || rightTarget.parent != rightParent)
+                throw new InvalidOperationException("IK hand targets must be direct children of the network hands.");
 
-            // Validate and calculate BOTH hands before changing either target.
-            HandResult left = Calculate(local.transform, network.transform, true);
-            HandResult right = Calculate(local.transform, network.transform, false);
-            report = Describe("Left", left) + "\n\n" + Describe("Right", right);
-
-            if (save)
-            {
-                Apply(left);
-                Apply(right);
-                PrefabUtility.SaveAsPrefabAsset(network, networkPath, out bool success);
-                if (!success)
-                    throw new InvalidOperationException("Unity could not save the network prefab.");
-                report = "Saved both wrist targets to " + networkPath + "\n\n" + report;
-                Debug.Log("[Wrist Calibration] " + report, networkAvatarPrefab);
-            }
-            else
-            {
-                report = "Preview only; nothing saved.\n\n" + report;
-            }
+            // Validate both fits before applying either. Preserve existing calibrated positions.
+            HandCapture left = FitRoll(rig.leftHand, leftParent, leftTarget, player.transform, true);
+            HandCapture right = FitRoll(rig.rightHand, rightParent, rightTarget, player.transform, false);
+            leftTarget.localRotation = left.rotation;
+            rightTarget.localRotation = right.rotation;
+            leftCapture = left;
+            rightCapture = right;
+            capturedAssetGuid = AssetDatabase.AssetPathToGUID(AvatarPath);
+            hasCapture = true;
+            report = "Applied LIVE bone-based roll. Wrist positions preserved.\n\n" +
+                     Describe("Left", left) + "\n\n" + Describe("Right", right) +
+                     "\n\nLet Play Mode render the next frame to see the result.\n" +
+                     "Stop Play Mode, then Save Captured Alignment to Prefab.\n" +
+                     "Only wrist roll is fitted; finger bending and bone lengths remain unchanged.";
+            Debug.Log("[Live Hand Alignment] " + report, player);
+            EditorApplication.QueuePlayerLoopUpdate();
+            SceneView.RepaintAll();
+            Repaint();
         }
-        catch (Exception ex)
+        catch (Exception exception)
         {
-            report = "Calibration stopped: " + ex.Message;
-            Debug.LogError("[Wrist Calibration] " + ex.Message);
-        }
-        finally
-        {
-            if (network != null) PrefabUtility.UnloadPrefabContents(network);
-            if (local != null) PrefabUtility.UnloadPrefabContents(local);
+            // Do not leave an older capture eligible to save after a failed fit.
+            hasCapture = false;
+            report = "Alignment stopped: " + exception.Message;
+            Debug.LogError("[Live Hand Alignment] " + exception.Message);
         }
     }
 
-    private static HandResult Calculate(Transform local, Transform network, bool left)
+    private static HandCapture FitRoll(Transform trackedSource, Transform networkHand,
+        Transform target, Transform avatar, bool left)
     {
-        string side = left ? "Left" : "Right";
         string letter = left ? "l" : "r";
         string upper = left ? "L" : "R";
-        Transform controller = FindUnique(local, side + " Hand");
-        Transform sourceWrist = FindUnique(controller, "hands:b_" + letter + "_hand");
-        Transform sourceIndex = FindUnique(sourceWrist, "hands:b_" + letter + "_index1");
-        Transform sourcePinky = FindUnique(sourceWrist, "hands:b_" + letter + "_pinky1");
-
-        Transform networkHand = FindUnique(network, side + " Hand");
-        Transform target = FindUnique(networkHand, "IK" + side + "HandTarget");
-        if (target.parent != networkHand)
-            throw new InvalidOperationException(target.name + " must be directly under " + networkHand.name + ".");
-
-        Transform dummyWrist = FindUnique(network, "Bip002 " + upper + " Hand");
-        Transform dummyIndex = FindUnique(dummyWrist, "BipDummy " + upper + " Finger1");
-        Transform dummyPinky = FindUnique(dummyWrist, "BipDummy " + upper + " Finger4");
-
-        ValidateScale(controller);
+        Transform sourceWrist = FindUnique(trackedSource, "hands:b_" + letter + "_hand");
+        Transform dummyWrist = FindUnique(avatar, "Bip002 " + upper + " Hand");
+        Transform[] sourceBases = {
+            FindUnique(sourceWrist, "hands:b_" + letter + "_index1"),
+            FindUnique(sourceWrist, "hands:b_" + letter + "_middle1"),
+            FindUnique(sourceWrist, "hands:b_" + letter + "_ring1"),
+            FindUnique(sourceWrist, "hands:b_" + letter + "_pinky1")
+        };
+        Transform[] dummyBases = {
+            FindUnique(dummyWrist, "BipDummy " + upper + " Finger1"),
+            FindUnique(dummyWrist, "BipDummy " + upper + " Finger2"),
+            FindUnique(dummyWrist, "BipDummy " + upper + " Finger3"),
+            FindUnique(dummyWrist, "BipDummy " + upper + " Finger4")
+        };
+        ValidateScale(trackedSource);
         ValidateScale(sourceWrist);
         ValidateScale(networkHand);
         ValidateScale(dummyWrist);
-        if ((controller.lossyScale - networkHand.lossyScale).sqrMagnitude > 0.0001f)
-            throw new InvalidOperationException("Local and network " + side + " Hand scales must match.");
+        if ((trackedSource.lossyScale - networkHand.lossyScale).sqrMagnitude > 0.0001f)
+            throw new InvalidOperationException("Local and network tracked-hand scales differ.");
 
-        // Build equivalent anatomical frames, independent of imported bone axes.
-        Quaternion sourcePalm = PalmFrame(sourceWrist, sourceIndex, sourcePinky);
-        Quaternion dummyPalm = PalmFrame(dummyWrist, dummyIndex, dummyPinky);
-        Quaternion dummyBoneInPalm = Quaternion.Inverse(dummyPalm) * dummyWrist.rotation;
+        Vector3 dummyCenter = Vector3.zero;
+        foreach (Transform finger in dummyBases) dummyCenter += finger.position;
+        dummyCenter /= dummyBases.Length;
+        Vector3 axis = dummyCenter - dummyWrist.position;
+        if (axis.sqrMagnitude < 1e-8f) throw new InvalidOperationException("Cannot determine the live wrist-to-fingers axis.");
+        axis.Normalize();
 
-        // Express the desired dummy wrist in the tracked controller's coordinates.
-        return new HandResult
+        // Put source landmarks in NETWORK tracking coordinates first. This removes
+        // differences caused by local vs network tracking update timing.
+        Vector3 sourceOrigin = networkHand.TransformPoint(trackedSource.InverseTransformPoint(sourceWrist.position));
+        float sine = 0f, cosine = 0f;
+        for (int i = 0; i < sourceBases.Length; i++)
         {
-            target = target,
-            position = controller.InverseTransformPoint(sourceWrist.position),
-            rotation = Quaternion.Inverse(controller.rotation) * sourcePalm * dummyBoneInPalm
-        };
+            Vector3 sourcePoint = networkHand.TransformPoint(trackedSource.InverseTransformPoint(sourceBases[i].position));
+            Vector3 desired = Vector3.ProjectOnPlane(sourcePoint - sourceOrigin, axis);
+            Vector3 current = Vector3.ProjectOnPlane(dummyBases[i].position - dummyWrist.position, axis);
+            sine += Vector3.Dot(axis, Vector3.Cross(current, desired));
+            cosine += Vector3.Dot(current, desired);
+        }
+        if (sine * sine + cosine * cosine < 1e-12f)
+            throw new InvalidOperationException("The live knuckle positions cannot determine a reliable wrist roll.");
+        float degrees = Mathf.Atan2(sine, cosine) * Mathf.Rad2Deg;
+        Quaternion delta = Quaternion.AngleAxis(degrees, axis);
+        // Pre-multiply in world coordinates, then convert back to target-parent space.
+        Quaternion localRotation = Quaternion.Inverse(target.parent.rotation) * delta * target.rotation;
+        if (!Finite(localRotation.x) || !Finite(localRotation.y) || !Finite(localRotation.z) || !Finite(localRotation.w))
+            throw new InvalidOperationException("Calculated hand rotation is invalid.");
+        return new HandCapture { position = target.localPosition, rotation = localRotation, roll = degrees };
     }
 
-    private static Quaternion PalmFrame(Transform wrist, Transform index, Transform pinky)
+    private void SaveCapture()
     {
-        Vector3 forward = (index.position + pinky.position) * 0.5f - wrist.position;
-        Vector3 across = index.position - pinky.position;
-        Vector3 normal = Vector3.Cross(forward, across);
-        if (forward.sqrMagnitude < 0.00000001f || normal.sqrMagnitude < 0.0000000001f)
-            throw new InvalidOperationException("Cannot determine palm orientation for " + wrist.name + ".");
-        return Quaternion.LookRotation(forward.normalized, normal.normalized);
+        GameObject avatar = null;
+        try
+        {
+            if (!hasCapture || capturedAssetGuid != AssetDatabase.AssetPathToGUID(AvatarPath))
+                throw new InvalidOperationException("Capture a live alignment for the current prefab first.");
+            avatar = PrefabUtility.LoadPrefabContents(AvatarPath);
+            Transform leftParent = FindUnique(avatar.transform, "Left Hand");
+            Transform rightParent = FindUnique(avatar.transform, "Right Hand");
+            Transform left = FindUnique(leftParent, "IKLeftHandTarget");
+            Transform right = FindUnique(rightParent, "IKRightHandTarget");
+            if (left.parent != leftParent || right.parent != rightParent)
+                throw new InvalidOperationException("IK hand target parents changed. No offsets saved.");
+            left.localPosition = leftCapture.position;
+            left.localRotation = leftCapture.rotation;
+            right.localPosition = rightCapture.position;
+            right.localRotation = rightCapture.rotation;
+            PrefabUtility.SaveAsPrefabAsset(avatar, AvatarPath, out bool success);
+            if (!success) throw new InvalidOperationException("Unity could not save the prefab.");
+            report = "Saved the captured LIVE alignment to VR Network Player IK Test.\n\n" +
+                     Describe("Left", leftCapture) + "\n\n" + Describe("Right", rightCapture);
+            Debug.Log("[Live Hand Alignment] " + report);
+        }
+        catch (Exception exception)
+        {
+            report = "Save stopped: " + exception.Message;
+            Debug.LogError("[Live Hand Alignment] " + exception.Message);
+        }
+        finally
+        {
+            if (avatar != null) PrefabUtility.UnloadPrefabContents(avatar);
+        }
+    }
+
+    private static Transform FindUnique(Transform root, string name)
+    {
+        Transform result = null;
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name != name) continue;
+            if (result != null) throw new InvalidOperationException("Duplicate object name: " + name);
+            result = t;
+        }
+        if (result == null) throw new InvalidOperationException("Missing " + name + " under " + root.name);
+        return result;
     }
 
     private static void ValidateScale(Transform t)
@@ -154,43 +212,14 @@ public class TTWristCalibrationWindow : EditorWindow
         Vector3 s = t.lossyScale;
         if (s.x <= 0f || s.y <= 0f || s.z <= 0f ||
             Mathf.Abs(s.x - s.y) > 0.002f || Mathf.Abs(s.y - s.z) > 0.002f)
-            throw new InvalidOperationException("Requires positive uniform scale at " + t.name + ".");
+            throw new InvalidOperationException("Requires positive uniform scale at " + t.name);
     }
-
-    private static Transform FindUnique(Transform root, string name)
+    private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    private static string Describe(string side, HandCapture result)
     {
-        Transform match = null;
-        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-        {
-            if (t.name != name) continue;
-            if (match != null)
-                throw new InvalidOperationException("More than one object named " + name + " under " + root.name + ".");
-            match = t;
-        }
-        if (match == null)
-            throw new InvalidOperationException("Missing " + name + " under " + root.name + ". No offsets saved.");
-        return match;
-    }
-
-    private static string PrefabPath(GameObject asset)
-    {
-        string path = AssetDatabase.GetAssetPath(asset);
-        if (!path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
-            AssetDatabase.LoadAssetAtPath<GameObject>(path) != asset)
-            throw new InvalidOperationException("Assign prefab root assets from the Project panel.");
-        return path;
-    }
-
-    private static void Apply(HandResult hand)
-    {
-        hand.target.localPosition = hand.position;
-        hand.target.localRotation = hand.rotation;
-    }
-
-    private static string Describe(string side, HandResult hand)
-    {
-        return side + " target\nPosition: " + hand.position.ToString("F5") +
-               "\nRotation: " + hand.rotation.eulerAngles.ToString("F3");
+        return side + " live twist: " + result.roll.ToString("F3") + " degrees\n" +
+               "Target position: " + result.position.ToString("F5") + "\n" +
+               "Target rotation: " + result.rotation.eulerAngles.ToString("F3");
     }
 }
 #endif
