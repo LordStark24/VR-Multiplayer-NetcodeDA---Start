@@ -25,6 +25,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2594158571222576758}
+  serializedVersion: 2
   m_LocalRotation: {x: 0.31731248, y: -0, z: -0, w: 0.94832104}
   m_LocalPosition: {x: 0, y: 0, z: -0.087}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -107,7 +108,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 30
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
@@ -161,6 +162,7 @@ MonoBehaviour:
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -366,7 +368,7 @@ Transform:
   m_GameObject: {fileID: 5387877265114318693}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.02, y: -0.0008, z: 0.039}
+  m_LocalPosition: {x: 0.006, y: -0.0008, z: -0.017}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -528,8 +530,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.04, y: 0.19446012, z: 0.67500633}
-  m_Center: {x: 0, y: 0.00047682226, z: 0.29675177}
+  m_Size: {x: 0.04, y: 0.227712, z: 0.97787833}
+  m_Center: {x: 0, y: -0.016149119, z: 0.17139268}
 --- !u!114 &6214653228175841962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -723,6 +725,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 4074027346
   InScenePlacedSourceGlobalObjectIdHash: 0
+  GhostObject: {fileID: 0}
+  HasGhost: 0
+  HadBridge: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 3
@@ -736,6 +741,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+  NetworkObjectBridge: {fileID: 0}
 --- !u!114 &6335073540964111372
 MonoBehaviour:
   m_ObjectHideFlags: 0

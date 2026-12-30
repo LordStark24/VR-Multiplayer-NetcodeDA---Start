@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponId: Rifle_Level03
   displayName: Better  Rifle
-  weaponPrefab: {fileID: 8473569956689620845, guid: 66c2e58508b9f4052835e0bd29623820, type: 3}
+  weaponPrefab: {fileID: 8473569956689620845, guid: a6fd301b54c544aa3a33cb6ff9f83f9b, type: 3}
+  firingMode: 0
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 20
+  projectileGravityMultiplier: 1
+  projectileLifetime: 8
+  explosionCoreRadius: 1.5
+  explosionOuterRadius: 6
   requiredPlayerLevel: 3
   damage: 15
   fireRate: 10

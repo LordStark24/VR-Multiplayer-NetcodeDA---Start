@@ -7068,8 +7068,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 828434892}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16771,11 +16771,12 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1417147379}
+  - {fileID: 828434895}
   - {fileID: 203844589}
   - {fileID: 875057554}
   - {fileID: 1023050893}
   - {fileID: 813349229}
-  - {fileID: 1417147379}
   - {fileID: 71526929}
   - {fileID: 297015922}
   - {fileID: 700450262}
@@ -16797,7 +16798,6 @@ SceneRoots:
   - {fileID: 1133364600}
   - {fileID: 1320867986}
   - {fileID: 1411453846}
-  - {fileID: 828434895}
   - {fileID: 1894925850}
   - {fileID: 995900996}
   - {fileID: 1466728346}
