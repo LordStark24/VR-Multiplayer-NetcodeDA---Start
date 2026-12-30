@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d326b4b057d860a4ca09b893e2fb6569, type: 3}
+  m_Name: Sleeves
+  m_EditorClassIdentifier: 
+  Id: sleeveslines
+  UIName: SleevesLines
+  ModelType: 3
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 5513194378537769236, guid: 0aa023ca5ebfcab49a520d485d42a19d,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 9a3592f8587644949901c22e16e7bd81, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 2c2fa72e338161549bf6c83c113baff1, type: 3}
+    CenterX: 0
+    CenterY: 1.23
+    OrthoSize: 0.284
+    YRotation: 20
+    XRotation: 10
+    ZRotation: 2.5
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Chest_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Chest_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Muscles_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Top_Male_Long_Sleeves
+    SlotTints:
+    - SlotAnchorName: CH_M_Top_Male_Long_Sleeves
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Stripes
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Top_Male_Long_Sleeves
+      DefaultColorPaletteId: 1239
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 11
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 02000000
+  IncompatibleWith:
+  - {fileID: 11400000, guid: 2cca1532424554dbd8c00eb990ba36bf, type: 2}
+  - {fileID: 11400000, guid: 07c16f404b9624d5bbea001c43d7b71d, type: 2}
+  - {fileID: 11400000, guid: 857009958ba164bae930ad44beaf1a7c, type: 2}
+  - {fileID: 11400000, guid: df17f6be178c74ac787112e33836710e, type: 2}
+  - {fileID: 11400000, guid: a7ee9a5ea75214cb1b9a549ffc2e5e77, type: 2}
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Scarf_Over_Male_Long_Sleeves
+    Value: 100
+    Expose: 0
+    UIName: 

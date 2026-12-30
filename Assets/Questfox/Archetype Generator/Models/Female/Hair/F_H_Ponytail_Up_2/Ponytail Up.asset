@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Ponytail Up
+  m_EditorClassIdentifier: 
+  Id: ponytail_up
+  UIName: Ponytail Up
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 6204731092060666686, guid: 7c37c9d263e944043ba4eece5e3937a7,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 0aeb975c9f6fb6c47b8afc5cf2bca0b5, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: e851e8b177a8bdf428f673f90e966108, type: 3}
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_PonytailHair_Up_2
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Hair_PonytailHair_Up_2
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Tie
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairPonytailUpMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 2
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: 9c79f1d1f4db5e242914c2f653d0a452,
+    type: 2}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs:
+  - {fileID: 11400000, guid: f894f29e642cb7b4bbdb58c130ddab0a, type: 2}
+  - {fileID: 11400000, guid: 890685d7fb825b842b232acff05d65e6, type: 2}
+  - {fileID: 11400000, guid: f979aa629528f874ea44d2ac62971e67, type: 2}
+  - {fileID: 11400000, guid: 631458becf0ae374582a279d26a81a45, type: 2}
+  - {fileID: 11400000, guid: 1745d4ae655081b4694ac0748111c0df, type: 2}
+  - {fileID: 11400000, guid: 38923957641537d41ab37707bd35ef0f, type: 2}

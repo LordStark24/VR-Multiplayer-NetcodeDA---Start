@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: be0b1cc11d43e9343a1e7cf6aac927d5
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Data/Default Recipes/naked male.json
+  uploadId: 1104260

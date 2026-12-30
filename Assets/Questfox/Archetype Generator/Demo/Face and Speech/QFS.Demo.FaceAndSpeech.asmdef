@@ -1,0 +1,16 @@
+{
+    "name": "QFS.Demo.FaceAndSpeech",
+    "rootNamespace": "QFS.Demo",
+    "references": [
+        "QFS.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

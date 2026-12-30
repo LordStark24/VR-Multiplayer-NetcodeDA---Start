@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fc811ea82b7f8fb4c860fdce545452e7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/QFSFaceCapture/Female Face Capture.asset
+  uploadId: 1104260

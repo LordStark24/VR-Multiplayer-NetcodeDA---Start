@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d21aee6b04c9fe4183a420dc69cd330, type: 3}
+  m_Name: ThumbnailStudioSetting
+  m_EditorClassIdentifier: 
+  studioPrefab: {fileID: 8310750364013361896, guid: 665c9b5f415d2d14391fbae4d2d3f4bd,
+    type: 3}
+  faceCamOffset: {x: 0.01, y: 0.25, z: 2}
+  faceFocalPointOffset: {x: 0, y: 0.08, z: 0}
+  recipeFaceCamOffset: {x: -0.015, y: 0.5, z: 4.5}
+  recipeFaceFocalPointOffset: {x: 0, y: 0, z: 0}

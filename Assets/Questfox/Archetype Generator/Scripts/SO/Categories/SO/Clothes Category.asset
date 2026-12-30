@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa1702233a1760a40ae290da5fec538b, type: 3}
+  m_Name: Clothes Category
+  m_EditorClassIdentifier: 
+  CategoryName: Clothes
+  Category: 9
+  CameraPosition: 0
+  ExcludeFromBody: []
+  SubCategories:
+  - {fileID: 11400000, guid: 7d9555e8adb53af4ea24453848c50072, type: 2}
+  - {fileID: 11400000, guid: 3d123ad921ad9ae4d86b3671bb15d915, type: 2}
+  - {fileID: 11400000, guid: bd339a78d22d6184d8dedbbdb8d58542, type: 2}
+  - {fileID: 11400000, guid: ae5cf1a35fccd114fa11b6eb9ea640bf, type: 2}
+  - {fileID: 11400000, guid: d6e3375d15192b445b71bdce532a1a23, type: 2}
+  Icon: {fileID: 21300000, guid: 205cbfc5a5657b14c8dc06061281c086, type: 3}

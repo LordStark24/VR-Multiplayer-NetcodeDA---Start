@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: Hoop Earrings Small
+  m_EditorClassIdentifier: 
+  Id: hoop_earrings_small
+  UIName: Hoop Earrings Small
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 4016124366082704144, guid: 46f2984557d5ad04898b95f73c319ff1,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: ad2eceb7f5e18dd4696604fa58e8c99b, type: 3}
+    Masks: []
+    CenterX: -0.0515
+    CenterY: 1.569
+    OrthoSize: 0.05
+    YRotation: 50
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes: []
+    SlotAnchorNames:
+    - CH_F_Head_ACC_Hoop_Earrings_Small
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_ACC_Hoop_Earrings_Small
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HoopEarringsSmallMat
+      DefaultColorPaletteId: 1423
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AccessoryType: 5
+  IgnoreHatAdaptions: 0

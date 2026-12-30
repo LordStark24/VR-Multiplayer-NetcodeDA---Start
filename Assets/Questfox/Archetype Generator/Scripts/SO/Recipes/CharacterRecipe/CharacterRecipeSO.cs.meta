@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 4fafe61f369ec7c4b81d3daf9f03431c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/SO/Recipes/CharacterRecipe/CharacterRecipeSO.cs
+  uploadId: 1104260

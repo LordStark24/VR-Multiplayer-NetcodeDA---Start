@@ -1,0 +1,33 @@
+{
+    "name": "QFS.Editor",
+    "rootNamespace": "QFS",
+    "references": [
+        "QFS.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.Mathematics",
+        "Unity.Burst",
+        "Unity.Collections",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Runtime",
+        "Unity.RenderPipelines.Universal.Editor",
+        "Unity.RenderPipelines.HighDefinition.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        { "name": "com.unity.render-pipelines.core", "expression": "14.0.0", "define": "QFS_SRP_CORE" },
+        { "name": "com.unity.render-pipelines.universal", "expression": "14.0.0", "define": "QFS_URP" },
+        { "name": "com.unity.render-pipelines.high-definition", "expression": "14.0.0", "define": "QFS_HDRP" },
+        { "name": "com.unity.render-pipelines.high-definition", "expression": "17.0.0", "define": "QFS_HDRP_17" }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c75d78d09d13db045b505628003e7752
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Categories/CustomizationPanel_Hair.prefab
+  uploadId: 1104260

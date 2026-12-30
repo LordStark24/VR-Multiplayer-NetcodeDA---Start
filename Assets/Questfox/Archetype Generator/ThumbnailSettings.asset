@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41361f77e68df247848b1702812ea67, type: 3}
+  m_Name: ThumbnailSettings
+  m_EditorClassIdentifier: 
+  FramingsPerBody:
+  - Body: {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+    Hair:
+      CenterX: -0.005
+      CenterY: 1.698
+      OrthoSize: 0.167
+      YRotation: 33.2
+      XRotation: 0
+      ZRotation: 0
+    FacialHair:
+      CenterX: 0.009
+      CenterY: 1.687
+      OrthoSize: 0.143
+      YRotation: 20
+      XRotation: 0
+      ZRotation: 0
+    HairBangs:
+      CenterX: 1
+      CenterY: 1.5
+      OrthoSize: 0.3
+      YRotation: 0
+      XRotation: 0
+      ZRotation: 0
+    Top:
+      CenterX: 0
+      CenterY: 1.23
+      OrthoSize: 0.284
+      YRotation: 20
+      XRotation: 10
+      ZRotation: 2.5
+    Bottom:
+      CenterX: 0
+      CenterY: 0.534
+      OrthoSize: 0.5
+      YRotation: 35
+      XRotation: 0
+      ZRotation: 0
+    TopBottom:
+      CenterX: 0
+      CenterY: 0.854
+      OrthoSize: 0.648
+      YRotation: 5
+      XRotation: 10
+      ZRotation: 0
+    Hands:
+      CenterX: -0.265
+      CenterY: 0.834
+      OrthoSize: 0.162
+      YRotation: -6.3
+      XRotation: 0
+      ZRotation: 0
+    Feet:
+      CenterX: 0.01
+      CenterY: 0.081
+      OrthoSize: 0.236
+      YRotation: 17.5
+      XRotation: 10
+      ZRotation: 0
+    Hat:
+      CenterX: 0
+      CenterY: 1.706
+      OrthoSize: 0.156
+      YRotation: 13.8
+      XRotation: 0
+      ZRotation: 0
+    Glasses:
+      CenterX: 0.058
+      CenterY: 1.653
+      OrthoSize: 0.115
+      YRotation: 12.5
+      XRotation: 8.3
+      ZRotation: 0
+    Backpack:
+      CenterX: -0.057
+      CenterY: 1.35
+      OrthoSize: 0.284
+      YRotation: 119.6
+      XRotation: 0
+      ZRotation: 0
+    Earring:
+      CenterX: 0.076
+      CenterY: 1.648
+      OrthoSize: 0.05
+      YRotation: -37.3
+      XRotation: 0
+      ZRotation: 0
+    Neck:
+      CenterX: -0.012
+      CenterY: 1.539
+      OrthoSize: 0.1
+      YRotation: 38.9
+      XRotation: 0
+      ZRotation: 0
+    Wrist:
+      CenterX: -0.062
+      CenterY: 0.645
+      OrthoSize: 0.131
+      YRotation: 85.5
+      XRotation: 5.2
+      ZRotation: 31.8
+    Fallback:
+      CenterX: 0
+      CenterY: 0.85
+      OrthoSize: 0.75
+      YRotation: 0
+      XRotation: 0
+      ZRotation: 0
+  - Body: {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+    Hair:
+      CenterX: -0.006
+      CenterY: 1.652
+      OrthoSize: 0.168
+      YRotation: 35
+      XRotation: 0
+      ZRotation: 0
+    FacialHair:
+      CenterX: 0
+      CenterY: 1.5
+      OrthoSize: 0.3
+      YRotation: 0
+      XRotation: 0
+      ZRotation: 0
+    HairBangs:
+      CenterX: -0.005
+      CenterY: 1.64
+      OrthoSize: 0.157
+      YRotation: 25
+      XRotation: 0
+      ZRotation: 0
+    Top:
+      CenterX: 0
+      CenterY: 1.21
+      OrthoSize: 0.25
+      YRotation: 20
+      XRotation: 10
+      ZRotation: 2.5
+    Bottom:
+      CenterX: 0
+      CenterY: 0.53
+      OrthoSize: 0.512
+      YRotation: 35
+      XRotation: 0
+      ZRotation: 0
+    TopBottom:
+      CenterX: 0
+      CenterY: 1.023
+      OrthoSize: 0.555
+      YRotation: 5
+      XRotation: 10
+      ZRotation: 0
+    Hands:
+      CenterX: -0.144
+      CenterY: 0.796
+      OrthoSize: 0.179
+      YRotation: 65.6
+      XRotation: 0
+      ZRotation: 0
+    Feet:
+      CenterX: 0.002
+      CenterY: 0.074
+      OrthoSize: 0.245
+      YRotation: 17.5
+      XRotation: 10
+      ZRotation: 0
+    Hat:
+      CenterX: 0.028
+      CenterY: 1.646
+      OrthoSize: 0.18
+      YRotation: 35
+      XRotation: 0
+      ZRotation: 0
+    Glasses:
+      CenterX: 0.043
+      CenterY: 1.614
+      OrthoSize: 0.123
+      YRotation: 12.5
+      XRotation: 5.3
+      ZRotation: 0
+    Backpack:
+      CenterX: 0.033
+      CenterY: 1.219
+      OrthoSize: 0.231
+      YRotation: -139.2
+      XRotation: -8.2
+      ZRotation: -8.9
+    Earring:
+      CenterX: -0.0515
+      CenterY: 1.569
+      OrthoSize: 0.05
+      YRotation: 50
+      XRotation: 0
+      ZRotation: 0
+    Neck:
+      CenterX: 0
+      CenterY: 1.465
+      OrthoSize: 0.1
+      YRotation: 20
+      XRotation: 0
+      ZRotation: 0
+    Wrist:
+      CenterX: -0.062
+      CenterY: 0.586
+      OrthoSize: 0.215
+      YRotation: 85.5
+      XRotation: 5.2
+      ZRotation: 31.8
+    Fallback:
+      CenterX: 0
+      CenterY: 0.85
+      OrthoSize: 0.75
+      YRotation: 0
+      XRotation: 0
+      ZRotation: 0

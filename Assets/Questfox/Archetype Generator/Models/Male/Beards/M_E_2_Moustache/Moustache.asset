@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 807de6030075e4bdcb6b0af8f2da24ef, type: 3}
+  m_Name: Moustache
+  m_EditorClassIdentifier: 
+  Id: moustache
+  UIName: Moustache
+  ModelType: 9
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 7325709490120499312, guid: c3f0d6466937246b385428ff25d44032,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: a4bfa42018d5d42b8a4dfb31da5672c0, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 75d4f2ba46b6a4eb981b4e666566c140, type: 3}
+    CenterX: 0.009
+    CenterY: 1.687
+    OrthoSize: 0.143
+    YRotation: 20
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Head_Beard_2_Moustache
+    SlotTints:
+    - SlotAnchorName: CH_M_Head_Beard_2_Moustache
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Head_Beard_2_Moustache
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []

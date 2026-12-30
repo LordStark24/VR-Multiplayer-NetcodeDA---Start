@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: Watch
+  m_EditorClassIdentifier: 
+  Id: watch
+  UIName: Watch
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 3421712317541530522, guid: 6ce93559760b641418dae18a7def8cca,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 909bcec0c2bda4eba9c2b4cf9f583868, type: 3}
+    Masks: []
+    CenterX: -0.062
+    CenterY: 0.645
+    OrthoSize: 0.131
+    YRotation: 85.5
+    XRotation: 5.2
+    ZRotation: 31.8
+  Slots:
+  - BodySlot: 3
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_ACC_Hands_Classic_Watch
+    SlotTints:
+    - SlotAnchorName: CH_M_ACC_Hands_Classic_Watch
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Straps
+      GUIName: Rim
+      BUIName: 
+      BaseUIName: Watch
+      MaterialName: CH_M_ACC_Hands_Classic_Watch
+      DefaultColorPaletteId: 0
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 
+  IncompatibleWith:
+  - {fileID: 11400000, guid: 675b90ca123f5408ba40e5ef328dfda9, type: 2}
+  - {fileID: 11400000, guid: 5c312d6fb65501e44890e5a8ab98a123, type: 2}
+  - {fileID: 11400000, guid: 3ddec32463ba2cc45a38dc2039eddc0c, type: 2}
+  - {fileID: 11400000, guid: 3f9fed71b97684bedaf910a10c40ef62, type: 2}
+  - {fileID: 11400000, guid: 8a084a5160c5043418efabe9820b4dc1, type: 2}
+  - {fileID: 11400000, guid: 1e2578079fa544e39a3b5c88b238f958, type: 2}
+  - {fileID: 11400000, guid: 358c9b3ee504d4e0e86c8fc98c3f746f, type: 2}
+  - {fileID: 11400000, guid: 7f4d441ef50e9466d801b6dab45f6b64, type: 2}
+  - {fileID: 11400000, guid: f4f15b5a826a625479593de3e9ef3555, type: 2}
+  - {fileID: 11400000, guid: c48ef97e5328425488135c720bdda325, type: 2}
+  - {fileID: 11400000, guid: 8d15c600c3a12b5498ce5e984af6e17d, type: 2}
+  - {fileID: 11400000, guid: cc4c8f92fe247417d8dcaf17f916dbe2, type: 2}
+  - {fileID: 11400000, guid: 08112f8422b57445fbe512b106f9b676, type: 2}
+  - {fileID: 11400000, guid: 68e2bd253efd6460885ca3412d779973, type: 2}
+  - {fileID: 11400000, guid: 98a595dab55224b9985f78c48594f254, type: 2}
+  - {fileID: 11400000, guid: a7ee9a5ea75214cb1b9a549ffc2e5e77, type: 2}
+  - {fileID: 11400000, guid: df17f6be178c74ac787112e33836710e, type: 2}
+  AccessoryType: 6
+  IgnoreHatAdaptions: 0

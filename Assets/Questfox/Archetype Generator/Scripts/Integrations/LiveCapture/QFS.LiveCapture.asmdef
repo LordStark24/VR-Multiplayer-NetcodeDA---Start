@@ -1,0 +1,26 @@
+{
+    "name": "QFS.LiveCapture",
+    "rootNamespace": "QFS",
+    "references": [
+        "QFS.Runtime",
+        "Unity.LiveCapture",
+        "Unity.LiveCapture.ARKitFaceCapture"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "QFS_LIVE_CAPTURE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.live-capture",
+            "expression": "4.0.0",
+            "define": "QFS_LIVE_CAPTURE"
+        }
+    ],
+    "noEngineReferences": false
+}

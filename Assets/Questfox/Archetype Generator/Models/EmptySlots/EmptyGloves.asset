@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea565d1db7b3894aac52d5c702afa6d, type: 3}
+  m_Name: EmptyGloves
+  m_EditorClassIdentifier: 
+  Id: gloveless
+  UIName: Gloveless
+  ModelType: 6
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 0}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: f3d6ddd579cdd7b41a0bd0bf75a4252c, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 0f369b31011be5b44bdbee6ede5acad6, type: 3}
+    CenterX: -0.06
+    CenterY: 1
+    OrthoSize: 0.14
+    YRotation: 35
+    XRotation: 45
+    ZRotation: 0
+  Slots:
+  - BodySlot: 3
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Hands_Gloves_Cute
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody: []
+  SlotsToCut: 03000000
+  IncompatibleWith: []

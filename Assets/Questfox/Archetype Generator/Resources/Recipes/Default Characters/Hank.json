@@ -1,0 +1,1245 @@
+{
+  "SchemaVersion": 1,
+  "Id": "rt_41a734adf638441bb45c961917065c6d",
+  "CreatedDate": 1784505600,
+  "BodyDefinitionId": "male",
+  "BaseArchetypeId": "rt_1df2ed5d9ebf406e8f2c34a1b3faf4f6",
+  "BaseArchetypeName": "Male Base Archetype",
+  "IsArchetype": false,
+  "GlobalBlendShapes": [
+    {
+      "Name": "BC_Waist_Wide",
+      "Min": 39.063343,
+      "Max": 39.063343
+    },
+    {
+      "Name": "BC_Fatness",
+      "Min": 33.7444878,
+      "Max": 33.7444878
+    },
+    {
+      "Name": "BC_Muscles_Big",
+      "Min": 100,
+      "Max": 100
+    },
+    {
+      "Name": "BC_Butt_Big",
+      "Min": 35.1762466,
+      "Max": 35.1762466
+    },
+    {
+      "Name": "BC_Shoulders_Wide",
+      "Min": 30.8955231,
+      "Max": 30.8955231
+    },
+    {
+      "Name": "BC_Chest_Big",
+      "Min": 12.7129793,
+      "Max": 12.7129793
+    },
+    {
+      "Name": "BC_Chest_Small",
+      "Min": 0,
+      "Max": 0
+    }
+  ],
+  "ExpressionPositionX": 0.03876984,
+  "ExpressionPositionY": 0.0122318268,
+  "ExpressionRadius": 0,
+  "Slots": [
+    {
+      "Slot": "Bottom",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "down",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "R",
+                    "Color": {
+                      "R": 0.2901961,
+                      "G": 0.2901961,
+                      "B": 0.2901961,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "G",
+                    "Color": {
+                      "R": 0.7529412,
+                      "G": 0.223529413,
+                      "B": 0.168627456,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "B",
+                    "Color": {
+                      "R": 0.9529412,
+                      "G": 0.6117647,
+                      "B": 0.07058824,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [],
+      "CategoryWideColor": {
+        "Presets": []
+      }
+    },
+    {
+      "Slot": "Feet",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "item_13",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 0.75686276,
+                      "G": 0.266666681,
+                      "B": 0.05490196,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "R",
+                    "Color": {
+                      "R": 0.627451,
+                      "G": 0.321568638,
+                      "B": 0.1764706,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "G",
+                    "Color": {
+                      "R": 0.854901969,
+                      "G": 0.647058845,
+                      "B": 0.1254902,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "B",
+                    "Color": {
+                      "R": 0.5019608,
+                      "G": 0,
+                      "B": 0.1254902,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [],
+      "CategoryWideColor": {
+        "Presets": []
+      }
+    },
+    {
+      "Slot": "Hands",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "fingerless",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 0.164705887,
+                      "G": 0.164705887,
+                      "B": 0.219607845,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "R",
+                    "Color": {
+                      "R": 0.184313729,
+                      "G": 0.203921571,
+                      "B": 0.309803933,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "G",
+                    "Color": {
+                      "R": 0.466666669,
+                      "G": 0.533333361,
+                      "B": 0.6,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "B",
+                    "Color": {
+                      "R": 0.7019608,
+                      "G": 0.7019608,
+                      "B": 0.7019608,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [],
+      "CategoryWideColor": {
+        "Presets": []
+      }
+    },
+    {
+      "Slot": "Head",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "parted_2",
+          "Weight": 1,
+          "Color": {
+            "Presets": []
+          }
+        }
+      ],
+      "Supporting": [
+        {
+          "DefinitionId": "item_2",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 1,
+                      "G": 0.8745098,
+                      "B": 0.4862745,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "BlendShapes": [
+        {
+          "Name": "FC_EyeTilt_Negative",
+          "Min": 50.06203,
+          "Max": 50.06203
+        },
+        {
+          "Name": "FC_EyeTilt_Positive",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Asiatic_Eyes",
+          "Min": 77.96207,
+          "Max": 77.96207
+        },
+        {
+          "Name": "FC_Brow_Middle_Down",
+          "Min": 11.5914745,
+          "Max": 11.5914745
+        },
+        {
+          "Name": "FC_Brow_Middle_UP",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_Inner_Down",
+          "Min": 12.7712927,
+          "Max": 12.7712927
+        },
+        {
+          "Name": "FC_Brow_Inner_Up",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_Outer_Down",
+          "Min": 2.70134449,
+          "Max": 2.70134449
+        },
+        {
+          "Name": "FC_Brow_Outer_UP",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_thin",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_thick",
+          "Min": 19.347702,
+          "Max": 19.347702
+        },
+        {
+          "Name": "FC_Brow_Forward",
+          "Min": 17.191185,
+          "Max": 17.191185
+        },
+        {
+          "Name": "FC_Brow_Backwards",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_Height_UP",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Brow_Height_Down",
+          "Min": 48.77852,
+          "Max": 48.77852
+        },
+        {
+          "Name": "FC_Eyes_Height_UP",
+          "Min": 69.01961,
+          "Max": 69.01961
+        },
+        {
+          "Name": "FC_Eyes_Height_Down",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Nose_LengthBig",
+          "Min": 14.7233343,
+          "Max": 14.7233343
+        },
+        {
+          "Name": "FC_Nose_LengthSmall",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Frown",
+          "Min": 18.96723,
+          "Max": 18.96723
+        },
+        {
+          "Name": "FC_Mouth_Smile",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Forward",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Backwards",
+          "Min": 63.19873,
+          "Max": 63.19873
+        },
+        {
+          "Name": "FC_Head_width_Big",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Head_width_Small",
+          "Min": 5.83557844,
+          "Max": 5.83557844
+        },
+        {
+          "Name": "FC_CheekBones_Depth",
+          "Min": 21.6600685,
+          "Max": 21.6600685
+        },
+        {
+          "Name": "FC_CheekBone_Smaller",
+          "Min": 6.567514,
+          "Max": 6.567514
+        },
+        {
+          "Name": "FC_CheekBone_Height",
+          "Min": 50.7034721,
+          "Max": 50.7034721
+        },
+        {
+          "Name": "FC_JawLine_Big",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_JawLine_Small",
+          "Min": 30.5774326,
+          "Max": 30.5774326
+        },
+        {
+          "Name": "FC_Jaw_Height_UP",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Jaw_Height_Down",
+          "Min": 13.9368773,
+          "Max": 13.9368773
+        },
+        {
+          "Name": "FC_Joyfull",
+          "Min": 46.22676,
+          "Max": 46.22676
+        },
+        {
+          "Name": "FC_Sleepy",
+          "Min": 83.10278,
+          "Max": 83.10278
+        },
+        {
+          "Name": "FC_Alert",
+          "Min": 15.2157917,
+          "Max": 15.2157917
+        },
+        {
+          "Name": "FC_Eye_LashesSmall",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_LashesBig",
+          "Min": 9.238829,
+          "Max": 9.238829
+        },
+        {
+          "Name": "FC_Eye_Es_Small",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_Es_Big",
+          "Min": 0.9586487,
+          "Max": 0.9586487
+        },
+        {
+          "Name": "FC_Eye_Forward",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_Backwards",
+          "Min": 27.0429783,
+          "Max": 27.0429783
+        },
+        {
+          "Name": "FC_Eye_DistanceIn",
+          "Min": 2.981121,
+          "Max": 2.981121
+        },
+        {
+          "Name": "FC_Eye_DistanceOut",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_Ec_out_up",
+          "Min": 2.70101929,
+          "Max": 2.70101929
+        },
+        {
+          "Name": "FC_Eye_Ec_out_down",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_Ec_in_down",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Eye_Ec_in_up",
+          "Min": 26.75769,
+          "Max": 26.75769
+        },
+        {
+          "Name": "FC_Ears_Small",
+          "Min": 16.74067,
+          "Max": 16.74067
+        },
+        {
+          "Name": "FC_Ears_Big",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Ears_RotateOut",
+          "Min": 3.27220917,
+          "Max": 3.27220917
+        },
+        {
+          "Name": "FC_Ears_RotateIn",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_NoseTipUp",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_NoseTipDown",
+          "Min": 43.2181549,
+          "Max": 43.2181549
+        },
+        {
+          "Name": "FC_Nose_NosWide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Nose_NosThin",
+          "Min": 29.4853554,
+          "Max": 29.4853554
+        },
+        {
+          "Name": "FC_Nose_Convex",
+          "Min": 78.31285,
+          "Max": 78.31285
+        },
+        {
+          "Name": "FC_Nose_Concave",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_thinLip",
+          "Min": 2.62089372,
+          "Max": 2.62089372
+        },
+        {
+          "Name": "FC_Mouth_thickLip",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Big",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Small",
+          "Min": 17.6876335,
+          "Max": 17.6876335
+        },
+        {
+          "Name": "FC_Mouth_Up",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Mouth_Down",
+          "Min": 17.9796333,
+          "Max": 17.9796333
+        },
+        {
+          "Name": "FC_Chin_small",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Chin_Big",
+          "Min": 41.407692,
+          "Max": 41.407692
+        },
+        {
+          "Name": "FC_Chin_Down",
+          "Min": 10.5895185,
+          "Max": 10.5895185
+        },
+        {
+          "Name": "FC_Chin_Up",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "FC_Chin_Forward",
+          "Min": 5.710554,
+          "Max": 5.710554
+        },
+        {
+          "Name": "FC_Chin_Backwards",
+          "Min": 0,
+          "Max": 0
+        }
+      ],
+      "CategoryWideColor": {
+        "Presets": [
+          {
+            "Weight": 1,
+            "Colors": [
+              {
+                "Channel": "Base",
+                "Color": {
+                  "R": 0.0265238136,
+                  "G": 0.07288757,
+                  "B": 0.174385384,
+                  "A": 1,
+                  "Smoothness": 0,
+                  "Metalic": 0,
+                  "TextureIds": []
+                }
+              },
+              {
+                "Channel": "R",
+                "Color": {
+                  "R": 0.657889068,
+                  "G": 0.657889068,
+                  "B": 0.657889068,
+                  "A": 1,
+                  "Smoothness": 0,
+                  "Metalic": 0,
+                  "TextureIds": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Slot": "Top",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "turtle",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 0.184313729,
+                      "G": 0.203921571,
+                      "B": 0.309803933,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "R",
+                    "Color": {
+                      "R": 0.44403553,
+                      "G": 0.0587210059,
+                      "B": 0.129417151,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "G",
+                    "Color": {
+                      "R": 0.847820938,
+                      "G": 0.801274538,
+                      "B": 0.7613761,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "B",
+                    "Color": {
+                      "R": 0.545098066,
+                      "G": 0,
+                      "B": 0,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Chest_Small",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Chest_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ],
+      "CategoryWideColor": {
+        "Presets": []
+      }
+    },
+    {
+      "Slot": "Top_Bottom",
+      "AccessoryType": "None",
+      "Available": [
+        {
+          "DefinitionId": "no_full_outfit",
+          "Weight": 1,
+          "Color": {
+            "Presets": []
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [],
+      "CategoryWideColor": {
+        "Presets": []
+      }
+    }
+  ],
+  "Accessories": [
+    {
+      "Slot": "None",
+      "AccessoryType": "Glasses",
+      "Available": [
+        {
+          "DefinitionId": "no_glasses",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 1,
+                      "G": 1,
+                      "B": 1,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    },
+    {
+      "Slot": "None",
+      "AccessoryType": "Backpack",
+      "Available": [
+        {
+          "DefinitionId": "no_backpack",
+          "Weight": 1,
+          "Color": {
+            "Presets": []
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    },
+    {
+      "Slot": "None",
+      "AccessoryType": "Hat",
+      "Available": [
+        {
+          "DefinitionId": "beanie",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 0.4134015,
+                      "G": 0.5669507,
+                      "B": 0.69392395,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "R",
+                    "Color": {
+                      "R": 0.549019635,
+                      "G": 0.7529412,
+                      "B": 0.921568632,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "G",
+                    "Color": {
+                      "R": 0.207374424,
+                      "G": 0.371453434,
+                      "B": 0.4129993,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  },
+                  {
+                    "Channel": "B",
+                    "Color": {
+                      "R": 0.984214664,
+                      "G": 0.953979254,
+                      "B": 1,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    },
+    {
+      "Slot": "None",
+      "AccessoryType": "Neck",
+      "Available": [
+        {
+          "DefinitionId": "no_neck",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 1,
+                      "G": 1,
+                      "B": 1,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    },
+    {
+      "Slot": "None",
+      "AccessoryType": "Earring",
+      "Available": [
+        {
+          "DefinitionId": "no_earings",
+          "Weight": 1,
+          "Color": {
+            "Presets": []
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    },
+    {
+      "Slot": "None",
+      "AccessoryType": "Wrist",
+      "Available": [
+        {
+          "DefinitionId": "no_wrists",
+          "Weight": 1,
+          "Color": {
+            "Presets": [
+              {
+                "Weight": 1,
+                "Colors": [
+                  {
+                    "Channel": "Base",
+                    "Color": {
+                      "R": 1,
+                      "G": 1,
+                      "B": 1,
+                      "A": 1,
+                      "Smoothness": 0,
+                      "Metalic": 0,
+                      "TextureIds": []
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "Supporting": [],
+      "BlendShapes": [
+        {
+          "Name": "BC_Shoulders_Wide",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "BC_Fatness",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Tight",
+          "Min": 0,
+          "Max": 0
+        },
+        {
+          "Name": "Adpt_Cloth_Big",
+          "Min": 0,
+          "Max": 0
+        }
+      ]
+    }
+  ],
+  "SkinColor": {
+    "Colors": [
+      {
+        "Type": "Lips",
+        "Weight": 1,
+        "Color": {
+          "R": 0.8901961,
+          "G": 0.6313726,
+          "B": 0.68235296,
+          "A": 1,
+          "Smoothness": 0,
+          "Metalic": 0,
+          "TextureIds": []
+        }
+      },
+      {
+        "Type": "Pupils",
+        "Weight": 1,
+        "Color": {
+          "R": 0.2784314,
+          "G": 0.647058845,
+          "B": 0.41568628,
+          "A": 1,
+          "Smoothness": 0,
+          "Metalic": 0,
+          "TextureIds": []
+        }
+      },
+      {
+        "Type": "Skin",
+        "Weight": 1,
+        "Color": {
+          "R": 0.7137255,
+          "G": 0.474509835,
+          "B": 0.4156863,
+          "A": 1,
+          "Smoothness": 0.5,
+          "Metalic": 0,
+          "TextureIds": [
+            "Male7",
+            "Male7_Freckles"
+          ]
+        }
+      },
+      {
+        "Type": "Eyebrow",
+        "Weight": 1,
+        "Color": {
+          "R": 0.02121905,
+          "G": 0.058310058,
+          "B": 0.1395083,
+          "A": 0,
+          "Smoothness": 0,
+          "Metalic": 0,
+          "TextureIds": []
+        }
+      }
+    ],
+    "UsedTextures": [
+      1
+    ]
+  },
+  "EyeColor": {
+    "IrisRadius": {
+      "Min": 0.5,
+      "Max": 0.5
+    },
+    "IrisSoftness": {
+      "Min": 0.0207418986,
+      "Max": 0.0207418986
+    },
+    "IrisDepth": {
+      "Min": 0.251993746,
+      "Max": 0.251993746
+    },
+    "IrisDetail": {
+      "Min": 0.372768462,
+      "Max": 0.372768462
+    },
+    "IrisDetailDensity": {
+      "Min": 30.82957,
+      "Max": 30.82957
+    },
+    "PupilRadius": {
+      "Min": 0.266315728,
+      "Max": 0.266315728
+    },
+    "PupilSoftness": {
+      "Min": 0.0612234771,
+      "Max": 0.0612234771
+    },
+    "SpecRadius": {
+      "Min": 0.0146016143,
+      "Max": 0.0146016143
+    },
+    "SpecSoftness": {
+      "Min": 0.0194981229,
+      "Max": 0.0194981229
+    },
+    "ShadowRadius": {
+      "Min": 1,
+      "Max": 1
+    },
+    "ShadowOffset": {
+      "Min": 0.4,
+      "Max": 0.4
+    },
+    "ShadowSoftness": {
+      "Min": 0.2,
+      "Max": 0.2
+    },
+    "ShadowLightness": {
+      "Min": 0.3,
+      "Max": 0.3
+    }
+  },
+  "Height": {
+    "Height": {
+      "Min": 0.160822392,
+      "Max": 0.160822392
+    },
+    "HeadSize": {
+      "Min": 0.140467227,
+      "Max": 0.140467227
+    },
+    "Shoulders": {
+      "Min": 0.09291728,
+      "Max": 0.09291728
+    }
+  },
+  "Overrides": []
+}

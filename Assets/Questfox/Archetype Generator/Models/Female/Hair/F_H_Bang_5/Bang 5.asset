@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Bang 5
+  m_EditorClassIdentifier: 
+  Id: bang_5
+  UIName: Bang 5
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 8985678808866242747, guid: 1b6806e1acdbd9f46b9e4a1f510a821d,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: e8dcea38a351e2748b1b9987bea6a96a, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: c0019b86f4c9ab14cac97f1e4a38e5f9, type: 3}
+    CenterX: -0.005
+    CenterY: 1.64
+    OrthoSize: 0.157
+    YRotation: 25
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Bang_5
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Hair_Bang_5
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairBang5Mat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: d6b9b23b80d8d5f4daeae8ed18ac055f,
+    type: 2}
+  PerHatAdaptions: []
+  IsHairBang: 1
+  CompatibleBangs: []

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0331115b5a8b2e24cba88a80f304fba2
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Archetypes/Bouncer.json
+  uploadId: 1104260

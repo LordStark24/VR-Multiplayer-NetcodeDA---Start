@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0fe11dd3c79c242b8e3fb6585f4f49, type: 3}
+  m_Name: Shoe 7
+  m_EditorClassIdentifier: 
+  Id: shoe_7
+  UIName: Shoe 7
+  ModelType: 7
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 5244753493273029466, guid: 99bcfed5a3c94d348b888bd5290c3e7e,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 64c4872e073cec94086233611ba7e459, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: b3130593c8e810a4c84ab1366ea2ea46, type: 3}
+    CenterX: 0.002
+    CenterY: 0.074
+    OrthoSize: 0.245
+    YRotation: 17.5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 5
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Feet_Shoes_07
+    SlotTints:
+    - SlotAnchorName: CH_F_Feet_Shoes_07
+      RUsed: 1
+      GUsed: 1
+      BUsed: 1
+      RUIName: Decal
+      GUIName: Strap
+      BUIName: Sole
+      BaseUIName: Base
+      MaterialName: Female_Shoe7Mat
+      DefaultColorPaletteId: 1554
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 05000000
+  IncompatibleWith: []

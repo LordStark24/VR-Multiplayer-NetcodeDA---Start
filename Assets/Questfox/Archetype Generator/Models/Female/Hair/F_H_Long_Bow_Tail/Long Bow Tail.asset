@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Long Bow Tail
+  m_EditorClassIdentifier: 
+  Id: long_bow_tail
+  UIName: Long Bow Tail
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 7944201308084198725, guid: 2ef97b29a58160442bd4796c4964d9aa,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: adb59a20753e8a44f88be8c6ca221660, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 6ee0ebb2369593a4296f9add5acac773, type: 3}
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Long_Bow_Tail
+    SlotTints:
+    - _sharedPaletteCategory: 1
+      SlotAnchorName: CH_F_Head_Hair_Long_Bow_Tail
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Tie
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairLongBowTailMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AdaptWornItems: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: 0acdf659700db5a44b6b76a79a7280ab,
+    type: 2}
+  PerHatAdaptions: []
+  WornItemVersions:
+  - WornItem: {fileID: 11400000, guid: c8bc090cc6b543a4888e7fbcb9932fff, type: 2}
+    ReplaceWith: {fileID: 11400000, guid: 5aac50ec2725e2946afdf8b60173f47f, type: 2}
+  IsHairBang: 0
+  CompatibleBangs:
+  - {fileID: 11400000, guid: f894f29e642cb7b4bbdb58c130ddab0a, type: 2}
+  - {fileID: 11400000, guid: 890685d7fb825b842b232acff05d65e6, type: 2}
+  - {fileID: 11400000, guid: f979aa629528f874ea44d2ac62971e67, type: 2}
+  - {fileID: 11400000, guid: 631458becf0ae374582a279d26a81a45, type: 2}
+  - {fileID: 11400000, guid: 1745d4ae655081b4694ac0748111c0df, type: 2}

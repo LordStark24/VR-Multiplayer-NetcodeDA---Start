@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d7f1f3213ae3f9f48bf27300168bcc1f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/SO/Categories/SO/Face/Jaw and Chin Subcategory.asset
+  uploadId: 1104260

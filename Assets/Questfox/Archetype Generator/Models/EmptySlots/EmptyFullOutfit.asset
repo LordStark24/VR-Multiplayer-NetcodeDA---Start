@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127d479a5e5ba0e4da73e67211c0650a, type: 3}
+  m_Name: EmptyFullOutfit
+  m_EditorClassIdentifier: 
+  Id: no_full_outfit
+  UIName: No Full Outfit
+  ModelType: 5
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 0}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: d090cea45fc513f469045bfafbedc4f3, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 4aa05dcad26b1974db53b4246dbab561, type: 3}
+    CenterX: 0
+    CenterY: 0.96
+    OrthoSize: 0.45
+    YRotation: 5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 6
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Cloth_Full_Dress
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody: []
+  SlotsToCut: 0200000004000000
+  IncompatibleWith: []

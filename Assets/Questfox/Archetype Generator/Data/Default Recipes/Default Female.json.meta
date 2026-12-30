@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a27f03b6c498d25428736a7e3f65bbee
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Data/Default Recipes/Default Female.json
+  uploadId: 1104260

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Long Straight - Adapted - Hoodie
+  m_EditorClassIdentifier: 
+  Id: long_straight_adapted_hoodie
+  UIName: Long Straight - Adapted - Hoodie
+  ModelType: 2
+  ExposeInGenerator: 0
+  PrefabTemplate: {fileID: 1989499064722773340, guid: 98e530e9ff969254a9ac92089843e3d0,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 1bc0f04126a7ccf49aae65c935f4921f, type: 3}
+    Masks: []
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Long_Straight_Hat_Adpt
+    SlotTints:
+    - _sharedPaletteCategory: 1
+      SlotAnchorName: CH_F_Head_Hair_Long_Straight_Hat_Adpt
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairLongStraightMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AdaptWornItems: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 0}
+  PerHatAdaptions: []
+  WornItemVersions: []
+  IsHairBang: 0
+  CompatibleBangs:
+  - {fileID: 11400000, guid: f894f29e642cb7b4bbdb58c130ddab0a, type: 2}

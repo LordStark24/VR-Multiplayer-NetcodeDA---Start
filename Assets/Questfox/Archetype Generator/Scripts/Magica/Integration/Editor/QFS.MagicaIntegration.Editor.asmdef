@@ -1,0 +1,25 @@
+{
+    "name": "QFS.MagicaIntegration.Editor",
+    "rootNamespace": "QFS",
+    "references": [
+        "QFS.Runtime",
+        "QFS.MagicaIntegration",
+        "MagicaClothV2",
+        "MagicaClothV2.Editor",
+        "QFS.Editor",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "MAGICACLOTH2"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

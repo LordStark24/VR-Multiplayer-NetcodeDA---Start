@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 7f5fab1b37dc39e47b35fa9bc4fd0cdc
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Runtime/Rendering/GeometryVertexWriter.Interleave.cs
+  uploadId: 1104260

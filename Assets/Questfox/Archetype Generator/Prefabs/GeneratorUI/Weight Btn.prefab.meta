@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 69abd2deeba4b5e4cbdc0233b3994cea
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Weight Btn.prefab
+  uploadId: 1104260

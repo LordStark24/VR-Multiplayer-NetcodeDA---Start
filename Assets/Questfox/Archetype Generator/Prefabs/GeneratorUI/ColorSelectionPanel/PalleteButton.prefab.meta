@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e5838e9b51f89c64eb1d04cbfd2a777f
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/ColorSelectionPanel/PalleteButton.prefab
+  uploadId: 1104260

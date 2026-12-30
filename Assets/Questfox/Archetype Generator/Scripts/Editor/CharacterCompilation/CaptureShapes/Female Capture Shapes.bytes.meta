@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4c1f0b7a92de4635b8f3a6d07e5c2914
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Editor/CharacterCompilation/CaptureShapes/Female Capture Shapes.bytes
+  uploadId: 1104260

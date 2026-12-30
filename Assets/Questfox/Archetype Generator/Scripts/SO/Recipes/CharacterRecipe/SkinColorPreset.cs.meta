@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: bd5ad28981284354b43d87222dc9b92d
+timeCreated: 1778843829
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/SO/Recipes/CharacterRecipe/SkinColorPreset.cs
+  uploadId: 1104260

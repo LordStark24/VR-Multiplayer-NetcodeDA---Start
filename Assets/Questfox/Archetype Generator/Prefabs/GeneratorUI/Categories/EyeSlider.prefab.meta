@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7e2102ed106096e4aa96de4a8b1d59d8
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Categories/EyeSlider.prefab
+  uploadId: 1104260

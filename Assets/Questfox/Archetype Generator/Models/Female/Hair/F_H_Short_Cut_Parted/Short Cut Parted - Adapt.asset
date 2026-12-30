@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Short Cut Parted - Adapt
+  m_EditorClassIdentifier: 
+  Id: short_cut_parted_hat_adapt
+  UIName: Short Cut Parted - Adapt
+  ModelType: 2
+  ExposeInGenerator: 0
+  PrefabTemplate: {fileID: 3188129786652776660, guid: 660dbbd2b4fd92849a30cf016213b89a,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: e8d313899389052498928e7420abcc75, type: 3}
+    Masks: []
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Short_Cut_Parted_Hat_Adpt
+    SlotTints:
+    - SlotAnchorName: CH_F_Short_Cut_Parted_Hat_Adpt
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_Short_Cut_PartedMat
+      DefaultColorPaletteId: 54
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 2
+      GCategory: 2
+      BCategory: 2
+    DefaultCategoryWideColorId: 10
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 1
+  HatAdaptionDefinition: {fileID: 0}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs: []

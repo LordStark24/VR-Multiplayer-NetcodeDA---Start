@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 68fea2882090e4b46b0d7cd90cabd01d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Runtime/HatStyle/HatNativeKernels.TuckJob.cs
+  uploadId: 1104260

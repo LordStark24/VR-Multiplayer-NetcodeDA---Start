@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0fe11dd3c79c242b8e3fb6585f4f49, type: 3}
+  m_Name: Shoe 18
+  m_EditorClassIdentifier: 
+  Id: shoe_18
+  UIName: Shoe 18
+  ModelType: 7
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 2130376071646545455, guid: e2a17cad3e72d1842b23189a811e5660,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: d77559193815f7442832f00c12d3985c, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 93e0d80ce9b510c4f9446d4f275f8959, type: 3}
+    CenterX: 0.002
+    CenterY: 0.074
+    OrthoSize: 0.245
+    YRotation: 17.5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 5
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Feet_Shoes_18
+    SlotTints:
+    - SlotAnchorName: CH_F_Feet_Shoes_18
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Sole
+      GUIName: Buckle
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_Shoe18Mat
+      DefaultColorPaletteId: 887
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 05000000
+  IncompatibleWith: []

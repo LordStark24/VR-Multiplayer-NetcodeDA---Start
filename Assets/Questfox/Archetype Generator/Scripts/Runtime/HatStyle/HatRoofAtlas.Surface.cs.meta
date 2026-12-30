@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 78d3f9fcb185aa6439e48798076f45cd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Runtime/HatStyle/HatRoofAtlas.Surface.cs
+  uploadId: 1104260

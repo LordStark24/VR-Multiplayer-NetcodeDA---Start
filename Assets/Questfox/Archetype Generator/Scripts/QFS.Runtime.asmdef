@@ -1,0 +1,31 @@
+{
+    "name": "QFS.Runtime",
+    "rootNamespace": "QFS",
+    "references": [
+        "Unity.Mathematics",
+        "Unity.Burst",
+        "Unity.Jobs",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Runtime",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        { "name": "com.unity.render-pipelines.core", "expression": "14.0.0", "define": "QFS_SRP_CORE" },
+        { "name": "com.unity.render-pipelines.universal", "expression": "14.0.0", "define": "QFS_URP" },
+        { "name": "com.unity.render-pipelines.high-definition", "expression": "14.0.0", "define": "QFS_HDRP" },
+        { "name": "com.unity.render-pipelines.high-definition", "expression": "17.0.0", "define": "QFS_HDRP_17" },
+        { "name": "com.unity.inputsystem", "expression": "1.0.0", "define": "QFS_INPUT_SYSTEM" },
+        { "name": "com.unity.inputsystem", "expression": "1.10.0", "define": "QFS_INPUT_SYSTEM_1_10" }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9371bc2bef6797f4aae8ae21c4f0f8db, type: 3}
+  m_Name: Average Body
+  m_EditorClassIdentifier: 
+  CollectionName: Average Body
+  BlendShapeRanges:
+  - BlendShapeName: BC_Waist_Wide
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 40
+  - BlendShapeName: BC_Hips_Wide
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 40
+  - BlendShapeName: BC_Fatness
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 30
+  - BlendShapeName: BC_Butt_Big
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 50
+  - BlendShapeName: BC_Boobs_Small
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 100
+  - BlendShapeName: BC_Boobs_Big
+    Mode: 2
+    FixedValue: 0
+    RangeMin: 0
+    RangeMax: 60
+  Height:
+    Mode: 2
+    FixedValue: 0
+    RangeMin: -0.2
+    RangeMax: 0.2
+  HeadSize:
+    Mode: 2
+    FixedValue: 0
+    RangeMin: -0.1
+    RangeMax: 0.1
+  Shoulders:
+    Mode: 2
+    FixedValue: 0
+    RangeMin: -0.15
+    RangeMax: 0.15

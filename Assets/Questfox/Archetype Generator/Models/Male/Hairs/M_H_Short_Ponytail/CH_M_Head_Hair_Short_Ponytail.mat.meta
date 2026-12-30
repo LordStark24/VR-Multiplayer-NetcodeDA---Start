@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ef19f0b32b8884a6ea0ce913c7c16321
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Models/Male/Hairs/M_H_Short_Ponytail/CH_M_Head_Hair_Short_Ponytail.mat
+  uploadId: 1104260

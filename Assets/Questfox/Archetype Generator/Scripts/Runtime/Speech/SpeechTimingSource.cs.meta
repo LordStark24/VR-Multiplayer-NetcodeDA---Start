@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 6bb7778ba25b4e6d80cf6587ed2a1234
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Runtime/Speech/SpeechTimingSource.cs
+  uploadId: 1104260

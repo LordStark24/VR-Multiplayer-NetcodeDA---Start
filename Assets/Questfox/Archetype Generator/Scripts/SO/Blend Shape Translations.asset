@@ -1,0 +1,1006 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5023ca278981122429a743bdd232ef21, type: 3}
+  m_Name: Blend Shape Translations
+  m_EditorClassIdentifier: 
+  BlendShapeTranslations:
+  - Category: 18
+    Translations:
+    - BlendShape: BC_Fatness
+      NegativeBlendShape: 
+      UIName: Body Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Waist_Wide
+      NegativeBlendShape: 
+      UIName: Waist Width
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Hips_Wide
+      NegativeBlendShape: 
+      UIName: Hips Width
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Butt_Big
+      NegativeBlendShape: 
+      UIName: Posterior Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Boobs_Big
+      NegativeBlendShape: BC_Boobs_Small
+      UIName: Breast Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Chest_Big
+      NegativeBlendShape: BC_Chest_Small
+      UIName: Chest Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Muscles_Big
+      NegativeBlendShape: 
+      UIName: Muscle Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Shoulders_Wide
+      NegativeBlendShape: 
+      UIName: Shoulders Width
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: Height
+      NegativeBlendShape: 
+      UIName: Height
+      LimitMin: 0.07187487
+      LimitMax: 0.198932
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: HeadSize
+      NegativeBlendShape: 
+      UIName: Head Size
+      LimitMin: -0.07948375
+      LimitMax: 0.1643492
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: ShoulderSize
+      NegativeBlendShape: 
+      UIName: Shoulder Size
+      LimitMin: 0
+      LimitMax: 0.1789802
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: Adpt_Cloth_Tight
+      NegativeBlendShape: 
+      UIName: Backpack Tightness
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: Adpt_Cloth_Big
+      NegativeBlendShape: 
+      UIName: Backpack Straps Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 19
+    Translations:
+    - BlendShape: EX_Surprised
+      NegativeBlendShape: 
+      UIName: Surprised
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Happy
+      NegativeBlendShape: 
+      UIName: Happy
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Sleepy
+      NegativeBlendShape: 
+      UIName: Sleepy
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Anger
+      NegativeBlendShape: 
+      UIName: Angry
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Fear
+      NegativeBlendShape: 
+      UIName: Fear
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Excited
+      NegativeBlendShape: 
+      UIName: Excited
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Relaxed
+      NegativeBlendShape: 
+      UIName: Relaxed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Sad
+      NegativeBlendShape: 
+      UIName: Sad
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Surprised_MClosed
+      NegativeBlendShape: 
+      UIName: Surprised Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Happy_MClosed
+      NegativeBlendShape: 
+      UIName: Happy Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Sleepy_MClosed
+      NegativeBlendShape: 
+      UIName: Sleepy Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Anger_MClosed
+      NegativeBlendShape: 
+      UIName: Angry Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Fear_MClosed
+      NegativeBlendShape: 
+      UIName: Fear Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Excited_MClosed
+      NegativeBlendShape: 
+      UIName: Excited Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Relaxed_MClosed
+      NegativeBlendShape: 
+      UIName: Relaxed Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: EX_Sad_MClosed
+      NegativeBlendShape: 
+      UIName: Sad Mouth Closed
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 5
+    Translations:
+    - BlendShape: FC_EyeTilt_Positive
+      NegativeBlendShape: FC_EyeTilt_Negative
+      UIName: Eye's Tilt
+      LimitMin: 0
+      LimitMax: 47.403755
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eyes_Height_UP
+      NegativeBlendShape: FC_Eyes_Height_Down
+      UIName: Eye's Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Asiatic_Eyes
+      NegativeBlendShape: 
+      UIName: Eye Shape
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: 50
+      MaxSumWith:
+      - BlendShapeName: FC_Sleepy
+        Invert: 1
+      TieMovementTo: []
+    - BlendShape: FC_Eye_LashesBig
+      NegativeBlendShape: FC_Eye_LashesSmall
+      UIName: Eye Lashe's Size
+      LimitMin: 0
+      LimitMax: 19.778877
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eye_Es_Big
+      NegativeBlendShape: FC_Eye_Es_Small
+      UIName: Eye Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 57.59932
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eye_Forward
+      NegativeBlendShape: FC_Eye_Backwards
+      UIName: Eye's Depth
+      LimitMin: 0
+      LimitMax: 75
+      NegativeLimitMin: 0
+      NegativeLimitMax: 34.009884
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eye_DistanceOut
+      NegativeBlendShape: FC_Eye_DistanceIn
+      UIName: Eye's Distance
+      LimitMin: 0
+      LimitMax: 43.218155
+      NegativeLimitMin: 0
+      NegativeLimitMax: 43.218155
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eye_Ec_out_up
+      NegativeBlendShape: FC_Eye_Ec_out_down
+      UIName: Eye Outside Corner
+      LimitMin: 0
+      LimitMax: 44.05529
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Eye_Ec_in_up
+      NegativeBlendShape: FC_Eye_Ec_in_down
+      UIName: Eye Inside Corner
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: IrisRadius
+      NegativeBlendShape: 
+      UIName: Iris Radius
+      LimitMin: 0.35
+      LimitMax: 0.5
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: IrisSoftness
+      NegativeBlendShape: 
+      UIName: Iris Softness
+      LimitMin: 0.01
+      LimitMax: 0.05
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: IrisDepth
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.05
+      LimitMax: 0.5
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: IrisDetail
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.1
+      LimitMax: 0.5
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: IrisDetailDensity
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 10
+      LimitMax: 35
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: PupilRadius
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.1
+      LimitMax: 0.35
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: PupilSoftness
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.01
+      LimitMax: 0.08
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: SpecRadius
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.01
+      LimitMax: 0.08
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: SpecSoftness
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.01
+      LimitMax: 0.08
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: ShadowRadius
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.1
+      LimitMax: 1.5
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: ShadowOffset
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.1
+      LimitMax: 1.5
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: ShadowSoftness
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0.1
+      LimitMax: 0.6
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: ShadowLightness
+      NegativeBlendShape: 
+      UIName: 
+      LimitMin: 0
+      LimitMax: 0.6
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Joyfull
+      NegativeBlendShape: 
+      UIName: Lower Lid Raise
+      LimitMin: 27
+      LimitMax: 59.12336
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Sleepy
+      NegativeBlendShape: 
+      UIName: Upper Lid Raise
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 1
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 4
+    Translations:
+    - BlendShape: FC_Brow_Middle_UP
+      NegativeBlendShape: FC_Brow_Middle_Down
+      UIName: Middle Eyebrow Height
+      LimitMin: 0
+      LimitMax: 47.403755
+      NegativeLimitMin: 0
+      NegativeLimitMax: 51.58933
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Brow_Inner_Up
+      NegativeBlendShape: FC_Brow_Inner_Down
+      UIName: Inner Eyebrow Height
+      LimitMin: 0
+      LimitMax: 16.430408
+      NegativeLimitMin: 0
+      NegativeLimitMax: 17.267542
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Brow_Outer_UP
+      NegativeBlendShape: FC_Brow_Outer_Down
+      UIName: Outer Eyebrow Height
+      LimitMin: 0
+      LimitMax: 18.104643
+      NegativeLimitMin: 0
+      NegativeLimitMax: 32.65322
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Brow_thick
+      NegativeBlendShape: FC_Brow_thin
+      UIName: Eyebrow's Thickness
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Brow_Forward
+      NegativeBlendShape: FC_Brow_Backwards
+      UIName: Eyebrow's Depth
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Brow_Height_UP
+      NegativeBlendShape: FC_Brow_Height_Down
+      UIName: Eyebrow's Total Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 6
+    Translations:
+    - BlendShape: FC_Nose_LengthBig
+      NegativeBlendShape: FC_Nose_LengthSmall
+      UIName: Nose Length
+      LimitMin: 0
+      LimitMax: 36.52122
+      NegativeLimitMin: 0
+      NegativeLimitMax: 48.24086
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_NoseTipUp
+      NegativeBlendShape: FC_NoseTipDown
+      UIName: Nose Tip Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 43.218155
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Nose_NosWide
+      NegativeBlendShape: FC_Nose_NosThin
+      UIName: Nose Thickness
+      LimitMin: 0
+      LimitMax: 78.377075
+      NegativeLimitMin: 0
+      NegativeLimitMax: 64.40654
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Nose_Convex
+      NegativeBlendShape: FC_Nose_Concave
+      UIName: Nose Curve
+      LimitMin: 0
+      LimitMax: 80.888405
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 1
+    Translations:
+    - BlendShape: FC_Head_width_Big
+      NegativeBlendShape: FC_Head_width_Small
+      UIName: Head Width
+      LimitMin: 0
+      LimitMax: 69.16877
+      NegativeLimitMin: 0
+      NegativeLimitMax: 38.195454
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_CheekBones_Depth
+      NegativeBlendShape: 
+      UIName: Cheeckbone's Depth
+      LimitMin: 0
+      LimitMax: 60.797596
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_CheekBone_Smaller
+      NegativeBlendShape: 
+      UIName: Cheeckbone's Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_CheekBone_Height
+      NegativeBlendShape: 
+      UIName: Cheeckbone's Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 2
+    Translations:
+    - BlendShape: FC_JawLine_Big
+      NegativeBlendShape: FC_JawLine_Small
+      UIName: Jawline Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Jaw_Height_UP
+      NegativeBlendShape: FC_Jaw_Height_Down
+      UIName: Jawline Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Chin_Big
+      NegativeBlendShape: FC_Chin_small
+      UIName: Chin Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Chin_Up
+      NegativeBlendShape: FC_Chin_Down
+      UIName: Chin Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 19.778877
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Chin_Forward
+      NegativeBlendShape: FC_Chin_Backwards
+      UIName: Chin Depth
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 3
+    Translations:
+    - BlendShape: FC_Ears_Big
+      NegativeBlendShape: FC_Ears_Small
+      UIName: Ear's Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Ears_RotateIn
+      NegativeBlendShape: FC_Ears_RotateOut
+      UIName: Ear's Rotation
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 7
+    Translations:
+    - BlendShape: FC_Mouth_thickLip
+      NegativeBlendShape: FC_Mouth_thinLip
+      UIName: Lip's Thickness
+      LimitMin: 0
+      LimitMax: 90.09671
+      NegativeLimitMin: 0
+      NegativeLimitMax: 56.612026
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Mouth_Big
+      NegativeBlendShape: FC_Mouth_Small
+      UIName: Mouth's Size
+      LimitMin: 0
+      LimitMax: 64.9832
+      NegativeLimitMin: 0
+      NegativeLimitMax: 62.471832
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Mouth_Up
+      NegativeBlendShape: FC_Mouth_Down
+      UIName: Mouth's Height
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Mouth_Smile
+      NegativeBlendShape: FC_Mouth_Frown
+      UIName: Mouth Smile
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: FC_Mouth_Forward
+      NegativeBlendShape: FC_Mouth_Backwards
+      UIName: Mouth Depth
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+  - Category: 19
+    Translations:
+    - BlendShape: FM_EyeBlink
+      NegativeBlendShape: 
+      UIName: Eye Blink
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: Fix_EyeBlink_Middle
+      NegativeBlendShape: 
+      UIName: Eye Blink Middle
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo:
+      - BlendShapeName: FM_EyeBlink
+        Values:
+        - Value: 0
+          Result: 0
+        - Value: 50
+          Result: 100
+        - Value: 100
+          Result: 0
+    - BlendShape: Fix_EyeBlink+FC_Eye_Es_Big
+      NegativeBlendShape: 
+      UIName: Eye Blink+Size
+      LimitMin: 0
+      LimitMax: 100
+      NegativeLimitMin: 0
+      NegativeLimitMax: 100
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo:
+      - BlendShapeName: FC_Eye_Es_Big
+        Values:
+        - Value: 0
+          Result: 0
+        - Value: 100
+          Result: 100
+      - BlendShapeName: FM_EyeBlink
+        Values:
+        - Value: 0
+          Result: 0
+        - Value: 100
+          Result: 100
+  BlendShapeMagicaActiveOverrideTranslations:
+  - Category: 18
+    Translations:
+    - BlendShape: BC_Waist_Wide
+      NegativeBlendShape: 
+      UIName: Waist Width
+      LimitMin: 0
+      LimitMax: 50
+      NegativeLimitMin: 0
+      NegativeLimitMax: 0
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Hips_Wide
+      NegativeBlendShape: 
+      UIName: Hips Width
+      LimitMin: 0
+      LimitMax: 50
+      NegativeLimitMin: 0
+      NegativeLimitMax: 0
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Fatness
+      NegativeBlendShape: 
+      UIName: Body Size
+      LimitMin: 0
+      LimitMax: 20
+      NegativeLimitMin: 0
+      NegativeLimitMax: 0
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []
+    - BlendShape: BC_Butt_Big
+      NegativeBlendShape: 
+      UIName: Posterior Size
+      LimitMin: 0
+      LimitMax: 50
+      NegativeLimitMin: 0
+      NegativeLimitMax: 0
+      Invert: 0
+      MaxSum: -1
+      MaxSumWith: []
+      TieMovementTo: []

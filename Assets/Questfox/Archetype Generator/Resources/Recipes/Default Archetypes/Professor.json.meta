@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7495c0e390b6da649bf4c2b4016ea59d
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Archetypes/Professor.json
+  uploadId: 1104260

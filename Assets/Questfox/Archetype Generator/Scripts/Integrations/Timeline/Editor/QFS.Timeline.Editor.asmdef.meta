@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f24eb89d59ebcaa449d647fe32a4acbc
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Integrations/Timeline/Editor/QFS.Timeline.Editor.asmdef
+  uploadId: 1104260

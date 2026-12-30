@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7d95e43d767e62d49a0ccf6bf6a52e0a
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Categories/CustomizationPanel_Face_Mouth.prefab
+  uploadId: 1104260

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0fe11dd3c79c242b8e3fb6585f4f49, type: 3}
+  m_Name: 01
+  m_EditorClassIdentifier: 
+  Id: item_6
+  UIName: 01
+  ModelType: 7
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 3112597837873702260, guid: 397a199cd7d334a5696b83643a24f8d2,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: b387ca344a858426e8c1fd0eb8272d0f, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 2503ee054175143c6bc0f9db86b60d2c, type: 3}
+    CenterX: 0.01
+    CenterY: 0.081
+    OrthoSize: 0.236
+    YRotation: 17.5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 5
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Feet_Shoe_01
+    SlotTints:
+    - SlotAnchorName: CH_M_Feet_Shoe_01
+      RUsed: 1
+      GUsed: 1
+      BUsed: 1
+      RUIName: Sole
+      GUIName: Laces
+      BUIName: Trim
+      BaseUIName: Base
+      MaterialName: CH_M_Feet_Shoe_01
+      DefaultColorPaletteId: 1239
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 05000000
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Feet_Over
+    Value: 100
+    Expose: 0
+    UIName: 

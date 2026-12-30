@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4c0e1b09e9f5ce34cb87d9c59a6f63b9
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Archetypes/Spy_girl.json
+  uploadId: 1104260

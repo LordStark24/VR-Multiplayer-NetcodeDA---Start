@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f2ccf0a09269b774cae8f77aa0c24636
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Data/Default Recipes/Male Base Archetype.json
+  uploadId: 1104260

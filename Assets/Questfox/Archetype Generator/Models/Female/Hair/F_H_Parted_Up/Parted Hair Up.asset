@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Parted Hair Up
+  m_EditorClassIdentifier: 
+  Id: parted_hair_up
+  UIName: Parted Hair Up
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 5016357993862626622, guid: 66b5b347891eeb5438bd36cf3466040e,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: a36bb99175047a64da482488a336a408, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 039c1c315fde74a48bd7e066a30a6549, type: 3}
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_PartedHairUp
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Hair_PartedHairUp
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_PartedHairUpMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: fccf2e176d86a8846a945c00da32b86d,
+    type: 2}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs:
+  - {fileID: 11400000, guid: f894f29e642cb7b4bbdb58c130ddab0a, type: 2}
+  - {fileID: 11400000, guid: 890685d7fb825b842b232acff05d65e6, type: 2}
+  - {fileID: 11400000, guid: f979aa629528f874ea44d2ac62971e67, type: 2}
+  - {fileID: 11400000, guid: 631458becf0ae374582a279d26a81a45, type: 2}
+  - {fileID: 11400000, guid: 1745d4ae655081b4694ac0748111c0df, type: 2}

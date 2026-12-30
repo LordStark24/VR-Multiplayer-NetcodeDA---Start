@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d326b4b057d860a4ca09b893e2fb6569, type: 3}
+  m_Name: Halter Top
+  m_EditorClassIdentifier: 
+  Id: halter_top
+  UIName: Halter Top
+  ModelType: 3
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 2478878551431335703, guid: eb8ba47a592b6f04baee9f2e66375615,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 43532f9361750234085930df7f16f0b5, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 8395708f68c6b814c960190c7765ce9e, type: 3}
+    CenterX: 0
+    CenterY: 1.21
+    OrthoSize: 0.25
+    YRotation: 20
+    XRotation: 10
+    ZRotation: 2.5
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Top_Halter
+    SlotTints:
+    - SlotAnchorName: CH_F_Top_Halter
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HalterMat
+      DefaultColorPaletteId: 197
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 9
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 02000000
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Scarf_Over_Halter
+    Value: 100
+    Expose: 0
+    UIName: 

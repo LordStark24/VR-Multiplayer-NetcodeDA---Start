@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5cb3aabb61f2ebb4aa57c7882f3e6519
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/SO/Categories/SO/Body Category.asset
+  uploadId: 1104260

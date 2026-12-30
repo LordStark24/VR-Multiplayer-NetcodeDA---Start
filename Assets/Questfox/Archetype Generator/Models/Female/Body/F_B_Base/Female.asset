@@ -1,0 +1,518 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f24b5c1efe794b44845f0a0095f95ad, type: 3}
+  m_Name: Female
+  m_EditorClassIdentifier: 
+  Id: female
+  UIName: Female
+  ModelType: 1
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 454967932577220799, guid: 0427f4169537b4e45a80cc739b2b0657,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 65988792c4b8e5a4ba0ab684eb554f47, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: b905517467b085549b52efc8d2709374, type: 3}
+    - {fileID: 2800000, guid: b7a27c8207385924e931062da1b3c6f1, type: 3}
+    - {fileID: 2800000, guid: df9eded5ed026654ca40643805fd9a91, type: 3}
+    - {fileID: 2800000, guid: 199e165f72ec3d44b949c50d8cf9c182, type: 3}
+    CenterX: 0
+    CenterY: 0.85
+    OrthoSize: 0.75
+    YRotation: 0
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 4
+    SlotBlendShapes: []
+    SlotAnchorNames:
+    - CH_F_Bottom_Cut
+    SlotTints:
+    - SlotAnchorName: CH_F_Bottom_Cut
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base Color
+      MaterialName: CH_F_Mat_Body
+      DefaultColorPaletteId: 374
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 3
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  - BodySlot: 5
+    SlotBlendShapes: []
+    SlotAnchorNames:
+    - CH_F_Feet_Cut
+    SlotTints:
+    - SlotAnchorName: CH_F_Feet_Cut
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base Color
+      MaterialName: CH_F_Mat_Body
+      DefaultColorPaletteId: 374
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 3
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  - BodySlot: 3
+    SlotBlendShapes: []
+    SlotAnchorNames:
+    - CH_F_Hands_Cut
+    SlotTints:
+    - SlotAnchorName: CH_F_Hands_Cut
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base Color
+      MaterialName: CH_F_Mat_Body
+      DefaultColorPaletteId: 374
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 3
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_EyeTilt_Negative
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_EyeTilt_Positive
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Asiatic_Eyes
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Middle_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Middle_UP
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Inner_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Inner_Up
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Outer_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Outer_UP
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_thin
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_thick
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Forward
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Backwards
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Height_UP
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Brow_Height_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eyes_Height_UP
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eyes_Height_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_LengthBig
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_LengthSmall
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Frown
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Smile
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Forward
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Backwards
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_CheekBones_Depth
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_CheekBone_Smaller
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_CheekBone_Height
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_JawLine_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_JawLine_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Jaw_Height_UP
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Jaw_Height_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Joyfull
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Sleepy
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Alert
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_LashesSmall
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_LashesBig
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Es_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Es_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Forward
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Backwards
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_DistanceIn
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_DistanceOut
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Ec_out_up
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Ec_out_down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Ec_in_down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Eye_Ec_in_up
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Ears_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Ears_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Ears_RotateOut
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Ears_RotateIn
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_NoseTipUp
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_NoseTipDown
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_NosWide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_NosThin
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_Convex
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Nose_Concave
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_thinLip
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_thickLip
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Up
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Mouth_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_Down
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_Up
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_Forward
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Chin_Backwards
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Cut
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Cut
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base Color
+      MaterialName: CH_F_Mat_Body
+      DefaultColorPaletteId: 374
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 3
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: 44
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 1
+      UIName: Shoulders Wide
+    SlotAnchorNames:
+    - CH_F_Top_Cut
+    SlotTints:
+    - SlotAnchorName: CH_F_Top_Cut
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base Color
+      MaterialName: CH_F_Mat_Body
+      DefaultColorPaletteId: 374
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 3
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  - BodySlot: 6
+    SlotBlendShapes: []
+    SlotAnchorNames:
+    - CH_F_Top_Cut
+    - CH_F_Bottom_Cut
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes:
+  - BlendShapeName: BC_Waist_Wide
+    Value: 0
+    Expose: 1
+    UIName: Waist
+  - BlendShapeName: BC_Hips_Wide
+    Value: 0
+    Expose: 1
+    UIName: Hips
+  - BlendShapeName: BC_Fatness
+    Value: 0
+    Expose: 1
+    UIName: Body Size
+  - BlendShapeName: BC_Butt_Big
+    Value: 0
+    Expose: 1
+    UIName: Posterior
+  - BlendShapeName: BC_Boobs_Small
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: BC_Boobs_Big
+    Value: 0
+    Expose: 1
+    UIName: Chest Big
+  - BlendShapeName: BC_Shoulders_Wide
+    Value: 0
+    Expose: 1
+    UIName: Shoulders Wide
+  ExpressionBlendShapes:
+  - BlendShapeName: EX_Surprised
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Happy
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Sleepy
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Anger
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Fear
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Excited
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Relaxed
+    Value: 0
+    Expose: 0
+    UIName: 
+  - BlendShapeName: EX_Sad
+    Value: 0
+    Expose: 0
+    UIName: 
+  MocapBlendShapes: []
+  ExcludeFromBody: []
+  SlotsToCut: 
+  IncompatibleWith: []
+  bodyIcon: {fileID: 21300000, guid: a16d5be0824883a46a0c6b8a39cd5d73, type: 3}
+  skinMaterial: {fileID: 2100000, guid: e5425fe14c78c9a44b22c276a59603da, type: 2}
+  SkinDetailProfile: {fileID: 11400000, guid: 1920dfb3f62cb784d8b6de85c2747e7e, type: 2}
+  EyesTemplate: {fileID: 5750069779016102659, guid: c6bdb7353de43e847930848bfaedfe3c,
+    type: 3}
+  DefaultSkinColorId: 400
+  DefaultLipsColorId: 74
+  DefaultEyebrowColorId: 1077
+  DefaultPupilsColorId: 140
+  EyebrowColorOffset: {r: 0.8, g: 0.8, b: 0.8, a: 0}
+  UsesBangs: 1

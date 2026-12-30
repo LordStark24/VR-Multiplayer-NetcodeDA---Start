@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fbed82d396461944d97a35179cd168cf
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Data/Archetypes/Casual Everyday.asset
+  uploadId: 1104260

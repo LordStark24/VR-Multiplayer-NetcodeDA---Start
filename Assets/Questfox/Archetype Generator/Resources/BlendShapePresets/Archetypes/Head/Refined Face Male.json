@@ -1,0 +1,407 @@
+{
+  "Name": "Refined Face Male",
+  "Slot": "Head",
+  "IsArchetype": true,
+  "IsCustom": false,
+  "EyeColor": {
+    "IrisRadius": {
+      "Min": 0.358045578,
+      "Max": 0.3862224
+    },
+    "IrisSoftness": {
+      "Min": 0.01635704,
+      "Max": 0.0322686471
+    },
+    "IrisDepth": {
+      "Min": 0.134569228,
+      "Max": 0.266958684
+    },
+    "IrisDetail": {
+      "Min": 0.12213394,
+      "Max": 0.267990351
+    },
+    "IrisDetailDensity": {
+      "Min": 15.3198385,
+      "Max": 17.28807
+    },
+    "PupilRadius": {
+      "Min": 0.225,
+      "Max": 0.226748079
+    },
+    "PupilSoftness": {
+      "Min": 0.065,
+      "Max": 0.065
+    },
+    "SpecRadius": {
+      "Min": 0.035,
+      "Max": 0.035
+    },
+    "SpecSoftness": {
+      "Min": 0.028,
+      "Max": 0.028
+    },
+    "ShadowRadius": {
+      "Min": 0.983522,
+      "Max": 1
+    },
+    "ShadowOffset": {
+      "Min": 0.4,
+      "Max": 0.4219012
+    },
+    "ShadowSoftness": {
+      "Min": 0.116365895,
+      "Max": 0.12979874
+    },
+    "ShadowLightness": {
+      "Min": 0,
+      "Max": 0.0369647034
+    }
+  },
+  "BlendShapes": [
+    {
+      "Name": "FC_EyeTilt_Negative",
+      "Min": 0,
+      "Max": 62.5255547
+    },
+    {
+      "Name": "FC_EyeTilt_Positive",
+      "Min": 0,
+      "Max": 33.9791069
+    },
+    {
+      "Name": "FC_Asiatic_Eyes",
+      "Min": 5.53348541,
+      "Max": 89.23515
+    },
+    {
+      "Name": "FC_Brow_Middle_Down",
+      "Min": 0,
+      "Max": 51.58933
+    },
+    {
+      "Name": "FC_Brow_Middle_UP",
+      "Min": 0,
+      "Max": 19.5192184
+    },
+    {
+      "Name": "FC_Brow_Inner_Down",
+      "Min": 0,
+      "Max": 16.6595573
+    },
+    {
+      "Name": "FC_Brow_Inner_Up",
+      "Min": 0,
+      "Max": 16.4304085
+    },
+    {
+      "Name": "FC_Brow_Outer_Down",
+      "Min": 0,
+      "Max": 30.6858273
+    },
+    {
+      "Name": "FC_Brow_Outer_UP",
+      "Min": 0,
+      "Max": 15.5851526
+    },
+    {
+      "Name": "FC_Brow_thin",
+      "Min": 0,
+      "Max": 72.35844
+    },
+    {
+      "Name": "FC_Brow_thick",
+      "Min": 0,
+      "Max": 97.53106
+    },
+    {
+      "Name": "FC_Brow_Forward",
+      "Min": 0,
+      "Max": 36.2051
+    },
+    {
+      "Name": "FC_Brow_Backwards",
+      "Min": 0,
+      "Max": 67.386055
+    },
+    {
+      "Name": "FC_Brow_Height_UP",
+      "Min": 0,
+      "Max": 9.685779
+    },
+    {
+      "Name": "FC_Brow_Height_Down",
+      "Min": 0,
+      "Max": 95.56286
+    },
+    {
+      "Name": "FC_Eyes_Height_UP",
+      "Min": 0,
+      "Max": 86.75759
+    },
+    {
+      "Name": "FC_Eyes_Height_Down",
+      "Min": 0,
+      "Max": 75.67333
+    },
+    {
+      "Name": "FC_Nose_LengthBig",
+      "Min": 0,
+      "Max": 36.52122
+    },
+    {
+      "Name": "FC_Nose_LengthSmall",
+      "Min": 0,
+      "Max": 46.36035
+    },
+    {
+      "Name": "FC_Mouth_Frown",
+      "Min": 0,
+      "Max": 6.06010532
+    },
+    {
+      "Name": "FC_Mouth_Smile",
+      "Min": 0,
+      "Max": 15.4868717
+    },
+    {
+      "Name": "FC_Mouth_Forward",
+      "Min": 0,
+      "Max": 38.6912956
+    },
+    {
+      "Name": "FC_Mouth_Backwards",
+      "Min": 0,
+      "Max": 20.977211
+    },
+    {
+      "Name": "FC_Head_width_Big",
+      "Min": 0,
+      "Max": 41.59552
+    },
+    {
+      "Name": "FC_Head_width_Small",
+      "Min": 0,
+      "Max": 34.4788628
+    },
+    {
+      "Name": "FC_CheekBones_Depth",
+      "Min": 1.85269344,
+      "Max": 60.797596
+    },
+    {
+      "Name": "FC_CheekBone_Smaller",
+      "Min": 0,
+      "Max": 63.13017
+    },
+    {
+      "Name": "FC_CheekBone_Height",
+      "Min": 7.1909523,
+      "Max": 32.4671936
+    },
+    {
+      "Name": "FC_JawLine_Big",
+      "Min": 0,
+      "Max": 40.3487434
+    },
+    {
+      "Name": "FC_JawLine_Small",
+      "Min": 0,
+      "Max": 86.44684
+    },
+    {
+      "Name": "FC_Jaw_Height_UP",
+      "Min": 0,
+      "Max": 3.8846612
+    },
+    {
+      "Name": "FC_Jaw_Height_Down",
+      "Min": 0,
+      "Max": 52.46891
+    },
+    {
+      "Name": "FC_Joyfull",
+      "Min": 27,
+      "Max": 57.90353
+    },
+    {
+      "Name": "FC_Sleepy",
+      "Min": 82.1909561,
+      "Max": 97.9368057
+    },
+    {
+      "Name": "FC_Alert",
+      "Min": 4.913698,
+      "Max": 62.3915825
+    },
+    {
+      "Name": "FC_Eye_LashesSmall",
+      "Min": 0,
+      "Max": 67.56333
+    },
+    {
+      "Name": "FC_Eye_LashesBig",
+      "Min": 0,
+      "Max": 2.41796756
+    },
+    {
+      "Name": "FC_Eye_Es_Small",
+      "Min": 0,
+      "Max": 56.7149925
+    },
+    {
+      "Name": "FC_Eye_Es_Big",
+      "Min": 0,
+      "Max": 36.66911
+    },
+    {
+      "Name": "FC_Eye_Forward",
+      "Min": 0,
+      "Max": 75
+    },
+    {
+      "Name": "FC_Eye_Backwards",
+      "Min": 0,
+      "Max": 33.81322
+    },
+    {
+      "Name": "FC_Eye_DistanceIn",
+      "Min": 0,
+      "Max": 42.0168228
+    },
+    {
+      "Name": "FC_Eye_DistanceOut",
+      "Min": 0,
+      "Max": 32.8389359
+    },
+    {
+      "Name": "FC_Eye_Ec_out_up",
+      "Min": 0,
+      "Max": 38.6955
+    },
+    {
+      "Name": "FC_Eye_Ec_out_down",
+      "Min": 0,
+      "Max": 100
+    },
+    {
+      "Name": "FC_Eye_Ec_in_down",
+      "Min": 0,
+      "Max": 86.44684
+    },
+    {
+      "Name": "FC_Eye_Ec_in_up",
+      "Min": 0,
+      "Max": 100
+    },
+    {
+      "Name": "FC_Ears_Small",
+      "Min": -100,
+      "Max": 100
+    },
+    {
+      "Name": "FC_Ears_Big",
+      "Min": -100,
+      "Max": 100
+    },
+    {
+      "Name": "FC_Ears_RotateOut",
+      "Min": -100,
+      "Max": 100
+    },
+    {
+      "Name": "FC_Ears_RotateIn",
+      "Min": -100,
+      "Max": 100
+    },
+    {
+      "Name": "FC_NoseTipUp",
+      "Min": 0,
+      "Max": 49.5695038
+    },
+    {
+      "Name": "FC_NoseTipDown",
+      "Min": 0,
+      "Max": 43.2181549
+    },
+    {
+      "Name": "FC_Nose_NosWide",
+      "Min": 0,
+      "Max": 65.3732
+    },
+    {
+      "Name": "FC_Nose_NosThin",
+      "Min": 0,
+      "Max": 63.01372
+    },
+    {
+      "Name": "FC_Nose_Convex",
+      "Min": 0,
+      "Max": 75.65726
+    },
+    {
+      "Name": "FC_Nose_Concave",
+      "Min": 0,
+      "Max": 90.74008
+    },
+    {
+      "Name": "FC_Mouth_thinLip",
+      "Min": 0,
+      "Max": 32.0803528
+    },
+    {
+      "Name": "FC_Mouth_thickLip",
+      "Min": 0,
+      "Max": 74.3037338
+    },
+    {
+      "Name": "FC_Mouth_Big",
+      "Min": 0,
+      "Max": 44.39717
+    },
+    {
+      "Name": "FC_Mouth_Small",
+      "Min": 0,
+      "Max": 36.9346123
+    },
+    {
+      "Name": "FC_Mouth_Up",
+      "Min": 0,
+      "Max": 50.2935066
+    },
+    {
+      "Name": "FC_Mouth_Down",
+      "Min": 0,
+      "Max": 79.81701
+    },
+    {
+      "Name": "FC_Chin_small",
+      "Min": 0,
+      "Max": 87.27554
+    },
+    {
+      "Name": "FC_Chin_Big",
+      "Min": 0,
+      "Max": 85.92888
+    },
+    {
+      "Name": "FC_Chin_Down",
+      "Min": 0,
+      "Max": 16.12884
+    },
+    {
+      "Name": "FC_Chin_Up",
+      "Min": 0,
+      "Max": 30.5253582
+    },
+    {
+      "Name": "FC_Chin_Forward",
+      "Min": 0,
+      "Max": 0
+    },
+    {
+      "Name": "FC_Chin_Backwards",
+      "Min": 0,
+      "Max": 7.71755
+    }
+  ]
+}

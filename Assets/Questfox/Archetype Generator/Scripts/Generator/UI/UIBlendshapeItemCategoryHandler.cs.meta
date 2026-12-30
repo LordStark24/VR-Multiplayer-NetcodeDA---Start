@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 57e8283cf670c6e48b814ddbb2e26090
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Generator/UI/UIBlendshapeItemCategoryHandler.cs
+  uploadId: 1104260

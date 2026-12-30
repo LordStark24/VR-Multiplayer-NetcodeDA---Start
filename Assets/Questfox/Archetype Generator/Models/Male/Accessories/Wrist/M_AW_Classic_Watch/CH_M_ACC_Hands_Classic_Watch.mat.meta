@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d75adf41bdff04fc49cb1f807deca13c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Models/Male/Accessories/Wrist/M_AW_Classic_Watch/CH_M_ACC_Hands_Classic_Watch.mat
+  uploadId: 1104260

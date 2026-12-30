@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f63e9803f72f6db4790c76374f8008b7
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Archetypes/Female_Tourist.json
+  uploadId: 1104260

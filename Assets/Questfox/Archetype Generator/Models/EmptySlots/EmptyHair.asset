@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: EmptyHair
+  m_EditorClassIdentifier: 
+  Id: bald_2
+  UIName: Bald
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 0}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 5917fd706cddbb843986eef9aa715cc8, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 433b837703b1e464e9cf70034db100ae, type: 3}
+    CenterX: -0.02
+    CenterY: 1.68
+    OrthoSize: 0.2
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Afro
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody: []
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 0}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs: []

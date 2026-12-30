@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 01ac11789fe8dff4eb7dbb16dc651cda
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Banner Image.prefab
+  uploadId: 1104260

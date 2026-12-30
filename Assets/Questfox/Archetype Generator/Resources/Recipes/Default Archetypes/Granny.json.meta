@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1292da83ad75b2842b15fb403cd0a2f4
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Archetypes/Granny.json
+  uploadId: 1104260

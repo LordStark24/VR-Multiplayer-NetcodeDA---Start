@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fc29061eed64049a804e6069ab6d05d, type: 3}
+  m_Name: Profile_e07168ca4da28fdd63d7c87734b43959
+  m_EditorClassIdentifier: 
+  _chart: {fileID: 2800000, guid: 09df5c74aa344e3481eb073cdcea3194, type: 3}
+  _maps:
+  - {fileID: 2800000, guid: e880783f3dab9d649aac93d095f38e64, type: 3}
+  - {fileID: 2800000, guid: 77ff4c7a990fdb041ad197ebea6c59ed, type: 3}
+  - {fileID: 2800000, guid: 708e1f123eb53be49ac69b8ab0425cf4, type: 3}
+  - {fileID: 2800000, guid: df7515398452df14e8bfcf548911263d, type: 3}
+  - {fileID: 2800000, guid: c9d79cc5becc9a5488003c55d582a021, type: 3}
+  - {fileID: 2800000, guid: eb0304fa7df20cd42a42f3cef1cd4743, type: 3}
+  - {fileID: 2800000, guid: 79849d72f4114ce488c03fde800ec1ef, type: 3}
+  _decodeScale:
+  - {x: 0.00000001, y: 0.00000001, z: 0.87109375, w: 0.9980469}
+  - {x: 0.15794991, y: 0.24233578, z: 0.44162747, w: 0.8900642}
+  - {x: 0.54376596, y: 1.2704085, z: 0.69903034, w: 2.2196417}
+  - {x: 3.6588795, y: 1, z: 1, w: 1}
+  - {x: 4.7334056, y: 2.9902344, z: 0.4764779, w: 0.796194}
+  - {x: 0.8380222, y: 1.3929747, z: 0.17916942, w: 0.741678}
+  - {x: 1.0098194, y: 0.62991166, z: 4.4824214, w: 1.2892355}
+  _decodeBias:
+  - {x: 0, y: 0, z: 0, w: 0}
+  - {x: -0.07928467, y: -0.12164307, z: -0.22167969, w: -0.44677734}
+  - {x: -0.27294922, y: -0.6376953, z: -0.35088584, w: -1.1141732}
+  - {x: -1.8366141, y: 0, z: 0, w: 0}
+  - {x: -2.3759842, y: 0, z: -0.23917323, w: -0.3996582}
+  - {x: -0.4206543, y: -0.69921875, z: -0.089936025, w: -0.3722933}
+  - {x: -0.50688976, y: -0.31619096, z: -2.25, w: -0.6471457}
+  _faceRect: {x: 0.16, y: 0.5378, z: 0.68, w: 0.4622}
+  _mapUvScale: {x: 1, y: 0.6796875}
+  _bodyMask: {fileID: 0}
+  _freckleZoneMap: {fileID: 2800000, guid: a5333c4f4322aa640a2de21074aababe, type: 3}
+  _ageMorphs:
+  - _name: FC_Sleepy
+    _weight: 45
+  - _name: FC_Eye_Es_Big
+    _weight: -35
+  - _name: FC_Mouth_thickLip
+    _weight: -45
+  - _name: FC_Mouth_Smile
+    _weight: -30
+  - _name: FC_Brow_Outer_UP
+    _weight: -25
+  - _name: FC_Nose_LengthBig
+    _weight: 25
+  - _name: FC_Ears_Big
+    _weight: 30
+  - _name: FC_Eye_Ec_out_up
+    _weight: -40
+  - _name: FC_Mouth_Up
+    _weight: -20
+  - _name: FC_JawLine_Big
+    _weight: 25
+  _artist:
+    _freckleDensity: 1
+    _agePigment: 1
+    _wrinkleRelief: 1
+    _formStrength: 1.5
+    _expressionStrength: 1
+  _handBackAxis: {x: 0, y: 0, z: -1}

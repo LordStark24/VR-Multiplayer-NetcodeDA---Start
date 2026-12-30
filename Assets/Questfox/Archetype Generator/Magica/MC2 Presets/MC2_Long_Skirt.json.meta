@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a46a8789ebf6f7e4eb77249de3217d98
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Magica/MC2 Presets/MC2_Long_Skirt.json
+  uploadId: 1104260

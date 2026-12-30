@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Pigtails Down
+  m_EditorClassIdentifier: 
+  Id: pigtails_down
+  UIName: Pigtails Down
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 4674771932142341500, guid: d98511df69b80524eb9d17364dbae8ae,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 713f16a629d29cf42a459f442ea3fcde, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 798273f6dc564bc4e9c7687bda93e212, type: 3}
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Pigtails_Down
+    SlotTints:
+    - _sharedPaletteCategory: 1
+      SlotAnchorName: CH_F_Head_Hair_Pigtails_Down
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Tie
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairPigtailsDownMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 2
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AdaptWornItems: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: 7be1b674751c4b54889c28418b119407,
+    type: 2}
+  PerHatAdaptions:
+  - Hat: {fileID: 11400000, guid: e7066079157f68448b07fd2bf5e642c1, type: 2}
+    Mode: 0
+    ReplaceWith: {fileID: 11400000, guid: fc26a307a3b410742b5bb1cc0f366812, type: 2}
+  IsHairBang: 0
+  CompatibleBangs:
+  - {fileID: 11400000, guid: f894f29e642cb7b4bbdb58c130ddab0a, type: 2}
+  - {fileID: 11400000, guid: 890685d7fb825b842b232acff05d65e6, type: 2}
+  - {fileID: 11400000, guid: f979aa629528f874ea44d2ac62971e67, type: 2}
+  - {fileID: 11400000, guid: 631458becf0ae374582a279d26a81a45, type: 2}

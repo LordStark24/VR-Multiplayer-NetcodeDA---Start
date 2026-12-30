@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea565d1db7b3894aac52d5c702afa6d, type: 3}
+  m_Name: Latex Gloves
+  m_EditorClassIdentifier: 
+  Id: latex_gloves
+  UIName: Latex Gloves
+  ModelType: 6
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 5385099046334586723, guid: 2ef52f86148980e499962aac85844cbb,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 6252a7035e6b116449dc60cbfbfd6585, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: dab6937a5dc96b145926e06b43f2d4f0, type: 3}
+    CenterX: -0.144
+    CenterY: 0.796
+    OrthoSize: 0.179
+    YRotation: 65.6
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 3
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Hands_Gloves_LatexGloves
+    SlotTints:
+    - SlotAnchorName: CH_F_Hands_Gloves_LatexGloves
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_LatexGloves
+      DefaultColorPaletteId: 0
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 13
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 03000000
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Sleeve_Over_Gloves_LatexGloves
+    Value: 100
+    Expose: 0
+    UIName: 

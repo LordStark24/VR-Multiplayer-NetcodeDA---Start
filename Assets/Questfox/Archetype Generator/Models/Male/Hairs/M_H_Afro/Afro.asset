@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Afro
+  m_EditorClassIdentifier: 
+  Id: afro_2
+  UIName: Afro
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 8917715361021175061, guid: 52440db76f2f442f887481343db41f9b,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: d031e1481e7d04a50b6c49f9fe51561b, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: c5875d2e667c04f5e955cf2394ac2f4d, type: 3}
+    CenterX: -0.005
+    CenterY: 1.698
+    OrthoSize: 0.167
+    YRotation: 33.2
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Head_Hair_Afro
+    SlotTints:
+    - SlotAnchorName: CH_M_Head_Hair_Afro
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Head_Hair_Afro
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: 76a9dfbec7b1b42608d116669edef828,
+    type: 2}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs: []

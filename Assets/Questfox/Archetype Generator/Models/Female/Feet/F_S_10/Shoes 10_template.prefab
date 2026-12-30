@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2703572861926869974
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1361702886179620712, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: bf2c1f83dd1ccd640889ed189e908eba, type: 2}
+    - target: {fileID: -1361702886179620712, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: e5425fe14c78c9a44b22c276a59603da, type: 2}
+    - target: {fileID: 919132149155446097, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      propertyPath: m_Name
+      value: Shoes 10_template
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c52e95c933d8db842975cc08da0c2727,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5195881127657803204}
+  m_SourcePrefab: {fileID: 100100000, guid: c52e95c933d8db842975cc08da0c2727, type: 3}
+--- !u!1 &2973621365439248007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c52e95c933d8db842975cc08da0c2727,
+    type: 3}
+  m_PrefabInstance: {fileID: 2703572861926869974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5195881127657803204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2973621365439248007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b1544c81ce07448b24c4032fe3997b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefinitionSO: {fileID: 11400000, guid: b3a9ed7026caa2d4580522b49321a735, type: 2}
+  ValuesChanged: 1
+  RendererSlots: []
+  MaterialSetup:
+    Body: {fileID: 0}
+    ClothingMaterial: {fileID: 0}
+    ClothingDefinition: {fileID: 0}
+    BaseMap: {fileID: 0}
+    MaskMap: {fileID: 0}
+    NormalMap: {fileID: 0}
+    Assignments: []

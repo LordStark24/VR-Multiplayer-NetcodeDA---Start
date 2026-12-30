@@ -1,0 +1,33 @@
+{
+    "name": "QFS.LiveCapture.Editor",
+    "rootNamespace": "QFS",
+    "references": [
+        "QFS.Runtime",
+        "QFS.Editor",
+        "QFS.LiveCapture",
+        "Unity.LiveCapture",
+        "Unity.LiveCapture.ARKitFaceCapture",
+        "Unity.LiveCapture.CompanionApp",
+        "Unity.LiveCapture.Editor",
+        "Unity.LiveCapture.ARKitFaceCapture.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "QFS_LIVE_CAPTURE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.live-capture",
+            "expression": "4.0.0",
+            "define": "QFS_LIVE_CAPTURE"
+        }
+    ],
+    "noEngineReferences": false
+}

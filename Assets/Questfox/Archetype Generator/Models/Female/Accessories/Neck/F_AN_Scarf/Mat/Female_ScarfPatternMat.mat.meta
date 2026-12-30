@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d405ad555f5c23645863ad400f361038
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Models/Female/Accessories/Neck/F_AN_Scarf/Mat/Female_ScarfPatternMat.mat
+  uploadId: 1104260

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: Female_ACC_Sackbag
+  m_EditorClassIdentifier: 
+  Id: female_acc_sackbag
+  UIName: Female_ACC_Sackbag
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 9205019882633036573, guid: 59533f1cab49ff04f835b37d4bfe1689,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 6654e66995a772e4ca837515e9b3ed12, type: 3}
+    Masks: []
+    CenterX: 0.033
+    CenterY: 1.219
+    OrthoSize: 0.231
+    YRotation: -139.2
+    XRotation: -8.2
+    ZRotation: -8.9
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: Adpt_Cloth_Positive
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: Adpt_Cloth_Tight
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Top_ACC_Bag
+    SlotTints:
+    - SlotAnchorName: CH_F_Top_ACC_Bag
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Straps
+      GUIName: Buckle
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_ACC_SackbagMat
+      DefaultColorPaletteId: 2469
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 1
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AccessoryType: 2
+  IgnoreHatAdaptions: 0

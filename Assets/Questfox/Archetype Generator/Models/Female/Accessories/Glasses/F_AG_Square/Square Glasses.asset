@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: Square Glasses
+  m_EditorClassIdentifier: 
+  Id: square_glasses
+  UIName: Square Glasses
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 676164066942345883, guid: f30709be4d42d2f4ba14908fa9e28c20,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 1e577dc320088e649a37c933117466b3, type: 3}
+    Masks: []
+    CenterX: 0.043
+    CenterY: 1.614
+    OrthoSize: 0.123
+    YRotation: 12.5
+    XRotation: 5.3
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Glasses_Square
+    SlotTints:
+    - _sharedPaletteCategory: 1
+      SlotAnchorName: CH_F_Head_Glasses_Square
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Lens Bottom
+      GUIName: Lens Top
+      BUIName: 
+      BaseUIName: Frame
+      MaterialName: Female_GlassesSquareMat
+      DefaultColorPaletteId: 36
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 8
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Glasses
+    Value: 100
+    Expose: 0
+    UIName: 
+  AccessoryType: 1
+  IgnoreHatAdaptions: 0

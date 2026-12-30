@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2e82a57204562534bb3241516a74871f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/QFSFaceCapture/Male Face Capture.asset
+  uploadId: 1104260

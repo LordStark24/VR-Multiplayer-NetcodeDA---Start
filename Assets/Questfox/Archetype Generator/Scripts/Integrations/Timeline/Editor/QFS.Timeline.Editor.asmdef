@@ -1,0 +1,30 @@
+{
+    "name": "QFS.Timeline.Editor",
+    "rootNamespace": "QFS",
+    "references": [
+        "QFS.Runtime",
+        "QFS.Editor",
+        "QFS.Timeline",
+        "Unity.Timeline",
+        "Unity.Timeline.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "QFS_TIMELINE"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.timeline",
+            "expression": "1.6.0",
+            "define": "QFS_TIMELINE"
+        }
+    ],
+    "noEngineReferences": false
+}

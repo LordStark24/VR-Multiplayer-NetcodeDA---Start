@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2b27aa5bd4abe734e9153dd5145e5ec5
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/BlendShapePresets/Archetypes/Head/Refined Face Female.json
+  uploadId: 1104260

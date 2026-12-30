@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e4edbc71407e4deebfa4ed2b8528019f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Scripts/Runtime/Look/CharacterPoseRotation.cs
+  uploadId: 1104260

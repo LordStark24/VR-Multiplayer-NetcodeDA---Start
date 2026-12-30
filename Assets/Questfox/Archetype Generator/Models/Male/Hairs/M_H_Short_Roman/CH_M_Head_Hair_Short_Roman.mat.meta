@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b912f2db9d92c4867b69c62b7e3e4397
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Models/Male/Hairs/M_H_Short_Roman/CH_M_Head_Hair_Short_Roman.mat
+  uploadId: 1104260

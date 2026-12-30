@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127d479a5e5ba0e4da73e67211c0650a, type: 3}
+  m_Name: Cloth Full Sundress 2
+  m_EditorClassIdentifier: 
+  Id: Female_Cloth_Full_SundressMat 2
+  UIName: Cloth Full Sundress 2
+  ModelType: 5
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 1052597177675762769, guid: 18bd1d88637d01b468853ee50085d773,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 60bb9bc0d0d59184f88d71ececcfef5f, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: c7ca4d364c8106844bff2bc7dde86555, type: 3}
+    CenterX: 0
+    CenterY: 1.023
+    OrthoSize: 0.555
+    YRotation: 5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 6
+    SlotBlendShapes:
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Cloth_Full_Sundress_Fixed
+    - CH_F_Cloth_Full_Sundress_move
+    SlotTints:
+    - SlotAnchorName: CH_F_Cloth_Full_Sundress_Fixed
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Stamps
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_Cloth_Full_SundressMat 2
+      DefaultColorPaletteId: 2469
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 1
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 0200000004000000
+  IncompatibleWith: []

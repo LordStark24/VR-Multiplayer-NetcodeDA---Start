@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0fe11dd3c79c242b8e3fb6585f4f49, type: 3}
+  m_Name: 13
+  m_EditorClassIdentifier: 
+  Id: item_14
+  UIName: 13
+  ModelType: 7
+  ExposeInGenerator: 0
+  PrefabTemplate: {fileID: 6177799264786048403, guid: 834c4ad9e6e6f42efadb7fa7bb5178a9,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 512d19b4b83cc438aa324962e34d1422, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 724d32be741ba44329c1fd42911e0c17, type: 3}
+    CenterX: 0.01
+    CenterY: 0.081
+    OrthoSize: 0.236
+    YRotation: 17.5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 5
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Feet_Shoe_13
+    SlotTints:
+    - SlotAnchorName: CH_M_Feet_Shoe_13
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Padds
+      GUIName: Eyes
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Feet_Shoe_13
+      DefaultColorPaletteId: 1239
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 1
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 05000000
+  IncompatibleWith: []

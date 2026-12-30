@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d9608ca45f2340a4d8a97e1f5b1ff860
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Resources/Recipes/Default Characters/Raven.json
+  uploadId: 1104260

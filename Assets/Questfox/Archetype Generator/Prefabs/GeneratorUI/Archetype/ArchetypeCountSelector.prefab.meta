@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0e42acd658dfe6645a1956889c63df44
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/Archetype/ArchetypeCountSelector.prefab
+  uploadId: 1104260

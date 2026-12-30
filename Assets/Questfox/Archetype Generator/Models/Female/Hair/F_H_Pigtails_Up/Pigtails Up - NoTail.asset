@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Pigtails Up - NoTail
+  m_EditorClassIdentifier: 
+  Id: pigtails_up_notail
+  UIName: Pigtails Up - NoTail
+  ModelType: 2
+  ExposeInGenerator: 0
+  PrefabTemplate: {fileID: 2173558588672402825, guid: 63855ab1ac5580e479f311e8c63b127c,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 339d2896a898ff44580fa15afafdf548, type: 3}
+    Masks: []
+    CenterX: -0.006
+    CenterY: 1.652
+    OrthoSize: 0.168
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hair_Pigtails_Down_NoTale
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Hair_Pigtails_Down_NoTale
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Tie
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HairPigtailsDownMat
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 0}
+  PerHatAdaptions: []
+  IsHairBang: 0
+  CompatibleBangs: []

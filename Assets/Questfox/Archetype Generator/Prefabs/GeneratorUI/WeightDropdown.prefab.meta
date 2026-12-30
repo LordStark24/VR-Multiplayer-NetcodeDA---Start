@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d8e7c816c71a1e343b9532b89e59562b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 405248
+  packageName: "Archetype Character Generator \u2013 Stylized Procedural NPCs"
+  packageVersion: 1.5.0
+  assetPath: Assets/Questfox/Archetype Generator/Prefabs/GeneratorUI/WeightDropdown.prefab
+  uploadId: 1104260

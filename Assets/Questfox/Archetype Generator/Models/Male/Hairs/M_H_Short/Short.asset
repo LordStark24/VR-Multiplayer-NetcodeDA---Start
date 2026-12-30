@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 814f7e881fbc70c46aaf27973b7d2e55, type: 3}
+  m_Name: Short
+  m_EditorClassIdentifier: 
+  Id: short_2
+  UIName: Short
+  ModelType: 2
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 2758801519687135536, guid: 7a15ba41ad55545eabe7660f77eaf3a3,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: d5ff26b4b20c9447898f3fc828e1a6fd, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 84fabf778d7644303b2e619d6ea9d36a, type: 3}
+    CenterX: -0.005
+    CenterY: 1.698
+    OrthoSize: 0.167
+    YRotation: 33.2
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Head_Hair_Short
+    SlotTints:
+    - _sharedPaletteCategory: 1
+      SlotAnchorName: CH_M_Head_Hair_Short
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Head_Hair_Short
+      DefaultColorPaletteId: 10
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 2
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AdaptWornItems: []
+  DefaultAdaptionMode: 0
+  HatAdaptionDefinition: {fileID: 11400000, guid: c5d89ccb0582f4122b338df914884eba,
+    type: 2}
+  PerHatAdaptions:
+  - Hat: {fileID: 11400000, guid: 31e7236d28ecd470aa8bd13a967a58bf, type: 2}
+    Mode: 0
+    ReplaceWith: {fileID: 11400000, guid: f0450ab8363c64f3597426e9b837aefa, type: 2}
+  IsHairBang: 0
+  CompatibleBangs: []

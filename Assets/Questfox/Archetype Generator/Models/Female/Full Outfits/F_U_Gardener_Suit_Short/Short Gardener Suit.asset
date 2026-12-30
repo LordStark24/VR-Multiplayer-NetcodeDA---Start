@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 127d479a5e5ba0e4da73e67211c0650a, type: 3}
+  m_Name: Short Gardener Suit
+  m_EditorClassIdentifier: 
+  Id: short_gardener_suit
+  UIName: Short Gardener Suit
+  ModelType: 5
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 3097424733412275941, guid: 16794e98664af6d46897eb4ad42a87b6,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 18cd79af917c8474b824909e25264e51, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 7ca85c4196b86644e8dd66a47c1349e5, type: 3}
+    CenterX: 0
+    CenterY: 1.023
+    OrthoSize: 0.555
+    YRotation: 5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 6
+    SlotBlendShapes:
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Cloth_Full_Gardener_Suit_Short
+    SlotTints:
+    - SlotAnchorName: CH_F_Cloth_Full_Gardener_Suit_Short
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Shirt
+      GUIName: Buckles
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_GardenerSuitShortMat
+      DefaultColorPaletteId: 1539
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 0200000004000000
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Cloth_Positive
+    Value: 50
+    Expose: 0
+    UIName: 
+  - BlendShapeName: Adpt_Scarf_Over_Gardener_Suit_Short
+    Value: 100
+    Expose: 0
+    UIName: 

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 807de6030075e4bdcb6b0af8f2da24ef, type: 3}
+  m_Name: EmptyBeard
+  m_EditorClassIdentifier: 
+  Id: emptybeard
+  UIName: No Beard
+  ModelType: 9
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 0}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: e8e54292a74b04f20b182b576e5e67b1, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: d59edfc1d6957410dbf242d007612f90, type: 3}
+    CenterX: 0
+    CenterY: 1.6
+    OrthoSize: 0.125
+    YRotation: 20
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Head_Beard_1
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []

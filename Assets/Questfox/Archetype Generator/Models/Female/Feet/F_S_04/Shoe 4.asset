@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a0fe11dd3c79c242b8e3fb6585f4f49, type: 3}
+  m_Name: Shoe 4
+  m_EditorClassIdentifier: 
+  Id: shoe_4
+  UIName: Shoe 4
+  ModelType: 7
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 1995883521459522479, guid: 17f29dd7eb94db243a2e2e45026389f1,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: f844245799b5cb049acd8adc5408c6ae, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: fecac04a09ec3e948873e4823c5c098b, type: 3}
+    CenterX: 0.002
+    CenterY: 0.074
+    OrthoSize: 0.245
+    YRotation: 17.5
+    XRotation: 10
+    ZRotation: 0
+  Slots:
+  - BodySlot: 5
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Feet_Shoes_04
+    SlotTints:
+    - SlotAnchorName: CH_F_Feet_Shoes_04
+      RUsed: 1
+      GUsed: 1
+      BUsed: 1
+      RUIName: Details
+      GUIName: Trim
+      BUIName: Sole
+      BaseUIName: Base
+      MaterialName: Female_Shoe4Mat
+      DefaultColorPaletteId: 501
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 05000000
+  IncompatibleWith: []

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: EmptyAccessoryEarring
+  m_EditorClassIdentifier: 
+  Id: no_earings
+  UIName: No Earings
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 0}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 80bb818e9d2678d4e9d0b963e35fe815, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: b91ebe7898f7bcc4a847924f19599646, type: 3}
+    CenterX: 0.083
+    CenterY: 1.5875
+    OrthoSize: 0.025
+    YRotation: 0
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: Adpt_Cloth_Tight
+      Value: 0
+      Expose: 1
+      UIName: Tighten Straps
+    - BlendShapeName: Adpt_Cloth_Big
+      Value: 0
+      Expose: 1
+      UIName: Clothes Adjust
+    SlotAnchorNames:
+    - CH_F_Top_ACC_BackPack
+    SlotTints: []
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody: []
+  SlotsToCut: 
+  IncompatibleWith: []
+  AccessoryType: 5
+  IgnoreHatAdaptions: 0

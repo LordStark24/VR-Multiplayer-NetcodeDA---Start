@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d326b4b057d860a4ca09b893e2fb6569, type: 3}
+  m_Name: Roll Sleeve Checker Shirt
+  m_EditorClassIdentifier: 
+  Id: roll_sleeve_checker_shirt
+  UIName: Roll Sleeve Checker Shirt
+  ModelType: 3
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 8376631608781320931, guid: 3286c107213abb14fa8f4585742c6b5f,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: afe8c8c3467832c44bd0bb5f2fe891db, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: a6a8b4a4a417c0644ad304f3b7cdc270, type: 3}
+    CenterX: 0
+    CenterY: 1.21
+    OrthoSize: 0.25
+    YRotation: 20
+    XRotation: 10
+    ZRotation: 2.5
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Top_Roll_Sleeve_Shirt
+    SlotTints:
+    - SlotAnchorName: CH_F_Top_Roll_Sleeve_Shirt
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Checkered
+      GUIName: Buttons
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_RollSleeveCheckeredShirtMat
+      DefaultColorPaletteId: 141
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 02000000
+  IncompatibleWith: []
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Cloth_Positive
+    Value: 35
+    Expose: 0
+    UIName: 
+  - BlendShapeName: Adpt_Scarf_Over_Roll_Sleeve_Shirt
+    Value: 100
+    Expose: 0
+    UIName: 

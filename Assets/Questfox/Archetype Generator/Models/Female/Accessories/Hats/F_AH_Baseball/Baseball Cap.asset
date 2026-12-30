@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ba3d2541f4b0c40aec42c447bd5ce5, type: 3}
+  m_Name: Baseball Cap
+  m_EditorClassIdentifier: 
+  Id: baseball_cap
+  UIName: Baseball Cap
+  ModelType: 8
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 6327584148371131413, guid: 67d23aef019e2144095ceac03884acc5,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 6bedcef90666f1e4bbd0fe18e454da1c, type: 3}
+    Masks: []
+    CenterX: 0.028
+    CenterY: 1.646
+    OrthoSize: 0.18
+    YRotation: 35
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 1
+    SlotBlendShapes:
+    - BlendShapeName: FC_Head_width_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: FC_Head_width_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Head_Hat_Baseball
+    SlotTints:
+    - SlotAnchorName: CH_F_Head_Hat_Baseball
+      RUsed: 1
+      GUsed: 0
+      BUsed: 0
+      RUIName: Buttons
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: Female_HatBaseballMat
+      DefaultColorPaletteId: 1054
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 
+  IncompatibleWith: []
+  AccessoryType: 3
+  IgnoreHatAdaptions: 0

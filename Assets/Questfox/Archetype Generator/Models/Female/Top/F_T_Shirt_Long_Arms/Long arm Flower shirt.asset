@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d326b4b057d860a4ca09b893e2fb6569, type: 3}
+  m_Name: Long arm Flower shirt
+  m_EditorClassIdentifier: 
+  Id: long_arm_flower_shirt
+  UIName: Long arm Flower shirt
+  ModelType: 3
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 1065549289056462464, guid: 03cef0753ae87674b874bef17cdceffb,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 8c90a9302480e8b4887390871882d395, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 6d51262ade4c6b84fab32a017d5d27de, type: 3}
+    CenterX: 0
+    CenterY: 1.21
+    OrthoSize: 0.25
+    YRotation: 20
+    XRotation: 10
+    ZRotation: 2.5
+  Slots:
+  - BodySlot: 2
+    SlotBlendShapes:
+    - BlendShapeName: BC_Boobs_Small
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Shoulders_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Waist_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Hips_Wide
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Butt_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    - BlendShapeName: BC_Boobs_Big
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_F_Top_Shirt_Long_arms
+    SlotTints:
+    - SlotAnchorName: CH_F_Top_Shirt_Long_arms
+      RUsed: 1
+      GUsed: 1
+      BUsed: 0
+      RUIName: Logo
+      GUIName: Inner Logo
+      BUIName: 
+      BaseUIName: Shirt
+      MaterialName: Female_ShirtLongArmsFlowerMat
+      DefaultColorPaletteId: 89
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 0
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: 7aad0920da2604d9e89452862809562b, type: 2}
+  SlotsToCut: 02000000
+  IncompatibleWith: []

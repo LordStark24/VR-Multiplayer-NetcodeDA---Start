@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea565d1db7b3894aac52d5c702afa6d, type: 3}
+  m_Name: Fingerless
+  m_EditorClassIdentifier: 
+  Id: fingerless
+  UIName: Fingerless
+  ModelType: 6
+  ExposeInGenerator: 1
+  PrefabTemplate: {fileID: 1059120298442260375, guid: 6ac2008c862760045bb30e4a2f8af7e3,
+    type: 3}
+  Thumbnail:
+    Base: {fileID: 2800000, guid: 3e0ce3da444e14ee29a2089b8455a071, type: 3}
+    Masks:
+    - {fileID: 2800000, guid: 0950b0362800d4ccca0847ef553cdede, type: 3}
+    CenterX: -0.265
+    CenterY: 0.834
+    OrthoSize: 0.162
+    YRotation: -6.3
+    XRotation: 0
+    ZRotation: 0
+  Slots:
+  - BodySlot: 3
+    SlotBlendShapes:
+    - BlendShapeName: BC_Fatness
+      Value: 0
+      Expose: 0
+      UIName: 
+    SlotAnchorNames:
+    - CH_M_Hands_Gloves_Fingerless
+    SlotTints:
+    - SlotAnchorName: CH_M_Hands_Gloves_Fingerless
+      RUsed: 0
+      GUsed: 0
+      BUsed: 0
+      RUIName: 
+      GUIName: 
+      BUIName: 
+      BaseUIName: Base
+      MaterialName: CH_M_Hands_Gloves_Fingerless
+      DefaultColorPaletteId: 1239
+      BaseColorPreset: {fileID: 0}
+      RColorPreset: {fileID: 0}
+      GColorPreset: {fileID: 0}
+      BColorPreset: {fileID: 0}
+      BaseCategory: 1
+      RCategory: 1
+      GCategory: 1
+      BCategory: 1
+    DefaultCategoryWideColorId: -1
+  GlobalBlendShapes: []
+  ExpressionBlendShapes: []
+  MocapBlendShapes: []
+  ExcludeFromBody:
+  - {fileID: 11400000, guid: e23811784ed8bd0468e8506c42b762d5, type: 2}
+  SlotsToCut: 03000000
+  IncompatibleWith:
+  - {fileID: 11400000, guid: 2cca1532424554dbd8c00eb990ba36bf, type: 2}
+  - {fileID: 11400000, guid: 07c16f404b9624d5bbea001c43d7b71d, type: 2}
+  - {fileID: 11400000, guid: 857009958ba164bae930ad44beaf1a7c, type: 2}
+  AdaptWornItems:
+  - BlendShapeName: Adpt_Sleeve_Over_Gloves_Fingerless
+    Value: 100
+    Expose: 0
+    UIName: 
