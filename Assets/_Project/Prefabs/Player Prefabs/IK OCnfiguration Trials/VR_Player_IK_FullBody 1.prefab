@@ -4697,7 +4697,7 @@ GameObject:
   - component: {fileID: 5030922848615375445}
   - component: {fileID: 4483787882456099768}
   m_Layer: 2
-  m_Name: VR_Player_IK_FullBody
+  m_Name: VR_Player_IK_FullBody 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

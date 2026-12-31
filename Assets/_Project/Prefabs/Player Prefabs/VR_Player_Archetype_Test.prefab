@@ -4697,6 +4697,7 @@ GameObject:
   - component: {fileID: 5030922848615375445}
   - component: {fileID: 4483787882456099768}
   - component: {fileID: 4546013798406866518}
+  - component: {fileID: 4612320184711944652}
   m_Layer: 2
   m_Name: VR_Player_Archetype_Test
   m_TagString: Untagged
@@ -5066,8 +5067,18 @@ MonoBehaviour:
   initialRecipe: {fileID: 4900000, guid: f315462dedc5d478aa5399957c92ddc6, type: 3}
   loadSavedAppearance: 0
   saveName: TT_Archetype_Local_Test.json
+  matchDummyHeight: 1
   leftWristEuler: {x: 0, y: 0, z: 0}
   rightWristEuler: {x: 0, y: 0, z: 0}
+  leftWristPitchDegrees: 20
+  rightWristPitchDegrees: 20
+  hideLocalHead: 1
+  leftWristRollDegrees: -15
+  rightWristRollDegrees: 5
+  leftGripPositionOffset: {x: 0.005, y: -0.02, z: 0.06}
+  leftGripRotationOffset: {x: 70, y: 0, z: 0}
+  rightGripPositionOffset: {x: -0.04, y: -0.02, z: 0.06}
+  rightGripRotationOffset: {x: 70, y: 0, z: -5}
   spawner: {fileID: 1182848292859465993}
   dummyIK: {fileID: 1820563112}
   dummyFingers: {fileID: 1820563114}
@@ -5077,6 +5088,20 @@ MonoBehaviour:
   rightInteractor: {fileID: 7326784438025267009}
   wristMenu: {fileID: 8458777038367650456}
   wristHealth: {fileID: 5251749633633350501}
+--- !u!114 &4612320184711944652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3183707270881355538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a8d66f4ff4b443c299d19800d652fa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TTArchetypeGripCalibration
+  loadSavedCalibration: 1
+  profileName: ArchetypeLocal
 --- !u!1 &3186892380693588581
 GameObject:
   m_ObjectHideFlags: 0

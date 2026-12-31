@@ -17,6 +17,10 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
     public bool loadSavedAppearance;
     [Tooltip("A separate test save; never replaces your existing player settings.")]
     public string saveName = "TT_Archetype_Local_Test.json";
+    [Header("Avatar size")]
+    [Tooltip("On each appearance build, match the generated character's neutral head-to-foot skeleton height to the reference Dummy. Scales only Archetype Visual. Keep its saved Transform Scale at 1,1,1.")]
+    public bool matchDummyHeight = true;
+    public float AppliedAvatarScale { get; private set; } = 1f;
     [Header("Visual hand fit only; weapon grip frames stay fixed")]
     public Vector3 leftWristEuler;
     public Vector3 rightWristEuler;
@@ -28,6 +32,15 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
     [Tooltip("Rotation around this character's measured wrist-to-palm axis. Positive/negative direction must be checked on Quest. GripAttach remains unchanged.")]
     [Range(-180f, 180f)] public float leftWristRollDegrees;
     [Range(-180f, 180f)] public float rightWristRollDegrees;
+    [Header("Weapon grip calibration - offsets from the existing Dummy grip")]
+    [Tooltip("Metres along the ORIGINAL left grip's local X/Y/Z axes. Zero preserves the captured Dummy grip. Moves the weapon attachment, not the visual hand.")]
+    public Vector3 leftGripPositionOffset;
+    [Tooltip("Degrees around the ORIGINAL left grip's local axes (Unity Euler rotation). Zero preserves its captured orientation.")]
+    public Vector3 leftGripRotationOffset;
+    [Tooltip("Metres along the ORIGINAL right grip's local X/Y/Z axes. Zero preserves the captured Dummy grip. Moves the weapon attachment, not the visual hand.")]
+    public Vector3 rightGripPositionOffset;
+    [Tooltip("Degrees around the ORIGINAL right grip's local axes (Unity Euler rotation). Zero preserves its captured orientation.")]
+    public Vector3 rightGripRotationOffset;
     [Header("Assigned by the Editor setup command")]
     public CharacterSpawner spawner;
     public VRIK dummyIK;
@@ -53,6 +66,8 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
     private string fingerSettings;
     private bool captured, bridgeEnabled, oldIkEnabled;
     private float fallbackHeadHeight;
+    private float referenceSkeletonHeight, referenceFootHeight;
+    private Vector3 originalVisualHostScale;
     private Vector3 fallbackHeadOffset;
     private TTArchetypeIKLoop loop;
     private TTArchetypeLocalHeadVisibility headVisibility;
@@ -62,6 +77,8 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
     private Vector3 appliedLeftEuler, appliedRightEuler;
     private float appliedLeftRoll, appliedRightRoll, appliedLeftPitch, appliedRightPitch;
     private bool hasAppliedHandFit;
+    private Vector3 appliedLeftGripPosition, appliedLeftGripRotation, appliedRightGripPosition, appliedRightGripRotation;
+    private bool hasAppliedGripOffsets;
 
     private sealed class Hand
     {
@@ -99,6 +116,9 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         try
         {
             ValidateSetup();
+            originalVisualHostScale = spawner.transform.localScale;
+            MeasureSkeleton(dummyIK.references.head, dummyIK.references.leftFoot, dummyIK.references.rightFoot,
+                out referenceSkeletonHeight, out referenceFootHeight);
             controller = dummyFingers.GetComponent<Animator>().runtimeAnimatorController;
             fingerSettings = JsonUtility.ToJson(dummyFingers);
             left = CaptureHand(dummyIK.references.leftHand, dummyIK.solver.leftArm.target, leftInteractor,
@@ -186,6 +206,10 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
             // measuring a previously crouched/solved skeleton as the new neutral pose.
             // Persistent gameplay objects were parked BEFORE QFS releases its old body.
             spawner.DeleteCharacter();
+            // Return to the authored host scale BEFORE QFS builds another neutral character.
+            // Otherwise repeated Apply operations would compound the previous size correction.
+            spawner.transform.localScale = originalVisualHostScale;
+            AppliedAvatarScale = 1f;
             spawner.ControllerSetting = controller;
             GameObject result = await spawner.SpawnCharacterFromJsonAsync(json);
             if (this == null || !isActiveAndEnabled) return false;
@@ -248,6 +272,7 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         if (a == null || !a.isHuman || a.runtimeAnimatorController == null)
             throw new InvalidOperationException("The working Dummy needs its Humanoid Animator and hand-animation controller.");
         RequireUnit(transform); RequireUnit(dummyIK.solver.spine.headTarget.parent);
+        RequireUnit(spawner.transform);
         RequireUnit(dummyIK.references.leftHand); RequireUnit(dummyIK.references.rightHand);
     }
 
@@ -313,16 +338,34 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
 
     private void ParkPersistentObjects()
     {
-        // Grip anchors keep the exact accepted tracking-local poses, independent of visual hand rolls.
-        PlaceGrip(left); PlaceGrip(right);
+        // Preserve the captured Dummy grip as a baseline; calibration never mutates it.
+        hasAppliedGripOffsets = false;
+        RefreshGripOffsets();
         leftInteractor.transform.SetParent(parking, true);
         rightInteractor.transform.SetParent(parking, true);
         foreach (var f in follows) f.item.SetParent(parking, true);
     }
-    private static void PlaceGrip(Hand h)
+    private static void PlaceGrip(Hand h, Vector3 positionOffset, Vector3 rotationOffset)
     {
-        h.grip.SetParent(h.tracking, false);
-        h.grip.localPosition = h.gripPosition; h.grip.localRotation = h.gripRotation; h.grip.localScale = Vector3.one;
+        if (h.grip.parent != h.tracking) h.grip.SetParent(h.tracking, false);
+        // Offset axes use the original grip frame; rotating the grip does not swing
+        // its position offset around the controller. This keeps calibration independent.
+        h.grip.localPosition = h.gripPosition + h.gripRotation * positionOffset;
+        h.grip.localRotation = h.gripRotation * Quaternion.Euler(rotationOffset);
+        h.grip.localScale = Vector3.one;
+    }
+
+    private void RefreshGripOffsets()
+    {
+        if (hasAppliedGripOffsets && appliedLeftGripPosition == leftGripPositionOffset &&
+            appliedLeftGripRotation == leftGripRotationOffset &&
+            appliedRightGripPosition == rightGripPositionOffset &&
+            appliedRightGripRotation == rightGripRotationOffset) return;
+        PlaceGrip(left, leftGripPositionOffset, leftGripRotationOffset);
+        PlaceGrip(right, rightGripPositionOffset, rightGripRotationOffset);
+        appliedLeftGripPosition = leftGripPositionOffset; appliedLeftGripRotation = leftGripRotationOffset;
+        appliedRightGripPosition = rightGripPositionOffset; appliedRightGripRotation = rightGripRotationOffset;
+        hasAppliedGripOffsets = true;
     }
 
     private void BindGeneratedCharacter()
@@ -349,6 +392,8 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         a.updateMode = AnimatorUpdateMode.Normal;
         a.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         a.applyRootMotion = dummyFingers.GetComponent<Animator>().applyRootMotion;
+        // Match physical skeleton size before measuring eyes/palms or initializing IK.
+        MatchReferenceSize(a);
         // Capture anatomical offsets from the build's rest pose, before playing the shared walking controller.
         var l = DescribeHand(a, true);
         var r = DescribeHand(a, false);
@@ -406,6 +451,46 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         dummyIK.gameObject.SetActive(false);
         IsReady = true;
         // Interactors are enabled after the first solved pose, never at stale build coordinates.
+    }
+
+    private void MeasureSkeleton(Transform head, Transform leftFoot, Transform rightFoot,
+        out float height, out float footHeight)
+    {
+        if (head == null || leftFoot == null || rightFoot == null)
+            throw new InvalidOperationException("Size matching requires mapped Head, Left Foot and Right Foot bones.");
+        footHeight = (transform.InverseTransformPoint(leftFoot.position).y +
+            transform.InverseTransformPoint(rightFoot.position).y) * 0.5f;
+        height = transform.InverseTransformPoint(head.position).y - footHeight;
+        if (float.IsNaN(height) || float.IsInfinity(height) || height <= 0.1f)
+            throw new InvalidOperationException("Cannot measure a valid neutral head-to-foot skeleton height.");
+    }
+
+    private void MatchReferenceSize(Animator a)
+    {
+        if (!a.transform.IsChildOf(spawner.transform) || a.transform == spawner.transform)
+            throw new InvalidOperationException("The generated Animator must be a child of Archetype Visual.");
+        Transform head = a.GetBoneTransform(HumanBodyBones.Head);
+        Transform footL = a.GetBoneTransform(HumanBodyBones.LeftFoot);
+        Transform footR = a.GetBoneTransform(HumanBodyBones.RightFoot);
+        MeasureSkeleton(head, footL, footR, out float beforeHeight, out float beforeFootHeight);
+        if (!matchDummyHeight) return;
+        float factor = referenceSkeletonHeight / beforeHeight;
+        if (float.IsNaN(factor) || float.IsInfinity(factor) || factor <= 0f)
+            throw new InvalidOperationException("Cannot calculate a valid avatar size correction.");
+        // This host contains generated visual content only. It never contains tracked devices,
+        // GripAttach objects or the persistent wrist menu/health attachments.
+        spawner.transform.localScale = originalVisualHostScale * factor;
+        MeasureSkeleton(head, footL, footR, out float afterHeight, out float afterFootHeight);
+        // Preserve the reference neutral foot plane as well as its head-to-foot span.
+        a.transform.position += transform.TransformVector(Vector3.up * (referenceFootHeight - afterFootHeight));
+        MeasureSkeleton(head, footL, footR, out afterHeight, out afterFootHeight);
+        if (Mathf.Abs(afterHeight - referenceSkeletonHeight) > 0.001f ||
+            Mathf.Abs(afterFootHeight - referenceFootHeight) > 0.001f)
+            throw new InvalidOperationException("Avatar size matching did not reach the reference skeleton dimensions.");
+        AppliedAvatarScale = factor;
+        Debug.Log($"[Archetype Size] Dummy head-to-foot: {referenceSkeletonHeight:F3} m | " +
+            $"Generated before: {beforeHeight:F3} m | Matched: {afterHeight:F3} m | " +
+            $"Visual scale multiplier: {factor:F4}", this);
     }
 
     private struct HandDescription { public Transform bone; public Vector3 position; public Quaternion anatomy; }
@@ -505,6 +590,7 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         if (IsReady && !IsApplying && ActiveIK != null && ActiveIK.solver.initiated)
         {
             ActiveIK.solver.FixTransforms();
+            RefreshGripOffsets();
             RefreshHandFit();
         }
     }
@@ -537,8 +623,11 @@ public sealed class TTArchetypeLocalPlayer : MonoBehaviour
         StopSolving(); IsReady = false;
         if (generatedBody != null) generatedBody.SetActive(false);
         spawner.gameObject.SetActive(false);
+        spawner.transform.localScale = originalVisualHostScale;
+        AppliedAvatarScale = 1f;
         dummyIK.gameObject.SetActive(true); dummyIK.enabled = oldIkEnabled;
         foreach (var o in originals) o.Restore();
+        hasAppliedGripOffsets = false;
         leftInteractor.enabled = left.enabled; rightInteractor.enabled = right.enabled;
         if (oldCalibrationBridge != null) oldCalibrationBridge.enabled = bridgeEnabled;
         dummyIK.solver.Reset();
