@@ -91,7 +91,7 @@ BoxCollider:
   m_GameObject: {fileID: 583499779079289239}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.3471527, y: 1.3681554, z: 0.46080315}
   m_Center: {x: 0, y: 0.6843279, z: 0}

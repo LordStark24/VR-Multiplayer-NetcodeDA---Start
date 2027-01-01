@@ -5,24 +5,15 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/SwitchbackGames/BulletTracers/Scenes/Demo_Scene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Project/Scenes/LockerRoom.unity
+    guid: 73af33dfabdd5451d9e3668c9f9d7bec
   - enabled: 1
     path: Assets/_Project/Scenes/Start Scene.unity
     guid: fe0ec442d08e9b84aa4a4b7f8a71f4cf
   - enabled: 1
     path: Assets/_Project/Scenes/ZombieMansionLevel01.unity
     guid: 935b9d0231eda4b76831dead96d4d974
-  - enabled: 0
-    path: Assets/_Project/Scenes/Local VR Player NEW.unity
-    guid: 3be488fe21cf74fd486aafad1036ffda
-  - enabled: 0
-    path: Assets/_Project/Scenes/VR_Player_IK_FullBody_Test.unity
-    guid: c7c17a1ca93ab44c38a643ea8c768382
-  - enabled: 0
-    path: Assets/_Project/Scenes/Archetype_IK_Test.unity
-    guid: 868756e37735e4b27b9657eaf60abc5c
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: a29cadd13452f411a98a453e9dd2046d, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
